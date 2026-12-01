@@ -45,7 +45,7 @@ The file uploaded, but its link domain or access settings don't serve it publicl
 
 ## An upload says its state is unknown
 
-The reply was lost, so the file may or may not have arrived. History shows **Upload outcome unknown**.
+The reply was lost, so the file may or may not have arrived. History shows **Upload status unknown**.
 
 In History, click **Retry upload** on the item's row. put.gd checks what arrived before uploading again. Don't clear temporary files first; the retry needs them.
 
@@ -76,7 +76,7 @@ The **Copy text** button and the tray entry say why.
 - **It needs the Tesseract English data.** Install `tesseract-ocr-eng` on Ubuntu, Mint and Debian, `tesseract-langpack-eng` on Fedora, or `tesseract-data-eng` on Arch. The packages normally bring it.
 - **This system cannot confine the recognition helper.** put.gd reads text only in a locked-down helper, which needs Linux 6.2 or newer with Landlock turned on. Update your kernel.
 - **It needs the putgd-ocr helper.** Reinstall put.gd.
-- **The data for a language is not installed.** Install that language's package, or choose another in **Settings → Capture → Text recognition**. See [other languages](copy-text.md#other-languages).
+- **The data for a language is not installed.** Install that language's package, or choose another in **Settings → Text & redaction → Text recognition**. See [other languages](copy-text.md#other-languages).
 - **The image is too large.** Select a smaller area.
 
 ## Upload with put.gd is missing from the right-click menu
@@ -95,6 +95,17 @@ A notification names the problem and every file affected. Nothing was uploaded.
 - **Empty file:** put.gd won't upload a file of 0 bytes.
 - **Over the limit:** raise **Largest file** or **Largest batch** under **Settings → Advanced → Resource limits**. A destination's own maximum still applies.
 - **put.gd was just updated:** quit put.gd from its tray menu, then try again.
+
+## An encrypted upload was refused
+
+Nothing was uploaded, and the notice says why.
+
+- **The destination needs one passed test.** The notice opens the destination's **Encrypted links** card. Click **Test upload and link** there, and when it passes, try again.
+- **The test failed.** The card gives the reason, such as links that aren't https, or a server that downloads `.html` files instead of opening them. Fix that and test again.
+- **The file is too large.** A file over 2 GB can't be encrypted, nor one over 64 MB where the destination's links are expiring. Turn off **Encrypt** to upload it as an ordinary link.
+- **The passphrase isn't loaded.** Unlock it in **Destinations**, then try again.
+
+See [Share with encrypted links](encrypted-links.md).
 
 ## Nothing captures on GNOME
 
@@ -159,4 +170,4 @@ put.gd found no microphone it can open. Hover over the box for the reason.
 
 For one failed upload, click **Save diagnostics…** on its History item, or **Save diagnostics for this operation** on its [Error log](settings.md#error-log) entry, instead.
 
-The package never holds credentials, tokens, signed links, screenshots, file contents or clipboard text.
+The package never holds credentials, tokens, signed links, file contents or clipboard text. It does include any [false-alarm reports](sensitive-text.md#report-a-false-alarm) you saved, and their pictures and text are not redacted: the preview lists them before you save.

@@ -19,6 +19,7 @@ nav = [
   { "Style your screenshots" = "style.md" },
   { "Check for private details" = "sensitive-text.md" },
   { "Record the screen" = "record.md" },
+  { "Share with encrypted links" = "encrypted-links.md" },
   { "Destinations" = [
     { "Set up a destination" = "destinations.md" },
     { "Amazon S3 and compatible" = "destinations-s3.md" },

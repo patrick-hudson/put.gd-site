@@ -34,9 +34,9 @@ You drag the area on every supported desktop. GNOME needs the put.gd Shell exten
 
 The format and the sound choices lock when recording begins, though the review window can still change the format.
 
-While recording, use **Pause** and **Resume**, then **Stop recording**. Your hotkey also starts and stops the recording. **Cancel** closes the bar; once recording, it becomes **Discard…** and asks first.
+While recording, the bar counts the time to the millisecond, and holds it while paused. Use **Pause** and **Resume**, then **Stop recording**. Your hotkey also starts and stops the recording. **Cancel** closes the bar; once recording, it becomes **Discard…** and asks first.
 
-If the bar has no room outside the recorded area, it shrinks to a small handle in the corner. The handle appears in the clip.
+If the bar has no room outside the recorded area, it shrinks to a small handle in the corner, without the time. The handle appears in the clip.
 
 ## Record your voice
 

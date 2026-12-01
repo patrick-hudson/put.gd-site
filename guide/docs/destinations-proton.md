@@ -17,6 +17,8 @@ Connect your Proton account so that put.gd uploads to a folder in your Drive and
 
 Setting up the account never uploads a file. The check confirms that your account and folder can be reached. It doesn't test uploading or sharing.
 
+While put.gd waits for Proton, a strip at the top of the page says what it is doing, such as **Waiting for you to sign in to Proton…** or **Loading your Proton account and folders…**. Your email and folder stay in place while the folders refresh.
+
 !!! note "A third-party integration"
     put.gd works with Proton Drive through Proton's own software, but Proton doesn't officially support this integration.
 
@@ -26,10 +28,10 @@ If you rename a folder in Proton, click **Refresh folders** beside **Upload fold
 
 ## Private and shared links
 
-- **Create a share link** is selected to begin with. Anyone with the link can view the file, and they also need any password you set. The link is copied as set under **After uploading** in [**Settings → Capture**](settings.md#capture).
+- **Create a share link** is selected to begin with. Anyone with the link can view the file, and they also need any password you set. The link is copied as set under **After uploading** in [**Settings → Save & share**](settings.md#save-share).
 - **Keep private** creates no link and leaves your clipboard alone. Anyone who already has access to the folder keeps it.
 
-To change this for one kind of capture, use the [exceptions in Settings → Capture](settings.md#capture). From [History](history.md) you can use **Create share link** on a private upload later, or **Revoke link…** to end a link without uploading again.
+To change this for one kind of capture, use the [exceptions in Settings → Save & share](settings.md#save-share). From [History](history.md) you can use **Create share link** on a private upload later, or **Revoke link…** to end a link without uploading again.
 
 ## Advanced link settings
 

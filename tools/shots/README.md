@@ -7,7 +7,7 @@ display wall.
 
 ```sh
 python3 tools/shots/capture.py                      # f44, latest nightly
-python3 tools/shots/capture.py --host f44 --release v26.1029.2229-nightly
+python3 tools/shots/capture.py --host f44 --release v26.1201.7501
 ```
 
 Rerun it whenever the app's UI changes, then run `python3 tools/guide_pictures.py`
@@ -120,8 +120,16 @@ under a UUID key with `PermissionStore.Set` and write that UUID to the token fil
     as a step called NAME (anchors `viewer`, the player window, and `area`);
     `"microphone": true` ticks Microphone, which needs an input on the host.
   - `history`: `"view": "gallery"` for the gallery.
-  - `settings`: `row` picks the category, and `scroll` then drags the page's
-    scrollbar down that many pixels.
+  - `settings`: `page` picks a Settings page by its key (`General`, `Capture`,
+    `Output` for Save & share, `Text` for Text & redaction, `Shortcuts`, `Advanced`,
+    `Errors`) through `ui.settingsPage`; `row` instead clicks that rail row. `scroll`
+    then drags the page's scrollbar down that many pixels, or to the bottom with
+    `"end"`. `archiveRoot` shows a made-up **Save to** folder instead of the run's
+    private one, and the run's folder comes back after the frame.
+  - `encrypted-links`: the demo destination's **Encrypted links** card, opened as
+    put.gd opens it (`ui.encryptedLinks show`). With `"mode": "on"` the card is
+    switched on for the frame (running the card's own test first if its check hasn't
+    passed) and back off afterwards, so later uploads aren't encrypted.
   - `destination`: a `provider`'s form with made-up values and no credentials
     (`proton-drive`, `backblaze-b2`, `custom-http`).
 

@@ -49,6 +49,6 @@ An `http://` address works without asking only for a server on this computer. Fo
 
 ## Good to know
 
-- **Lost replies.** Your server names each file, so put.gd can't check whether an upload arrived. If the reply is lost, [History](history.md) shows **Upload outcome unknown**. **Retry upload** sends the file again and can leave a second copy on the server.
+- **Lost replies.** Your server names each file, so put.gd can't check whether an upload arrived. If the reply is lost, [History](history.md) shows **Upload status unknown**. **Retry upload** sends the file again and can leave a second copy on the server.
 - **Deleting.** **Delete from destination…** works only for uploads whose reply gave a deletion URL. Zipline and Chibisafe give none, so delete those files on the server.
 - **Not supported.** Uploader files that ask a question during the upload, and URL shorteners. The import says so.

@@ -34,9 +34,9 @@ curl -fsSL https://app.put.gd/install | sh -s -- --appimage
 
 ## Stable or nightly
 
-The installer gives you the stable release, 26.1124. See [what's new](whats-new.md) in it.
+The installer gives you the stable release, 26.1201. See [what's new](whats-new.md) in it.
 
-A nightly build comes out every day with everything finished since. The pictures in this guide show a nightly; the stable release looks the same.
+A nightly build comes out every day with everything finished since. The pictures in this guide show the stable release; a nightly can look a little different.
 
 To install the nightly:
 

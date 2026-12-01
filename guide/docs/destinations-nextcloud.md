@@ -40,7 +40,7 @@ Every upload gets a view-only public share link, such as `https://cloud.example.
 
 If an upload arrives but its link can't be made, the file stays in your Nextcloud. Fix the cause, then use **Finish share link** in [History](history.md). **Revoke link…** ends a link and keeps the file.
 
-Files over 50 MiB go up in pieces. Nextcloud then puts the file together, which can take a while for a large one.
+Files over 50 MB go up in pieces. Nextcloud then puts the file together, which can take a while for a large one.
 
 ## WebDAV
 
@@ -56,7 +56,7 @@ The test also checks that your server refuses to replace an existing file. If it
 
 ## Good to know
 
-- **Names.** An upload never replaces a file. Under **Settings → Capture → File names → When a name exists**, choose **Add a unique suffix** or **Skip duplicate names**.
+- **Names.** An upload never replaces a file. Under **Settings → Save & share → File names → When a name exists**, choose **Add a unique suffix** or **Skip duplicate names**.
 - **Deleting.** **Delete from destination…** removes a file only while it is still the one uploaded. Nextcloud keeps deleted files in its trash bin.
 - **Certificates.** put.gd trusts what your system trusts. If a server's certificate isn't trusted, the message says why and how to add your own certificate authority.
 - **Plain HTTP.** An `http://` address on another computer needs **Allow plain HTTP for this destination**, which sends your files and password unencrypted.

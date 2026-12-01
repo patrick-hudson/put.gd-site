@@ -18,6 +18,8 @@ STEP_KINDS = {
     # A provider's empty destination form: a profile is added for the shot and selected.
     'destination': ({'provider'}, {'window'}),
     'settings': (set(), {'window'}),
+    # A destination's Encrypted links card, as put.gd opens it (the demo destination, after its test).
+    'encrypted-links': (set(), {'window'}),
     # The tray menu, open over the wallpaper on an empty workspace.
     'tray': (set(), {'menu'}),
     # The desktop's file manager on the demo upload folder, with a file's right-click menu open.
@@ -33,6 +35,8 @@ STEP_KINDS = {
     'record-bar': (set(), {'viewer', 'area'}),
 }
 VARIANTS = ('desktop', 'mobile')
+SETTINGS_PAGES = ('General', 'Capture', 'Output', 'Text', 'Shortcuts', 'Advanced', 'Errors')
+ENCRYPT_MODES = ('off', 'on')
 PROVIDERS = ('proton-drive', 'backblaze-b2', 'custom-http', 'cloudflare-r2', 'nextcloud', 'sftp')
 ANNOTATION_FIELDS = {'arrow': {'from', 'to'}, 'line': {'from', 'to'}, 'rectangle': {'rect'}, 'ellipse': {'rect'},
                      'highlight': {'rect'}, 'blur': {'rect'}, 'text': {'at', 'text'}, 'step': {'at'}, 'pen': {'points'}}
@@ -199,8 +203,17 @@ def validate_shots(cfg, media_ids=None):
             errors.append(f'{where}: provider must be one of {sorted(PROVIDERS)}')
         if kind == 'settings' and 'view' in step and step['view'] not in ('settings', 'updates'):
             errors.append(f'{where}: view must be settings or updates')
-        if kind == 'settings' and 'scroll' in step and not (isinstance(step['scroll'], int) and 0 < step['scroll'] <= 700):
-            errors.append(f'{where}: scroll must be 1-700 pixels')
+        if kind == 'settings' and 'scroll' in step and step['scroll'] != 'end' and not (
+                isinstance(step['scroll'], int) and not isinstance(step['scroll'], bool) and 0 < step['scroll'] <= 700):
+            errors.append(f'{where}: scroll must be 1-700 pixels or "end"')
+        if kind == 'settings' and 'page' in step and step['page'] not in SETTINGS_PAGES:
+            errors.append(f'{where}: page must be one of {list(SETTINGS_PAGES)}')
+        if kind == 'settings' and 'page' in step and 'row' in step:
+            errors.append(f'{where}: page and row both pick a Settings page; use page')
+        if kind == 'settings' and 'archiveRoot' in step and not re.fullmatch(r'/home/[a-z]+(/[A-Za-z0-9._-]+)+', str(step['archiveRoot'])):
+            errors.append(f'{where}: archiveRoot must be an absolute example folder under /home')
+        if kind == 'encrypted-links' and step.get('mode', 'off') not in ENCRYPT_MODES:
+            errors.append(f'{where}: mode must be one of {list(ENCRYPT_MODES)}')
         if kind == 'history' and step.get('view', 'list') not in ('list', 'gallery'):
             errors.append(f'{where}: view must be list or gallery')
         if kind == 'sensitive' and not re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,60}\.png', str(step['filename'])):

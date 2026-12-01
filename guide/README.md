@@ -66,25 +66,25 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**tray** — The put.gd tray menu on GNOME: the capture actions from Capture region to Capture scrolling region, then Capture region & edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.
+**tray** — The put.gd tray menu on GNOME: Capture region, Capture region (encrypted) and the other capture actions to Capture scrolling region, then Capture region & edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-light.avif 489w, /_site/shots/tray-light@2x.avif 978w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.avif 489w, /_site/shots/tray-dark@2x.avif 978w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-light.webp 489w, /_site/shots/tray-light@2x.webp 978w">
-  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.webp 489w, /_site/shots/tray-dark@2x.webp 978w" width="489" height="752" loading="lazy" alt="The put.gd tray menu on GNOME: the capture actions from Capture region to Capture scrolling region, then Capture region &amp; edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.">
+  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.webp 489w, /_site/shots/tray-dark@2x.webp 978w" width="489" height="789" loading="lazy" alt="The put.gd tray menu on GNOME: Capture region, Capture region (encrypted) and the other capture actions to Capture scrolling region, then Capture region &amp; edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.">
 </picture>
 ```
 
-**file-manager** — The Files window with a photo selected and its right-click menu open; Upload with put.gd is near the bottom of the menu.
+**file-manager** — The Files window with a photo selected and its right-click menu open; Upload with put.gd and Upload encrypted with put.gd are near the bottom of the menu.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.avif 954w, /_site/shots/file-manager-light@2x.avif 1908w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.avif 954w, /_site/shots/file-manager-dark@2x.avif 1908w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.webp 954w, /_site/shots/file-manager-light@2x.webp 1908w">
-  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="702" loading="lazy" alt="The Files window with a photo selected and its right-click menu open; Upload with put.gd is near the bottom of the menu.">
+  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="734" loading="lazy" alt="The Files window with a photo selected and its right-click menu open; Upload with put.gd and Upload encrypted with put.gd are near the bottom of the menu.">
 </picture>
 ```
 
@@ -231,14 +231,14 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**style** — Settings → Capture → Capture style with Style screenshots on: Look set to Amber, Padding, Rounded corners, Soft shadow and the Preview.
+**style** — Settings → Capture → Capture style, last on the page, with Style screenshots on: Look set to Amber, Padding, Rounded corners, Soft shadow and the Preview.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/style-light.avif 1368w, /_site/shots/style-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/style-dark.avif 1368w, /_site/shots/style-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/style-light.webp 1368w, /_site/shots/style-light@2x.webp 2736w">
-  <img src="/_site/shots/style-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/style-dark.webp 1368w, /_site/shots/style-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture → Capture style with Style screenshots on: Look set to Amber, Padding, Rounded corners, Soft shadow and the Preview.">
+  <img src="/_site/shots/style-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/style-dark.webp 1368w, /_site/shots/style-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture → Capture style, last on the page, with Style screenshots on: Look set to Amber, Padding, Rounded corners, Soft shadow and the Preview.">
 </picture>
 ```
 
@@ -249,7 +249,7 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.avif 672w, /_site/shots/sensitive-light@2x.avif 1344w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.avif 672w, /_site/shots/sensitive-dark@2x.avif 1344w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.webp 672w, /_site/shots/sensitive-light@2x.webp 1344w">
-  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.webp 672w, /_site/shots/sensitive-dark@2x.webp 1344w" width="672" height="371" loading="lazy" alt="The Sensitive text found panel: the capture shows a card number and 2 keys or tokens, with a preview that covers them, and the buttons Cancel, Open in editor, Upload anyway and Redact and upload.">
+  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.webp 672w, /_site/shots/sensitive-dark@2x.webp 1344w" width="672" height="390" loading="lazy" alt="The Sensitive text found panel: the capture shows a card number and 2 keys or tokens, with a preview that covers them, and the buttons Cancel, Open in editor, Upload anyway and Redact and upload.">
 </picture>
 ```
 
@@ -264,36 +264,54 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**general** — Settings → General: Startup and notifications, Appearance, File manager and Updates.
+**general** — Settings → General: Startup and notifications, Appearance, File manager with the upload entries and Folders, and Updates.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-light.avif 1368w, /_site/shots/general-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.avif 1368w, /_site/shots/general-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-light.webp 1368w, /_site/shots/general-light@2x.webp 2736w">
-  <img src="/_site/shots/general-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.webp 1368w, /_site/shots/general-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → General: Startup and notifications, Appearance, File manager and Updates.">
+  <img src="/_site/shots/general-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.webp 1368w, /_site/shots/general-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → General: Startup and notifications, Appearance, File manager with the upload entries and Folders, and Updates.">
 </picture>
 ```
 
-**capture-settings** — Settings → Capture: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Region selection and Capture delay.
+**capture-settings** — Settings → Capture: Region selection with While selecting, Capture delay, and Scrolling capture with Maximum height and the auto-scroll choices.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.avif 1368w, /_site/shots/capture-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.avif 1368w, /_site/shots/capture-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.webp 1368w, /_site/shots/capture-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/capture-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.webp 1368w, /_site/shots/capture-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Region selection and Capture delay.">
+  <img src="/_site/shots/capture-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.webp 1368w, /_site/shots/capture-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture: Region selection with While selecting, Capture delay, and Scrolling capture with Maximum height and the auto-scroll choices.">
 </picture>
 ```
 
-**text-settings** — Settings → Capture, further down: Text recognition with three languages, Always suggest redacting and Patterns (regular expressions).
+**save-share** — Settings → Save & share: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Local copies and File names.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.avif 1368w, /_site/shots/save-share-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.avif 1368w, /_site/shots/save-share-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.webp 1368w, /_site/shots/save-share-light@2x.webp 2736w">
+  <img src="/_site/shots/save-share-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.webp 1368w, /_site/shots/save-share-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Save &amp; share: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Local copies and File names.">
+</picture>
+
+**encrypted** — The Destinations page with the demo.put.gd destination scrolled to its Encrypted links card: Encrypted links is On, and the card says Test upload and link showed this destination opens encrypted pages.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 1368w, /_site/shots/encrypted-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.avif 1368w, /_site/shots/encrypted-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.webp 1368w, /_site/shots/encrypted-light@2x.webp 2736w">
+  <img src="/_site/shots/encrypted-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.webp 1368w, /_site/shots/encrypted-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with the demo.put.gd destination scrolled to its Encrypted links card: Encrypted links is On, and the card says Test upload and link showed this destination opens encrypted pages.">
+</picture>
+
+**text-settings** — Settings → Text & redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.avif 1368w, /_site/shots/text-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.avif 1368w, /_site/shots/text-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.webp 1368w, /_site/shots/text-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture, further down: Text recognition with three languages, Always suggest redacting and Patterns (regular expressions).">
+  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Text &amp; redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions.">
 </picture>
 ```
 

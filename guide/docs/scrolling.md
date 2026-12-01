@@ -20,7 +20,7 @@ The result is one PNG. It goes where **Capture region** sends its captures, unle
 
 Click **Auto-scroll** on the bar. put.gd turns the wheel in small steps and finishes by itself at the end of the page.
 
-- **Move the mouse** to pause it. The bar says **Paused: you moved the mouse**. Click **Auto-scroll** again to carry on.
+- **Move the mouse** to pause it. The bar says **Paused (mouse moved)**. Click **Auto-scroll** again to carry on.
 - **Start every capture this way** with **Settings → Capture → Scrolling capture → Start with auto-scroll**.
 - **Start at the top** with **Auto-scroll goes to the top first**, in the same place. If put.gd can't reach the top, the image starts partway down and says so.
 

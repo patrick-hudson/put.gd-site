@@ -112,6 +112,17 @@ class Config(unittest.TestCase):
         change(cfg)
         return config.validate_shots(cfg, self.media_ids)
 
+    def test_settings_pages_scroll_and_encrypted_links(self):
+        def step(c, sid):
+            return next(s for s in c['story'] if s['id'] == sid)
+        self.assertFalse(self.errors_after(lambda c: step(c, 'general').update(page='Output', scroll='end')))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'general').update(page='Capture output')))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'general').update(row=1)))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'general').update(scroll='bottom')))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'general').update(scroll=True)))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'encrypted').update(mode='passphrase')))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'save-share').update(archiveRoot='/tmp/x')))
+
     def test_unknown_step_media_and_duplicates(self):
         self.assertTrue(self.errors_after(lambda c: c['shots'][0].update(step='nope')))
         self.assertTrue(self.errors_after(lambda c: c['story'][0].update(media='nope')))

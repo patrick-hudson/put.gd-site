@@ -6,11 +6,11 @@ Change how put.gd behaves, from where captures go to which keys start them.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-light.avif 1368w, /_site/shots/general-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.avif 1368w, /_site/shots/general-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-light.webp 1368w, /_site/shots/general-light@2x.webp 2736w">
-  <img src="/_site/shots/general-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.webp 1368w, /_site/shots/general-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → General: Startup and notifications, Appearance, File manager and Updates.">
+  <img src="/_site/shots/general-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/general-dark.webp 1368w, /_site/shots/general-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → General: Startup and notifications, Appearance, File manager with the upload entries and Folders, and Updates.">
 </picture>
 
 1. From the tray menu, choose **Settings**.
-2. Pick **General**, **Capture**, **Hotkeys**, **Advanced** or **Error log**.
+2. Pick **General**, **Capture**, **Save & share**, **Text & redaction**, **Hotkeys**, **Advanced** or **Error log**.
 3. Make your change. It saves by itself.
 
 ## How settings save
@@ -30,7 +30,7 @@ If saving fails, your changes stay in the window and **Retry saving** appears.
 
 These rows control [uploading from your file manager](file-manager.md).
 
-- **Add Upload with put.gd to the right-click menu** is always on with a package, because the package adds it for everyone. With the AppImage it is a switch, and turning it off removes only the entries the AppImage wrote.
+- **Add the put.gd upload entries to the right-click menu** adds **Upload with put.gd** and **Upload encrypted with put.gd** to your file manager. It is always on with a package, because the package adds them for everyone. With the AppImage it is a switch, and turning it off removes only the entries the AppImage wrote.
 - **Folders** is **Upload as a .zip** (the default), which makes one file and one link, or **Upload each file**, which gives each file its own link.
 
 ### Updates
@@ -39,36 +39,57 @@ These rows control [uploading from your file manager](file-manager.md).
 
 ## Capture
 
+How captures and recordings are taken.
+
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.avif 1368w, /_site/shots/capture-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.avif 1368w, /_site/shots/capture-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.webp 1368w, /_site/shots/capture-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/capture-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.webp 1368w, /_site/shots/capture-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Region selection and Capture delay.">
+  <img src="/_site/shots/capture-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.webp 1368w, /_site/shots/capture-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture: Region selection with While selecting, Capture delay, and Scrolling capture with Maximum height and the auto-scroll choices.">
 </picture>
+
+- **Region selection** sets **While selecting**: **Live desktop** (the default), or **Screenshot first** so open menus and tooltips are included. Recording always selects over the live desktop.
+- **Capture delay** sets **Wait before capturing**, the same choice as at the bottom of the window. **Also delay captures started by a hotkey** is off by default. See [capture after a delay](capture.md#capture-after-a-delay).
+- **Scrolling capture** sets **Maximum height (px)**, **Start with auto-scroll** and **Auto-scroll goes to the top first**. See [Capture a scrolling page](scrolling.md).
+- **Screen recording** sets the **Frame rate**: 30 frames per second (the default) or 60. **Microphone** chooses which microphone [recordings use](record.md#record-your-voice), and starts as **System default**. **Draw a ring at each click** [shows your clicks](record.md#show-your-clicks) in recordings, and is off by default.
+- **Capture style**, last on the page, puts screenshots on a backdrop. See [Style your screenshots](style.md).
+
+## Save & share
+
+Where captures go, whether they get a link, and what the files are called.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.avif 1368w, /_site/shots/save-share-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.avif 1368w, /_site/shots/save-share-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.webp 1368w, /_site/shots/save-share-light@2x.webp 2736w">
+  <img src="/_site/shots/save-share-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.webp 1368w, /_site/shots/save-share-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Save &amp; share: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Local copies and File names.">
+</picture>
+
+**Capture output:**
 
 - **Destination** is your [default destination](destinations.md#choose-the-default-destination), or **No destination**.
 - **Sharing** is **Destination default**, **Create a share link** or **Keep private**.
-- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**.
+- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. Files uploaded together, such as a folder uploaded file by file, always copy their links once, as one list.
 - **Different output for some actions** holds your exceptions, and reads **None** until you add one. Open it, click **Add an exception…** and pick an action, then set its **Destination** and **Sharing**.
 
-Further down the same page:
+**Local copies** has **Keep a local copy**, off by default, which saves files to the **Save to** folder, normally `put.gd` in Documents. **Different folders by file type** gives images, recordings, clipboard text and other files their own folders.
+
+Under **File names**, **Naming** is **Keep original names**, **Random names** or **Custom template**. Random names are a long UUID unless you set **Random name** to **Random characters**: then choose the **Length**, from 4 to 64 (12 by default), and whether to **Include capital letters** and **Include numbers**. Shorter names repeat sooner, and put.gd picks a new one if a name is taken. Open **Custom file-name pattern** to write templates for screen captures, clipboard images, clipboard text and copied files. Templates can use `{name}`, `{ext}`, `{yyyy}`, `{MM}`, `{dd}`, `{HH}`, `{mm}`, `{ss}` and `{uuid}`. The pattern row is hidden while **Random names** is chosen, and your templates are kept. **When a name exists** applies to uploads; local files always get a suffix.
+
+## Text & redaction
+
+The languages put.gd reads, your own words to hide, and the check before uploading.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.avif 1368w, /_site/shots/text-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.avif 1368w, /_site/shots/text-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.webp 1368w, /_site/shots/text-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture, further down: Text recognition with three languages, Always suggest redacting and Patterns (regular expressions).">
+  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Text &amp; redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions.">
 </picture>
 
-- **Region selection** sets **While selecting**: **Live desktop** (the default), or **Screenshot first** so open menus and tooltips are included. Recording always selects over the live desktop.
-- **Capture delay** sets **Wait before capturing**, the same choice as at the bottom of the window. **Also delay captures started by a hotkey** is off by default. See [capture after a delay](capture.md#capture-after-a-delay).
-- **Capture style** puts screenshots on a backdrop. See [Style your screenshots](style.md).
-- **Scrolling capture** sets **Maximum height (px)**, **Start with auto-scroll** and **Auto-scroll goes to the top first**. See [Capture a scrolling page](scrolling.md).
-- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), your [redaction list](sensitive-text.md#your-own-words-and-patterns), and **Check captures for sensitive text before uploading**. See [Check for private details](sensitive-text.md).
-- **Screen recording** sets the **Frame rate**: 30 frames per second (the default) or 60. **Microphone** chooses which microphone [recordings use](record.md#record-your-voice), and starts as **System default**. **Draw a ring at each click** [shows your clicks](record.md#show-your-clicks) in recordings, and is off by default.
-- **Local copies** has **Keep a local copy**, off by default, which saves files to the **Save to** folder, normally `put.gd` in Documents. **Different folders by file type** gives images, videos, text and other files their own folders.
-
-Under **File names**, **Naming** is **Keep original names**, **Random names** or **Custom template**. Random names are a long UUID unless you set **Random name** to **Random characters**: then choose the **Length**, from 4 to 64 (12 by default), and whether to **Include capital letters** and **Include numbers**. Shorter names repeat sooner, and put.gd picks a new one if a name is taken. Templates can use `{name}`, `{ext}`, `{yyyy}`, `{MM}`, `{dd}`, `{HH}`, `{mm}`, `{ss}` and `{uuid}`. **When a name exists** applies to uploads; local files always get a suffix.
+- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), Quick redact and the sensitive-text check: **Language**, **Second language** and **Third language**.
+- **My redaction list** holds your [own words and patterns](sensitive-text.md#your-own-words-and-patterns): **Words and phrases**, one per line, and **Regular expressions**.
+- **Sensitive text** has **Check captures for sensitive text before uploading**, off by default. While it is on, each kind, such as **Card numbers** or **Keys and tokens**, is **Off**, **Warn** or **Redact automatically**, and **Apply to all kinds** sets them all at once. See [Check for private details](sensitive-text.md).
 
 ## Hotkeys
 

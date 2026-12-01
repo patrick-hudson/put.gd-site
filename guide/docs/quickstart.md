@@ -6,7 +6,7 @@ In about two minutes you will capture part of your screen and have a link to it 
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-light.avif 489w, /_site/shots/tray-light@2x.avif 978w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.avif 489w, /_site/shots/tray-dark@2x.avif 978w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-light.webp 489w, /_site/shots/tray-light@2x.webp 978w">
-  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.webp 489w, /_site/shots/tray-dark@2x.webp 978w" width="489" height="752" loading="lazy" alt="The put.gd tray menu on GNOME: the capture actions from Capture region to Capture scrolling region, then Capture region &amp; edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.">
+  <img src="/_site/shots/tray-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 489px" srcset="/_site/shots/tray-dark.webp 489w, /_site/shots/tray-dark@2x.webp 978w" width="489" height="789" loading="lazy" alt="The put.gd tray menu on GNOME: Capture region, Capture region (encrypted) and the other capture actions to Capture scrolling region, then Capture region &amp; edit, Edit image and Record screen, then Copy text from region and Upload clipboard, then Capture delay and Capture output, then Open put.gd, Settings and Quit put.gd.">
 </picture>
 
 !!! note "Set up a destination first"
@@ -44,7 +44,7 @@ explains how.
 - **The hotkey does nothing.** Open **Settings → Hotkeys**. A row with a problem says so, and
   you can choose another key. See [hotkeys](settings.md#hotkeys).
 - **No link on the clipboard.** Uploads set to **Keep private** create no link. The sharing choice
-  is in **Settings → Capture**.
+  is in **Settings → Save & share**.
 
 You can also upload files by right-clicking them: see [Upload from your file manager](file-manager.md).
 

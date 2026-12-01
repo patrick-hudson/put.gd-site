@@ -566,13 +566,22 @@ class Story:
         if step.get('preferences'):
             self.patch({'preferences': step['preferences']})
             time.sleep(1.0)
+        archive = None
+        if step.get('archiveRoot'):
+            # A made-up Save to folder for the picture instead of the run's private one; nothing
+            # is saved while it is set, and the run's own folder comes back right after.
+            archive = dict(self.cli('settings.get')['document']['archive'])
+            self.patch({'archive': dict(archive, root=step['archiveRoot'])})
+            time.sleep(1.0)
         try:
             if step.get('window'):
                 self.main_window(step.get('view', 'settings'), step['window'])  # the size the other pages have after History
-            self.page(step, step.get('view', 'settings'), step.get('row'), step.get('scroll'))
+            self.page(step, step.get('view', 'settings'), step.get('row'), step.get('scroll'), step.get('page'))
         finally:
             if step.get('restore'):
                 self.patch({'preferences': step['restore']})
+            if archive is not None:
+                self.patch({'archive': archive})
 
     def destination(self, step):
         """A provider's destination form as Add destination shows it: a profile with the
@@ -617,20 +626,77 @@ class Story:
         self.set_theme('dark')
         self.reorder([i for i in order if i != pid] + [pid])  # the demo destination leads again
 
+    def encrypted_links(self, step):
+        """The demo destination's Encrypted links card, opened the way put.gd opens it from a
+        notice (`ui.encryptedLinks`). The demo destination passed Test upload and link at
+        setup, which also ran the encrypted-page check. `mode` "on" shows the card switched
+        on; it is switched back off afterwards, so no later upload is encrypted."""
+        mode = step.get('mode', 'off')
+        self.cli('ui.show', {'view': 'destinations'})  # the card's commands drive an open Destinations page
+        time.sleep(2.0)
+        profile = step.get('profile', 'demo')
+        if mode != 'off':
+            state = self.cli('ui.encryptedLinks', {'action': 'inspect', 'profileId': profile})
+            if not state.get('available'):
+                # The card's own Test upload and link, which also runs the encrypted-page check.
+                self.log(f'  encrypted links not available yet ({state.get("check")}); testing from the card')
+                self.cli('ui.encryptedLinks', {'action': 'test', 'profileId': profile}, retry=('setup_busy',))
+                deadline = time.monotonic() + 180
+                while not state.get('available') and time.monotonic() < deadline:
+                    time.sleep(2.0)
+                    state = self.cli('ui.encryptedLinks', {'action': 'inspect', 'profileId': profile})
+            if state.get('available'):
+                self.encrypt_mode(mode, profile)
+            else:
+                # The picture then shows the card as it stands, with its reason; the log says so.
+                self.log(f'  WARNING: the encrypted-page check did not pass; keeping Off: {json.dumps(state)[:300]}')
+                mode = 'off'
+        try:
+            state = self.cli('ui.encryptedLinks', {'action': 'inspect', 'profileId': profile})
+            self.log(f'  encrypted links: {json.dumps(state)[:300]}')
+            self.cli('ui.encryptedLinks', {'action': 'show', 'profileId': profile})
+            time.sleep(2.5)
+            self.park()
+            window = self.locate(settle=10.0)
+            self.anchors[step['id']] = {'window': window}
+            for theme in ('dark', 'light'):
+                self.set_theme(theme)
+                self.park()
+                self.keep(step['id'], theme)
+            self.set_theme('dark')
+        finally:
+            if mode != 'off':
+                self.cli('ui.show', {'view': 'destinations'})
+                time.sleep(1.0)
+                self.encrypt_mode('off', profile)
+
+    def encrypt_mode(self, mode, profile='demo'):
+        """The card's Encrypted links choice, set as the card sets it (refused until the check passed)."""
+        self.cli('ui.encryptedLinks', {'action': 'mode', 'profileId': profile, 'mode': mode})
+        time.sleep(1.0)
+
     def reorder(self, order):
         revision = self.cli('settings.get')['metadata']['observedRevision']
         self.cli('settings.reorderProfiles', {'order': order, 'expectedRevision': revision})
         time.sleep(1.0)
 
-    def page(self, step, view, row=None, scroll=None):
-        """A page of the main window, as History left it. `row` picks a Settings category
-        by a real click in its rail (the first row is what the page opens on). `scroll` then
-        drags the page's scrollbar down by that many (logical) pixels."""
+    def page(self, step, view, row=None, scroll=None, key=None):
+        """A page of the main window, as History left it. `key` picks a Settings page by its
+        stable key (General, Capture, Output, Text, Shortcuts, Advanced, Errors) the way its rail
+        row does; `row` picks one by a real click in the rail (the first row is what the page
+        opens on). `scroll` then drags the page's scrollbar down by that many (logical) pixels,
+        or to the window's bottom edge for "end"."""
         self.cli('ui.show', {'view': view})
         time.sleep(2.0)
         self.park()
         window = self.locate()
-        if row is not None:
+        if key is not None:
+            shown = self.cli('ui.settingsPage', {'action': 'show', 'page': key})
+            if not any(p.get('page') == key and p.get('current') for p in shown.get('pages') or []):
+                raise StoryError(f'Settings did not show the {key} page: {json.dumps(shown.get("pages"))[:300]}')
+            time.sleep(1.5)
+            self.park()
+        elif row is not None:
             # Row 0 is General (a plain `if row` skipped it). Twice, since a click on the
             # selected row is harmless and one has been lost after another Settings step.
             x, y, pitch = (v * self.scale for v in SETTINGS_RAIL)
@@ -640,7 +706,8 @@ class Story:
             self.park()
         if scroll:
             x, y = window[0] + window[2] - SCROLLBAR[0] * self.scale, window[1] + SCROLLBAR[1] * self.scale
-            self.drag((x, y), (x, y + scroll * self.scale))
+            end = window[1] + window[3] - 8 * self.scale if scroll == 'end' else y + scroll * self.scale
+            self.drag((x, y), (x, end))
             time.sleep(1.0)
             self.park()
         self.anchors[step['id']] = {'window': window}
@@ -788,7 +855,7 @@ class Story:
                     'file-upload': self.file_upload, 'history': self.history, 'destinations': self.destinations,
                     'destination': self.destination, 'settings': self.settings, 'tray': self.tray,
                     'file-manager': self.file_manager, 'about': self.about,
-                    'desktop': self.desktop, 'sensitive': self.sensitive}
+                    'desktop': self.desktop, 'sensitive': self.sensitive, 'encrypted-links': self.encrypted_links}
         self.set_theme('dark')
         for step in self.cfg['story']:
             if steps and step['id'] not in steps:
