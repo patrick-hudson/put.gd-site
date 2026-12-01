@@ -170,4 +170,4 @@ put.gd found no microphone it can open. Hover over the box for the reason.
 
 For one failed upload, click **Save diagnostics…** on its History item, or **Save diagnostics for this operation** on its [Error log](settings.md#error-log) entry, instead.
 
-The package never holds credentials, tokens, signed links, file contents or clipboard text. It does include any [false-alarm reports](sensitive-text.md#report-a-false-alarm) you saved, and their pictures and text are not redacted: the preview lists them before you save.
+Apart from any [false-alarm reports](sensitive-text.md#report-a-false-alarm) you saved, the package never holds credentials, tokens, signed links, file contents, screenshots or clipboard text. A false-alarm report is a picture of your screen and the text read from it, unredacted, so it can show a password, a key or anything else that was on screen. The preview says when the package includes reports: look through them before you attach the package to a public issue.

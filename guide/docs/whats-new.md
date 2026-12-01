@@ -74,7 +74,7 @@ This stable release follows 26.1105.3906. It adds new places to upload to, a che
 
 ### Catch private details before they upload
 
-Turn on **Check captures for sensitive text before uploading** in **Settings → Text & redaction → Text recognition**. put.gd then reads each capture before it uploads and looks for card numbers, keys and tokens, email addresses, phone numbers, IP addresses, your username and name, and your own words and patterns. For each kind you choose **Off**, **Warn** or **Redact automatically**.
+Turn on **Check captures for sensitive text before uploading** in **Settings → Text & redaction → Sensitive text**. put.gd then reads each capture before it uploads and looks for card numbers, keys and tokens, email addresses, phone numbers, IP addresses, your username and name, and your own words and patterns. For each kind you choose **Off**, **Warn** or **Redact automatically**.
 
 When it warns, a small panel shows a preview with the covers in place, never the text itself, and four buttons: **Redact and upload**, **Open in editor**, **Upload anyway** and **Cancel**. Kinds set to **Redact automatically** are covered and uploaded without asking. If the check can't finish, put.gd asks instead of uploading. See [Check for private details](sensitive-text.md).
 

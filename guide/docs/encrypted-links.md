@@ -22,9 +22,9 @@ Encrypted links are off until you turn them on, one destination at a time.
 1. Open the put.gd window and choose **Destinations**.
 2. Select your destination and find its **Encrypted links** card.
 3. Click **Test upload and link** in the card. A destination needs one passed test before it can encrypt, even one whose uploads already work.
-4. When the test passes, set **Encrypted links** to **On**, or to **On with a passphrase**.
+4. When the test passes, set **Encrypted links** to **On**, or to **On with a passphrase**. For a passphrase, type it in **Passphrase** and click **Save passphrase**.
 
-From then on, uploads to that destination are encrypted. If the test fails, the card says why, for example when the destination's links aren't https or it serves web pages as downloads. Fix that and test again.
+From then on, uploads to that destination are encrypted. Encrypted links need sharing that creates a link: with **Keep private**, **Encrypt** can't be turned on. If the test fails, the card says why, for example when the destination's links aren't https or it serves web pages as downloads. Fix that and test again.
 
 Changing where the destination uploads, or storing new keys for it, needs a new test before it encrypts again.
 
@@ -67,6 +67,7 @@ A file over 64 MB uploads as the page plus a `.bin` file beside it, which needs 
 | Who | Can they open the file? |
 | --- | --- |
 | Someone who can read your bucket: a leaked key, the cloud provider, a backup | No. They see scrambled data. |
+| Someone who can change files in your bucket | Possibly. They could swap the page for one that steals the key from the next person who opens the link. Keep write access to your storage to yourself. |
 | Server logs, CDNs and link scanners that fetch the address | No. They never get the part after `#`. |
 | The chat or email service you send the link through | Yes. It receives the whole link. Add a passphrase and send it another way. |
 | Anyone the link is forwarded to | Yes, unless you set a passphrase. |

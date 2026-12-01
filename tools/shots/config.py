@@ -210,7 +210,7 @@ def validate_shots(cfg, media_ids=None):
             errors.append(f'{where}: page must be one of {list(SETTINGS_PAGES)}')
         if kind == 'settings' and 'page' in step and 'row' in step:
             errors.append(f'{where}: page and row both pick a Settings page; use page')
-        if kind == 'settings' and 'archiveRoot' in step and not re.fullmatch(r'/home/[a-z]+(/[A-Za-z0-9._-]+)+', str(step['archiveRoot'])):
+        if kind == 'settings' and 'archiveRoot' in step and (not re.fullmatch(r'/home/[a-z]+(/[A-Za-z0-9._-]+)+', str(step['archiveRoot'])) or {'.', '..'} & set(str(step['archiveRoot']).split('/'))):
             errors.append(f'{where}: archiveRoot must be an absolute example folder under /home')
         if kind == 'encrypted-links' and step.get('mode', 'off') not in ENCRYPT_MODES:
             errors.append(f'{where}: mode must be one of {list(ENCRYPT_MODES)}')

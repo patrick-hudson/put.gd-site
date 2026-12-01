@@ -122,6 +122,7 @@ class Config(unittest.TestCase):
         self.assertTrue(self.errors_after(lambda c: step(c, 'general').update(scroll=True)))
         self.assertTrue(self.errors_after(lambda c: step(c, 'encrypted').update(mode='passphrase')))
         self.assertTrue(self.errors_after(lambda c: step(c, 'save-share').update(archiveRoot='/tmp/x')))
+        self.assertTrue(self.errors_after(lambda c: step(c, 'save-share').update(archiveRoot='/home/alice/../../tmp')))
 
     def test_unknown_step_media_and_duplicates(self):
         self.assertTrue(self.errors_after(lambda c: c['shots'][0].update(step='nope')))

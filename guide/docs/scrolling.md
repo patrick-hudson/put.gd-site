@@ -14,7 +14,7 @@ Get one tall image of something longer than your screen, such as a web page, a d
 3. Scroll down with the mouse wheel, the touchpad, the keys or the scrollbar. The image grows as the page moves.
 4. Click **Done** at the end, or press your scrolling capture key again.
 
-The result is one PNG. It goes where **Capture region** sends its captures, unless you give **Capture scrolling region** its own [exception](settings.md#capture).
+The result is one PNG. It goes where **Capture region** sends its captures, unless you give **Capture scrolling region** its own [exception](settings.md#save-share).
 
 ## Let put.gd scroll for you
 

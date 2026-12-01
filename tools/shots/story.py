@@ -645,12 +645,9 @@ class Story:
                 while not state.get('available') and time.monotonic() < deadline:
                     time.sleep(2.0)
                     state = self.cli('ui.encryptedLinks', {'action': 'inspect', 'profileId': profile})
-            if state.get('available'):
-                self.encrypt_mode(mode, profile)
-            else:
-                # The picture then shows the card as it stands, with its reason; the log says so.
-                self.log(f'  WARNING: the encrypted-page check did not pass; keeping Off: {json.dumps(state)[:300]}')
-                mode = 'off'
+            if not state.get('available'):
+                raise StoryError(f'the encrypted-page check did not pass, so the card can\'t be shown On: {json.dumps(state)[:300]}')
+            self.encrypt_mode(mode, profile)
         try:
             state = self.cli('ui.encryptedLinks', {'action': 'inspect', 'profileId': profile})
             self.log(f'  encrypted links: {json.dumps(state)[:300]}')
