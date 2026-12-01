@@ -11,7 +11,8 @@ python3 tools/shots/capture.py --host f44 --release v26.1201.7501
 ```
 
 Rerun it whenever the app's UI changes, then run `python3 tools/guide_pictures.py`
-so the user guide's picture blocks pick up any new sizes. It takes about 20 minutes
+so the user guide's picture blocks pick up any new sizes, and `python3 tools/og.py` so the
+link preview (`public/_site/og.png`, cut from `desktop-dark@2x`) shows the same build. It takes about 20 minutes
 (12 on the desktop, the rest encoding) and is safe to
 rerun: it restores the host at the end, and a rerun first repairs anything an
 interrupted run left behind.
