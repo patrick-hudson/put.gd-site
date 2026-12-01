@@ -49,7 +49,7 @@ The upload still works, but nothing is copied to your clipboard. The notificatio
 
 ## Good to know
 
-- **Names.** An upload never replaces a file on the server. A name that is taken is handled by **When a name exists** in **Settings → Capture → File names**.
+- **Names.** An upload never replaces a file on the server. A name that is taken is handled by **When a name exists** in **Settings → Save & share → File names**.
 - **Cancelling** removes the part already on the server, or tells you which file to check.
 - **Deleting.** **Delete from destination…** removes a file only while it is still the one uploaded, from the same server.
 - **Not supported.** Servers that offer only SCP or a shell, without SFTP.

@@ -40,7 +40,7 @@ About half a second for a paragraph, and several seconds for an area packed with
 English comes with put.gd. By default put.gd also reads your desktop's language, if its data is installed.
 
 1. Install your distribution's Tesseract package for the language. For German that is `tesseract-ocr-deu` on Ubuntu, Mint and Debian, `tesseract-langpack-deu` on Fedora, or `tesseract-data-deu` on Arch.
-2. Open **Settings → Capture → Text recognition**.
+2. Open **Settings → Text & redaction → Text recognition**.
 3. Choose up to three: **Language**, **Second language** and **Third language**.
 
 You can also put a language's `.traineddata` file in `~/.local/share/putgd/tessdata/`. put.gd never downloads language data.

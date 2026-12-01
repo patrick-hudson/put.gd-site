@@ -6,11 +6,11 @@ Have put.gd read each capture before it uploads, and warn you or cover it when i
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.avif 672w, /_site/shots/sensitive-light@2x.avif 1344w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.avif 672w, /_site/shots/sensitive-dark@2x.avif 1344w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.webp 672w, /_site/shots/sensitive-light@2x.webp 1344w">
-  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.webp 672w, /_site/shots/sensitive-dark@2x.webp 1344w" width="672" height="371" loading="lazy" alt="The Sensitive text found panel: the capture shows a card number and 2 keys or tokens, with a preview that covers them, and the buttons Cancel, Open in editor, Upload anyway and Redact and upload.">
+  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.webp 672w, /_site/shots/sensitive-dark@2x.webp 1344w" width="672" height="390" loading="lazy" alt="The Sensitive text found panel: the capture shows a card number and 2 keys or tokens, with a preview that covers them, and the buttons Cancel, Open in editor, Upload anyway and Redact and upload.">
 </picture>
 
-1. Open **Settings → Capture** and scroll to **Text recognition**.
-2. Turn on **Check captures for sensitive text before uploading**. It is off until you do.
+1. Open **Settings → Text & redaction**.
+2. Turn on **Check captures for sensitive text before uploading**. It is off until you do. The kinds below it show once it is on.
 3. For each kind of text, choose **Off**, **Warn** or **Redact automatically**.
 
 **Card numbers**, **Keys and tokens** and **My redaction list** start on **Warn**. **Email addresses**, **Phone numbers**, **IP addresses** and **My username and name** start **Off**, because many screenshots show some of those. **Apply to all kinds** sets them all at once.
@@ -33,7 +33,13 @@ The panel has no title bar: drag it by its body. If another window hides it, cli
 
 If put.gd couldn't finish checking, it asks you anyway and says why. It never uploads a capture it couldn't check without asking.
 
-A page in a script put.gd isn't reading, such as Chinese, Russian or Hebrew on an English system, can come back as random-looking letters that the check mistakes for a key. Adding that language and choosing it in **Settings → Capture → Text recognition** can help (see [other languages](copy-text.md#other-languages)). A row of menu words run together, such as a news site's trending links, can also be taken for a key now and then. Choose **Upload anyway** when nothing in the capture is secret. IP address checks skip `127.0.0.1` and `0.0.0.0`.
+## Report a false alarm
+
+If the panel flagged something that isn't sensitive, select **Not sensitive** on its "Check the image before uploading" line. put.gd saves a false-alarm report for diagnostics and says "Report saved for diagnostics." Nothing uploads or changes: the panel stays open, and you still choose what happens to the capture. **Not sensitive** is also beside **Quick redact** in the editor that **Open in editor** opens.
+
+The report stays on this computer, in put.gd's state folder next to its logs (normally `~/.local/state/putgd/false-alarms/`). It holds the capture as it was checked, the capture with the suggested covers, the text put.gd read and which rule matched. It leaves out your destination settings, saved keys and the words on your redaction list. The pictures and text aren't redacted, though: whatever was on your screen is in the report as it was. Reports are removed after 14 days, or sooner when they pass 50 MB, like the logs, and **Clear logs…** in [Settings → Advanced](settings.md#advanced) deletes them. A [diagnostics package](troubleshooting.md#get-help) you create includes them.
+
+A page in a script put.gd isn't reading, such as Chinese, Russian or Hebrew on an English system, can come back as random-looking letters that the check mistakes for a key. Adding that language and choosing it in **Settings → Text & redaction → Text recognition** can help (see [other languages](copy-text.md#other-languages)). A row of menu words run together, such as a news site's trending links, can also be taken for a key now and then. Choose **Upload anyway** when nothing in the capture is secret. IP address checks skip `127.0.0.1` and `0.0.0.0`.
 
 After an upload it covered, the notification says what, such as "Covered 1 card number." With **Keep a local copy** on, both the covered image and the original, with `-original` in its name, stay on this computer.
 
@@ -51,13 +57,13 @@ The check takes about a quarter to half a second for a region on our test machin
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.avif 1368w, /_site/shots/text-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.avif 1368w, /_site/shots/text-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.webp 1368w, /_site/shots/text-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture, further down: Text recognition with three languages, Always suggest redacting and Patterns (regular expressions). The check for sensitive text is below these.">
+  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Text &amp; redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions. The Sensitive text check is below these.">
 </picture>
 
-**My redaction list** covers words you choose, such as a host name, a client or a project name. Add them in **Settings → Capture → Text recognition**:
+**My redaction list** covers words you choose, such as a host name, a client or a project name. Add them in **Settings → Text & redaction → My redaction list**:
 
-- **Always suggest redacting** takes one word or phrase per line. Case and accents don't matter, and `Project Aurora` also covers `project-aurora`.
-- **Patterns (regular expressions)** takes one pattern per line, such as `\bJIRA-\d+\b` for ticket numbers.
+- **Words and phrases** takes one word or phrase per line. Case and accents don't matter, and `Project Aurora` also covers `project-aurora`.
+- **Regular expressions** takes one pattern per line, such as `\bJIRA-\d+\b` for ticket numbers.
 
 The list stays on this computer. It is never uploaded or written to put.gd's logs.
 

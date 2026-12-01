@@ -6,20 +6,28 @@ By the end of this page you will have uploaded a file or folder with a right-cli
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.avif 954w, /_site/shots/file-manager-light@2x.avif 1908w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.avif 954w, /_site/shots/file-manager-dark@2x.avif 1908w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.webp 954w, /_site/shots/file-manager-light@2x.webp 1908w">
-  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="702" loading="lazy" alt="The Files window with a photo selected and its right-click menu open; Upload with put.gd is near the bottom of the menu.">
+  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="734" loading="lazy" alt="The Files window with a photo selected and its right-click menu open; Upload with put.gd and Upload encrypted with put.gd are near the bottom of the menu.">
 </picture>
 
 1. Right-click one or more files or folders.
-2. Choose **Upload with put.gd**. In Thunar it is under **Send To**. With the AppImage, Files and Caja show it under **Scripts**.
+2. Choose **Upload with put.gd**, or **Upload encrypted with put.gd** for an [encrypted link](#encrypted-uploads). In Thunar they are under **Send To**. With the AppImage, Files and Caja show them under **Scripts**.
 
 ## What happens
 
 There is no confirmation step. The upload starts right away.
 
 - **Destination.** It goes to your capture destination, or to your only destination if you have not chosen one. If put.gd cannot tell which to use, Settings opens on **Destinations**. See [Set up a destination](destinations.md).
-- **Link.** The link is copied, as for a [capture](capture.md). Uploads set to **Keep private** create no link and leave your clipboard alone.
+- **Link.** The link is copied, as for a [capture](capture.md). Several files uploaded together copy their links once, as one list. Uploads set to **Keep private** create no link and leave your clipboard alone.
 - **Notification.** You get one when it finishes or fails, unless **Show desktop notifications** is off.
 - **History.** The upload appears in [History](history.md).
+
+## Encrypted uploads
+
+**Upload encrypted with put.gd**, beside **Upload with put.gd**, uploads the same files as [encrypted links](encrypted-links.md): to the same destination, with its passphrase setting. A folder becomes one encrypted `.zip`, or one encrypted link per file with **Upload each file**. Nothing is ever uploaded unencrypted from this entry.
+
+- It needs a destination that has passed **Test upload and link**. If yours hasn't, nothing uploads: the notice says so and opens the destination's **Encrypted links** card, with the test one click away.
+- Proton Drive, Nextcloud and SFTP without a **Link address** can't make encrypted links. With one of them as your capture destination, most file managers hide the entry, and it comes back when you switch to one that can, with no restart. File managers that keep it show a notice instead of uploading.
+- A file too large to encrypt is skipped and the rest still upload. [History](history.md) shows which one wasn't uploaded.
 
 ## Which file managers have it
 
@@ -48,13 +56,15 @@ Choose how folders upload in **Settings → General → File manager → Folders
 
 ## Turn the entry on or off
 
-With a package the entry is always on. With the AppImage, the first run adds it and shows a notice: "Upload with put.gd is now in your file manager's right-click menu." To turn it off or back on, use **Settings → General → File manager → File manager menu**.
+With a package the entries are always on. With the AppImage, the first run adds them and shows a notice saying it added **Upload with put.gd** and **Upload encrypted with put.gd** to your file manager's right-click menu. To turn it off or back on, use **Settings → General → File manager → File manager menu**.
 
 ## If the entry does not appear yet
 
 Files keeps running after you close its last window, so the entry may appear only after it restarts. Caja and PCManFM can also need a restart. Logging out and back in restarts them all.
 
 With the AppImage, the first-run notice names the file manager if it needs a restart. If your desktop's notifications can show buttons, the notice offers **Restart Files**, or the same for PCManFM. This closes all of that file manager's windows.
+
+If you used the AppImage before installing the DEB or RPM, its old menu entries could hide the package's, so Dolphin and some others showed only **Upload with put.gd**, or entries that still ran the AppImage. When the package's put.gd starts, it moves those old entries aside, into a dated folder under `~/.local/state/putgd/file-manager-replaced/`, so both entries show. Files you edited yourself are never deleted: most stay where they are, and the rest are moved to that folder too.
 
 ## What is refused
 

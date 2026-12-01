@@ -51,5 +51,5 @@ When a private link expires, the file stays in the bucket until you delete it fr
 ## Good to know
 
 - Backblaze has to be set up as its own destination. Uploads through the S3 form fail.
-- put.gd never uploads over a file you can see. When a name exists, choose **Add a unique suffix** or **Skip duplicate names** in **Settings → Capture**. **Replace the checked object** isn't available on Backblaze.
+- put.gd never uploads over a file you can see. When a name exists, choose **Add a unique suffix** or **Skip duplicate names** in **Settings → Save & share → File names**. **Replace the checked object** isn't available on Backblaze.
 - A file can be up to 10 TB.

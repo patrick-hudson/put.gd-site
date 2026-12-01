@@ -85,20 +85,20 @@ put.gd looks for copied files first, then an image, then text. A copied web addr
 
 ## Where captures go
 
-Go to **Settings → Capture**, or open **Capture output** in the tray menu and choose **Change output…**.
+Go to **Settings → Save & share**, or open **Capture output** in the tray menu and choose **Change output…**.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.avif 1368w, /_site/shots/capture-settings-light@2x.avif 2736w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.avif 1368w, /_site/shots/capture-settings-dark@2x.avif 2736w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-light.webp 1368w, /_site/shots/capture-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/capture-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-settings-dark.webp 1368w, /_site/shots/capture-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Capture: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Region selection and Capture delay.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.avif 1368w, /_site/shots/save-share-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.avif 1368w, /_site/shots/save-share-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-light.webp 1368w, /_site/shots/save-share-light@2x.webp 2736w">
+  <img src="/_site/shots/save-share-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-dark.webp 1368w, /_site/shots/save-share-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Save &amp; share: Capture output with Destination, Sharing, After uploading and Different output for some actions, then Local copies and File names.">
 </picture>
 
 - **Destination** is where uploads go. **No destination** turns uploads off. To add one, see [Set up a destination](destinations.md).
 - **Sharing** decides whether an upload gets a link.
 - **Different output for some actions** sends one action somewhere else.
 
-[Settings → Capture](settings.md#capture) explains every row.
+[Settings → Save & share](settings.md#save-share) explains every row.
 
 **Keep a local copy** is further down the same page, under **Local copies**. Files go to the **Save to** folder, which starts as `put.gd` inside your Documents folder.
 
