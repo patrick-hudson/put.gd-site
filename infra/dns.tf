@@ -2,6 +2,16 @@ data "aws_route53_zone" "zone" {
   name = var.zone_name
 }
 
+resource "aws_route53_record" "apex_txt" {
+  zone_id = data.aws_route53_zone.zone.zone_id
+  name    = trimsuffix(var.zone_name, ".")
+  type    = "TXT"
+  ttl     = 300
+  records = [
+    "google-site-verification=wNzpp8a-vopjYawJsTXo9FAtk3hXCimACOXBpK6J-Kw",
+  ]
+}
+
 resource "aws_route53_record" "pages" {
   for_each = {
     admin = "putgd-admin.pages.dev"
