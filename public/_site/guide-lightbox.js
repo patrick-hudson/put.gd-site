@@ -1,5 +1,5 @@
 // put.gd user guide: accessible click-to-expand image lightbox.
-// Progressive enhancement: without JS, screenshots render normally inside the guide.
+// Progressive enhancement: without JS (or without <dialog>), screenshots render normally inside the guide.
 (() => {
   "use strict";
 
@@ -75,19 +75,15 @@
     return (img.getAttribute("alt") || "").trim();
   }
 
-  function isEligibleImage(img) {
-    if (!img || img.closest(EXCLUDED_ANCESTORS) || img.closest(".guide-shot-trigger")) return false;
+  // Strictly scope enhancement to explicit guide screenshots (.shot) inside guide content.
+  function isEligibleShot(target, img) {
+    if (!target || !img) return false;
+    if (!target.classList.contains("shot") && !img.classList.contains("shot")) return false;
+    if (target.closest(EXCLUDED_ANCESTORS) || img.closest(EXCLUDED_ANCESTORS)) return false;
+    if (target.closest(".guide-shot-trigger") || img.closest(".guide-shot-trigger")) return false;
     for (const cls of IGNORED_IMG_CLASSES) {
       if (img.classList.contains(cls)) return false;
     }
-    const isShot = img.classList.contains("shot") || Boolean(img.closest("picture.shot"));
-    if (isShot) return true;
-
-    const src = (img.getAttribute("src") || "").split(/[?#]/)[0].toLowerCase();
-    if (src.endsWith(".svg")) return false;
-    if (img.closest("h1, h2, h3, h4, h5, h6, .admonition-title")) return false;
-    const declaredWidth = parseInt(img.getAttribute("width") || "", 10);
-    if (!Number.isNaN(declaredWidth) && declaredWidth > 0 && declaredWidth < 48) return false;
     return true;
   }
 
@@ -104,6 +100,7 @@
 
   let activeTrigger = null;
   let zoomMode = "fit"; // "fit" | "actual"
+  let isImageLoaded = false;
   let dragState = null;
   let suppressNextClick = false;
   let backdropPointerDown = false;
@@ -122,7 +119,7 @@
     dialog.setAttribute("aria-modal", "true");
     dialog.setAttribute("aria-label", "Expanded screenshot");
     dialog.dataset.zoom = "fit";
-    dialog.dataset.canZoom = "true";
+    dialog.dataset.canZoom = "false";
 
     const chrome = document.createElement("div");
     chrome.className = "guide-lightbox__chrome";
@@ -139,7 +136,7 @@
 
     shortcutsEl = document.createElement("span");
     shortcutsEl.className = "guide-lightbox__shortcuts";
-    shortcutsEl.textContent = "Click image for 100% · Esc to close";
+    shortcutsEl.textContent = "Esc to close";
 
     meta.append(scaleBadge, shortcutsEl);
 
@@ -173,11 +170,6 @@
     picture = document.createElement("picture");
     picture.className = "guide-lightbox__picture";
 
-    modalImg = document.createElement("img");
-    modalImg.className = "guide-lightbox__img";
-    modalImg.decoding = "sync";
-    picture.appendChild(modalImg);
-
     canvas.appendChild(picture);
     stage.appendChild(canvas);
 
@@ -201,7 +193,7 @@
   function updateZoomButton() {
     if (!zoomBtn || !scaleBadge) return;
     const isActual = zoomMode === "actual";
-    const canZoom = dialog && dialog.dataset.canZoom !== "false";
+    const canZoom = Boolean(isImageLoaded && dialog && dialog.dataset.canZoom === "true");
 
     zoomBtn.replaceChildren(
       isActual ? ICONS.zoomOut() : ICONS.zoomIn(),
@@ -214,7 +206,7 @@
     if (isActual) {
       scaleBadge.textContent = "100%";
       if (shortcutsEl) shortcutsEl.textContent = "Drag to pan · Click to fit · Esc to close";
-    } else if (modalImg && modalImg.naturalWidth > 0 && modalImg.clientWidth > 0) {
+    } else if (isImageLoaded && modalImg && modalImg.naturalWidth > 0 && modalImg.clientWidth > 0) {
       const pct = Math.min(100, Math.round((modalImg.clientWidth / modalImg.naturalWidth) * 100));
       scaleBadge.textContent = pct >= 100 ? "100%" : `Fit (${pct}%)`;
       if (shortcutsEl) {
@@ -222,21 +214,25 @@
       }
     } else {
       scaleBadge.textContent = "Fit";
-      if (shortcutsEl) shortcutsEl.textContent = "Click image for 100% · Esc to close";
+      if (shortcutsEl) shortcutsEl.textContent = "Esc to close";
     }
   }
 
   function syncZoomCapability() {
-    if (!dialog || !dialog.open || !modalImg || !stage) return;
-    if (!modalImg.naturalWidth || !modalImg.naturalHeight) {
-      dialog.dataset.canZoom = "true";
+    if (!dialog || !dialog.open || !stage) return;
+    if (!isImageLoaded || !modalImg || !modalImg.naturalWidth || !modalImg.naturalHeight) {
+      dialog.dataset.canZoom = "false";
+      if (zoomMode === "actual") {
+        setZoom("fit");
+        return;
+      }
       updateZoomButton();
       return;
     }
 
     const styles = getComputedStyle(stage);
-    const padX = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
-    const padY = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+    const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+    const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
     const availW = Math.max(1, stage.clientWidth - padX);
     const availH = Math.max(1, stage.clientHeight - padY);
 
@@ -249,25 +245,52 @@
     updateZoomButton();
   }
 
+  function clearDrag(suppressClick) {
+    if (dragState && dragState.captured && stage && stage.releasePointerCapture) {
+      try {
+        stage.releasePointerCapture(dragState.pointerId);
+      } catch {
+        // Capture may already have been released.
+      }
+    }
+    if (suppressClick) {
+      suppressNextClick = true;
+      setTimeout(() => {
+        suppressNextClick = false;
+      }, 0);
+    }
+    if (dialog) {
+      delete dialog.dataset.dragging;
+    }
+    dragState = null;
+  }
+
   function setZoom(mode, focalPoint) {
     if (!dialog || !stage || !modalImg) return;
-    if (mode === "actual" && dialog.dataset.canZoom === "false") return;
+    if (mode === "actual" && (!isImageLoaded || dialog.dataset.canZoom !== "true")) return;
 
     zoomMode = mode;
     dialog.dataset.zoom = mode;
-    delete dialog.dataset.dragging;
-    dragState = null;
+    clearDrag(false);
 
     if (mode === "actual") {
-      // Scroll so the clicked point (or image center) lands in the center of the viewport.
+      // Scroll so the clicked content coordinate (or image center) lands in the middle of the stage.
       const rx = focalPoint ? focalPoint.rx : 0.5;
       const ry = focalPoint ? focalPoint.ry : 0.5;
       requestAnimationFrame(() => {
-        if (!dialog || !dialog.open || zoomMode !== "actual") return;
+        if (!dialog || !dialog.open || zoomMode !== "actual" || !modalImg) return;
+        const stageRect = stage.getBoundingClientRect();
+        const imgRect = modalImg.getBoundingClientRect();
+        const imgLeft = imgRect.left - stageRect.left + stage.scrollLeft + (modalImg.clientLeft || 0);
+        const imgTop = imgRect.top - stageRect.top + stage.scrollTop + (modalImg.clientTop || 0);
+        const contentW = modalImg.clientWidth || modalImg.naturalWidth;
+        const contentH = modalImg.clientHeight || modalImg.naturalHeight;
+        const targetX = imgLeft + contentW * rx;
+        const targetY = imgTop + contentH * ry;
         const maxX = Math.max(0, stage.scrollWidth - stage.clientWidth);
         const maxY = Math.max(0, stage.scrollHeight - stage.clientHeight);
-        stage.scrollLeft = Math.round(Math.max(0, Math.min(maxX, stage.scrollWidth * rx - stage.clientWidth / 2)));
-        stage.scrollTop = Math.round(Math.max(0, Math.min(maxY, stage.scrollHeight * ry - stage.clientHeight / 2)));
+        stage.scrollLeft = Math.round(Math.max(0, Math.min(maxX, targetX - stage.clientWidth / 2)));
+        stage.scrollTop = Math.round(Math.max(0, Math.min(maxY, targetY - stage.clientHeight / 2)));
         updateZoomButton();
       });
     } else {
@@ -297,31 +320,31 @@
     return true;
   }
 
+  function handleImageClick(e) {
+    e.stopPropagation();
+    backdropPointerDown = false;
+    if (suppressNextClick) {
+      suppressNextClick = false;
+      return;
+    }
+    if (zoomMode === "fit") {
+      if (!isImageLoaded || dialog.dataset.canZoom !== "true") return;
+      const rect = modalImg.getBoundingClientRect();
+      const contentLeft = rect.left + (modalImg.clientLeft || 0);
+      const contentTop = rect.top + (modalImg.clientTop || 0);
+      const contentW = modalImg.clientWidth || rect.width;
+      const contentH = modalImg.clientHeight || rect.height;
+      const rx = contentW > 0 ? Math.max(0, Math.min(1, (e.clientX - contentLeft) / contentW)) : 0.5;
+      const ry = contentH > 0 ? Math.max(0, Math.min(1, (e.clientY - contentTop) / contentH)) : 0.5;
+      setZoom("actual", { rx, ry });
+    } else {
+      setZoom("fit");
+    }
+  }
+
   function wireDialogEvents() {
     closeBtn.addEventListener("click", () => closeLightbox());
     zoomBtn.addEventListener("click", () => toggleZoom());
-
-    modalImg.addEventListener("load", () => {
-      syncZoomCapability();
-    });
-
-    modalImg.addEventListener("click", (e) => {
-      e.stopPropagation();
-      backdropPointerDown = false;
-      if (suppressNextClick) {
-        suppressNextClick = false;
-        return;
-      }
-      if (zoomMode === "fit") {
-        if (dialog.dataset.canZoom === "false") return;
-        const rect = modalImg.getBoundingClientRect();
-        const rx = rect.width > 0 ? Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) : 0.5;
-        const ry = rect.height > 0 ? Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height)) : 0.5;
-        setZoom("actual", { rx, ry });
-      } else {
-        setZoom("fit");
-      }
-    });
 
     // Mouse drag-to-pan when zoomed to 100%; touch uses native momentum scrolling.
     stage.addEventListener("pointerdown", (e) => {
@@ -336,12 +359,17 @@
           scrollLeft: stage.scrollLeft,
           scrollTop: stage.scrollTop,
           moved: false,
+          captured: false,
         };
       }
     });
 
     stage.addEventListener("pointermove", (e) => {
       if (!dragState || e.pointerId !== dragState.pointerId) return;
+      if (typeof e.buttons === "number" && (e.buttons & 1) === 0) {
+        clearDrag(dragState.moved);
+        return;
+      }
       const dx = e.clientX - dragState.startX;
       const dy = e.clientY - dragState.startY;
       if (!dragState.moved && Math.hypot(dx, dy) > 6) {
@@ -350,6 +378,7 @@
         if (stage.setPointerCapture) {
           try {
             stage.setPointerCapture(e.pointerId);
+            dragState.captured = true;
           } catch {
             // Pointer capture can fail if pointer is already released.
           }
@@ -362,19 +391,15 @@
     });
 
     const endDrag = (e) => {
-      if (!dragState || e.pointerId !== dragState.pointerId) return;
-      if (dragState.moved) {
-        suppressNextClick = true;
-        setTimeout(() => {
-          suppressNextClick = false;
-        }, 0);
-      }
-      delete dialog.dataset.dragging;
-      dragState = null;
+      if (!dragState) return;
+      if (e && e.pointerId !== undefined && e.pointerId !== dragState.pointerId) return;
+      clearDrag(dragState.moved);
     };
 
-    stage.addEventListener("pointerup", endDrag);
-    stage.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    window.addEventListener("blur", () => clearDrag(false));
+    stage.addEventListener("lostpointercapture", endDrag);
 
     dialog.addEventListener("click", (e) => {
       if (suppressNextClick) {
@@ -391,7 +416,7 @@
     dialog.addEventListener("keydown", (e) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.key === "z" || e.key === "Z") {
-        if (dialog.dataset.canZoom !== "false" || zoomMode === "actual") {
+        if (zoomMode === "actual" || (isImageLoaded && dialog.dataset.canZoom === "true")) {
           e.preventDefault();
           toggleZoom();
         }
@@ -400,8 +425,7 @@
 
     const unlockPage = () => {
       document.documentElement.classList.remove("guide-lightbox-open");
-      delete dialog.dataset.dragging;
-      dragState = null;
+      clearDrag(false);
       suppressNextClick = false;
       backdropPointerDown = false;
     };
@@ -465,15 +489,37 @@
       sourceImg.getAttribute("src") || sourceImg.currentSrc || ""
     );
 
-    // Replace modalImg cleanly so browsers always re-evaluate <picture> sources immediately.
-    const nextImg = modalImg;
-    nextImg.removeAttribute("srcset");
-    nextImg.removeAttribute("sizes");
-    nextImg.removeAttribute("width");
-    nextImg.removeAttribute("height");
+    // Build a fresh <img> on each open so stale dimensions or previous-image frames never leak.
+    const nextImg = document.createElement("img");
+    nextImg.className = "guide-lightbox__img";
+    nextImg.decoding = "sync";
     nextImg.alt = sourceImg.getAttribute("alt") || "";
-    nextImg.src = fallbackHi;
 
+    modalImg = nextImg;
+    isImageLoaded = false;
+
+    nextImg.addEventListener("load", () => {
+      if (nextImg !== modalImg) return;
+      isImageLoaded = nextImg.naturalWidth > 0 && nextImg.naturalHeight > 0;
+      syncZoomCapability();
+    });
+
+    nextImg.addEventListener("error", () => {
+      if (nextImg !== modalImg) return;
+      isImageLoaded = false;
+      if (dialog) {
+        dialog.dataset.canZoom = "false";
+        if (zoomMode === "actual") {
+          setZoom("fit");
+          return;
+        }
+        updateZoomButton();
+      }
+    });
+
+    nextImg.addEventListener("click", handleImageClick);
+
+    nextImg.src = fallbackHi;
     picture.replaceChildren(frag, nextImg);
   }
 
@@ -495,8 +541,9 @@
     }
 
     zoomMode = "fit";
+    isImageLoaded = false;
     dialog.dataset.zoom = "fit";
-    dialog.dataset.canZoom = "true";
+    dialog.dataset.canZoom = "false";
     populatePicture(sourceTarget, sourceImg);
     updateZoomButton();
 
@@ -508,7 +555,8 @@
     stage.scrollTop = 0;
     closeBtn.focus({ preventScroll: true });
 
-    if (modalImg.complete && modalImg.naturalWidth > 0) {
+    if (modalImg && modalImg.complete && modalImg.naturalWidth > 0 && modalImg.naturalHeight > 0) {
+      isImageLoaded = true;
       requestAnimationFrame(syncZoomCapability);
     }
   }
@@ -551,21 +599,20 @@
 
     const scope =
       (root && root.querySelector && root.querySelector(".md-content .md-typeset")) ||
-      document.querySelector(".md-content .md-typeset") ||
-      document.querySelector(".md-typeset");
+      document.querySelector(".md-content .md-typeset");
     if (!scope) return;
 
-    // 1. Enhance <picture> elements (primary path for all lab shots).
-    for (const pic of scope.querySelectorAll("picture")) {
+    // 1. Enhance <picture class="shot"> elements (primary path for all lab shots).
+    for (const pic of scope.querySelectorAll("picture.shot")) {
       const img = pic.querySelector("img");
-      if (!img || !isEligibleImage(img)) continue;
+      if (!isEligibleShot(pic, img)) continue;
       wrapTarget(pic, img);
     }
 
-    // 2. Enhance standalone <img> elements (e.g. Markdown images or img.shot outside <picture>).
-    for (const img of scope.querySelectorAll("img")) {
+    // 2. Enhance standalone <img class="shot"> elements outside <picture>.
+    for (const img of scope.querySelectorAll("img.shot")) {
       if (img.closest("picture")) continue;
-      if (!isEligibleImage(img)) continue;
+      if (!isEligibleShot(img, img)) continue;
       wrapTarget(img, img);
     }
   }

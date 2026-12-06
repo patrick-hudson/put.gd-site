@@ -154,6 +154,10 @@ class Source(unittest.TestCase):
         run = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
+        behavior = subprocess.run(["node", "--test", str(ROOT / "tools/guide_lightbox.test.js")],
+                                  capture_output=True, text=True)
+        self.assertEqual(behavior.returncode, 0, behavior.stdout + behavior.stderr)
+
 
 @unittest.skipUnless(HAS_ZENSICAL, "zensical is not installed")
 class Build(unittest.TestCase):
