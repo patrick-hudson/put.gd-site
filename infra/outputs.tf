@@ -66,3 +66,13 @@ output "map_publish_role_arn" {
   description = "Goes in put.gd-desktop's MAP_PUBLISH_ROLE_ARN repository variable."
   value       = aws_iam_role.map_publish.arn
 }
+
+output "gcs_distribution_id" {
+  description = "CloudFront distribution fronting the gcs.put.gd Google Cloud Storage bucket."
+  value       = aws_cloudfront_distribution.gcs.id
+}
+
+output "gcs_distribution_domain" {
+  description = "CloudFront domain name for gcs.put.gd."
+  value       = aws_cloudfront_distribution.gcs.domain_name
+}

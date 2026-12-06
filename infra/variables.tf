@@ -103,3 +103,15 @@ variable "desktop_repository_id" {
   type        = number
   default     = 1409524888
 }
+
+variable "gcs_domain" {
+  description = "Link domain served by CloudFront in front of the public Google Cloud Storage bucket."
+  type        = string
+  default     = "gcs.put.gd"
+}
+
+variable "gcs_bucket_name" {
+  description = "Public Google Cloud Storage bucket behind gcs.put.gd."
+  type        = string
+  default     = "gcs.put.gd"
+}
