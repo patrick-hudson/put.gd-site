@@ -31,8 +31,8 @@ The desktop may not have given put.gd that key.
 
 Your storage refused the request, usually because the credentials lack a permission.
 
-1. In **Destinations**, check the bucket and credentials.
-2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**).
+1. In **Destinations**, check the bucket or folder and credentials.
+2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). On Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, or check that the **Upload folder** still exists.
 3. In History, click **Retry upload** on the item's row.
 
 ## The public link does not open
@@ -63,6 +63,12 @@ The file is in your Nextcloud, but the share link couldn't be made. Your Nextclo
 
 1. Fix the cause, or ask your Nextcloud's admin.
 2. In History, select the item and click **Finish share link**. Nothing uploads again.
+
+## Google Drive sign-in, folder or sharing fails
+
+- **Missing OAuth client or sign-in rejected:** on builds without a built-in OAuth client, import a Google Cloud Console **Desktop app** (`"installed"`) OAuth client JSON under **Credentials** (web and Service Account JSON files are rejected). If access expired or was revoked, click **Sign in with Google…** (or **Sign in again…**) in **Destinations** and allow Google Drive file access.
+- **Private upload refused in a shared folder:** put.gd won't upload privately into a non-root Google Drive folder shared with anyone or a domain. Choose a private folder, select **My Drive (root)**, or switch **Links** to **Create a share link**.
+- **Upload has no link:** the file is in your Google Drive, but its share link couldn't be made. Fix the cause, then select the item in History and click **Finish share link**. Nothing uploads again.
 
 ## SFTP says the server's key is unknown or changed
 

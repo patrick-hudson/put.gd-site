@@ -72,7 +72,7 @@ Open **Failed uploads** on the left, or find the item in any list.
 
 A failure also shows for a few seconds at the bottom of History, with **Open error log**. The [Error log](settings.md#error-log) keeps every failure, with what to do next.
 
-On [Nextcloud](destinations-nextcloud.md), an upload can arrive without its share link. The file stays in your Nextcloud, and **Finish share link** makes the link without uploading again.
+On [Nextcloud](destinations-nextcloud.md) or [Google Drive](destinations-gdrive.md), an upload can arrive without its share link. The file stays in your drive, and **Finish share link** makes the link without uploading again.
 
 If nothing was stored, the item is marked **Edit failed**, **Upload failed** or **Capture failed** with the reason, and has no retry. Start a new capture instead.
 
@@ -83,13 +83,13 @@ If nothing was stored, the item is marked **Edit failed**, **Upload failed** or 
 3. Read the confirmation. It lists each file, its destination and what deleting does there.
 4. Confirm, or click **Cancel** to send nothing.
 
-Your local copies and History stay. Copies cached by browsers or a CDN can stay visible for a while. put.gd can't safely delete from Proton Drive, and a [custom uploader](destinations-custom.md) can delete only where the server gave a deletion address. Nextcloud keeps deleted files in its trash bin.
+Your local copies and History stay. Copies cached by browsers or a CDN can stay visible for a while. put.gd can't safely delete from Proton Drive, and a [custom uploader](destinations-custom.md) can delete only where the server gave a deletion address. Nextcloud keeps deleted files in its trash bin, while Google Drive deletes files permanently without moving them to Trash.
 
 put.gd deletes a file only while it is still the one it uploaded. A file that was changed since is left alone.
 
 ### When the destination was removed
 
-Removing a destination leaves its files where they are, and History marks them **Destination removed**. **Delete from destination…** then offers **Remove from History only**, which forgets the record and touches no file. Add a destination for the same place again, such as the same bucket or the same server and folder, and deleting works through it.
+Removing a destination leaves its files where they are, and History marks them **Destination removed**. **Delete from destination…** then offers **Remove from History only**, which forgets the record and touches no file. Add a destination for the same place again, such as the same bucket, Google Drive account and folder, or server and folder, and deleting works through it.
 
 If one file of a deletion of several failed because its destination was gone, you can delete that file again on its own once the destination is back and the first deletion has finished. The new deletion takes that file over. Retrying the older deletion later leaves the file alone, and the file's own entry in History shows how the new deletion went.
 

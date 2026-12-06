@@ -54,6 +54,7 @@ Something meant to be encrypted is never uploaded unencrypted. If put.gd can't e
 | Amazon S3, Cloudflare R2, Backblaze B2, [Google Cloud Storage](destinations-gcs.md) (nightly) | Yes. Files up to 2 GB with public links, up to 64 MB with expiring links. |
 | WebDAV, and SFTP with a **Link address** | Yes, when the web server opens `.html` files as web pages. |
 | Custom uploader | Files up to 64 MB, when the test shows the page opening. |
+| [Google Drive](destinations-gdrive.md) (nightly) | No: its share links open Google's viewer page instead of serving web pages directly. |
 | Nextcloud | No: its share links download web pages instead of opening them. |
 | Proton Drive | No: Proton already encrypts your files end to end. |
 | SFTP without a **Link address** | No: an encrypted file opens only from its link. |

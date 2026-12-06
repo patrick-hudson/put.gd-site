@@ -18,13 +18,14 @@ A destination is the place put.gd uploads your files to, such as a storage bucke
         - [**Cloudflare R2**](destinations-r2.md): an R2 bucket, from its account ID or its S3 API address.
         - [**Google Cloud Storage**](destinations-gcs.md) (nightly): a Google Cloud bucket with public, custom-domain or expiring links.
     - **Cloud drives**:
+        - [**Google Drive**](destinations-gdrive.md) (nightly): a folder in your Google Drive, with optional public share links.
         - [**Nextcloud**](destinations-nextcloud.md): a folder on your Nextcloud, with a share link for each file.
         - [**Proton Drive**](destinations-proton.md): a folder in your Proton account, shared through Proton's own page.
     - **File servers**:
         - [**SFTP**](destinations-sftp.md): a folder on your own server, through your own SSH setup.
         - [**WebDAV**](destinations-nextcloud.md#webdav): a folder on any WebDAV server.
     - [**Custom uploader (HTTP)**](destinations-custom.md), at the end: your own server, or any service that gives you a ShareX `.sxcu` file.
-4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address it is **Test upload**. A passed test also checks whether the destination can make [encrypted links](encrypted-links.md).
+4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address or Google Drive set to **Keep private (upload only)** it is **Test upload**. A passed test also checks whether the destination can make [encrypted links](encrypted-links.md).
 5. Click **Make default…** to send your captures there.
 
 Valid fields save by themselves. Keys are the exception: each form has its own button for them. A destination you haven't finished never stops another one from saving.
