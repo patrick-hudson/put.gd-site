@@ -32,7 +32,7 @@ The desktop may not have given put.gd that key.
 Your storage refused the request, usually because the credentials lack a permission.
 
 1. In **Destinations**, check the bucket or folder and credentials.
-2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). On Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, or check that the **Upload folder** still exists.
+2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). For Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, and if the **Upload folder** is missing, choose **My Drive (root)**, pick another folder or click **New folder…**.
 3. In History, click **Retry upload** on the item's row.
 
 ## The public link does not open
