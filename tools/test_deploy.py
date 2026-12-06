@@ -78,6 +78,10 @@ class Deploy(unittest.TestCase):
         self.assertEqual(deploy.headers('userguide/search.json'), ('application/json', 'public, max-age=300'))
         self.assertEqual(deploy.headers('userguide/assets/javascripts/bundle.abc123.min.js'),
                          ('text/javascript', 'public, max-age=86400, stale-while-revalidate=604800'))
+        self.assertEqual(deploy.headers('_site/guide-lightbox.css'),
+                         ('text/css', 'public, max-age=86400, stale-while-revalidate=604800'))
+        self.assertEqual(deploy.headers('_site/guide-lightbox.js'),
+                         ('text/javascript', 'public, max-age=86400, stale-while-revalidate=604800'))
         self.assertEqual(deploy.headers('userguide/img/tray.webp'), ('image/webp', 'public, max-age=3600'))
 
     def test_removed_guide_pages_are_deleted_and_refreshed(self):

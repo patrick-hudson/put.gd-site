@@ -18,6 +18,7 @@
 
 {% block extrahead %}
   <link rel="icon" href="/_site/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/_site/guide-lightbox.css">
 {% endblock %}
 
 {% block header %}
@@ -26,4 +27,9 @@
 
 {% block footer %}
   {% include "partials/site-footer.html" %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="/_site/guide-lightbox.js" defer></script>
 {% endblock %}

@@ -1,0 +1,432 @@
+/* put.gd user guide: click-to-expand image lightbox.
+   Uses only the shared /_site/tokens.css palette and IBM Plex typography. */
+
+/* Inline trigger button wrapping enhanced guide screenshots. */
+.md-typeset .guide-shot-trigger {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px 0 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.md-typeset figure .guide-shot-trigger {
+  margin: 0;
+}
+
+.md-typeset .guide-shot-trigger > picture.shot,
+.md-typeset .guide-shot-trigger > img.shot,
+.md-typeset .guide-shot-trigger > picture,
+.md-typeset .guide-shot-trigger > img {
+  margin: 0;
+}
+
+.md-typeset .guide-shot-trigger img {
+  display: block;
+}
+
+.md-typeset .guide-shot-trigger:hover img,
+.md-typeset .guide-shot-trigger:focus-visible img {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.24);
+}
+
+@media (prefers-color-scheme: light) {
+  .md-typeset .guide-shot-trigger:hover img,
+  .md-typeset .guide-shot-trigger:focus-visible img {
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.1);
+  }
+}
+
+.md-typeset .guide-shot-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Subtle corner affordance badge so expandable screenshots are discoverable at a glance. */
+.md-typeset .guide-shot-hint {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--text);
+  font: 600 11px/1 "IBM Plex Sans", system-ui, sans-serif;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.24);
+  opacity: 0.76;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .md-typeset .guide-shot-hint {
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+  }
+}
+
+.md-typeset .guide-shot-hint svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.md-typeset .guide-shot-trigger:hover .guide-shot-hint,
+.md-typeset .guide-shot-trigger:focus-visible .guide-shot-hint {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+/* Lock page scroll while the modal lightbox is open; clear Zensical's scrollbar-gutter so the top-layer dialog spans edge to edge. */
+html.guide-lightbox-open {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+/* Full-viewport modal dialog. */
+.guide-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--well);
+  background: color-mix(in srgb, var(--well) 95%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+
+.guide-lightbox:not([open]) {
+  display: none;
+}
+
+.guide-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-lightbox::backdrop {
+  background: rgb(0 0 0 / 0.72);
+}
+
+@media (prefers-color-scheme: light) {
+  .guide-lightbox::backdrop {
+    background: rgb(25 25 25 / 0.42);
+  }
+}
+
+.guide-lightbox__chrome {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Top toolbar. */
+.guide-lightbox__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-lightbox__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--text-muted);
+}
+
+.guide-lightbox__scale {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--well);
+  color: var(--text-secondary);
+  font: 600 12px/1 "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.guide-lightbox__shortcuts {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guide-lightbox__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.guide-lightbox__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface-raised);
+  color: var(--text);
+  font: 600 13px/1 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.guide-lightbox__btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.guide-lightbox__btn:hover:not(:disabled) {
+  background: var(--selected);
+  border-color: var(--text-muted);
+}
+
+.guide-lightbox__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.guide-lightbox__btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.guide-lightbox__btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+.guide-lightbox__close {
+  width: 34px;
+  padding: 0;
+}
+
+/* Image stage: fit-to-screen or scrollable 100% (1:1 actual pixels). */
+.guide-lightbox__stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+  outline: none;
+}
+
+.guide-lightbox__stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.guide-lightbox[data-zoom="fit"] .guide-lightbox__stage {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+}
+
+.guide-lightbox[data-zoom="fit"] .guide-lightbox__canvas,
+.guide-lightbox[data-zoom="fit"] .guide-lightbox__picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.guide-lightbox[data-zoom="fit"] .guide-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.guide-lightbox[data-zoom="fit"][data-can-zoom="false"] .guide-lightbox__img {
+  cursor: default;
+}
+
+.guide-lightbox[data-zoom="actual"] .guide-lightbox__stage {
+  overflow: auto;
+  display: flex;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-lightbox[data-zoom="actual"] .guide-lightbox__canvas {
+  margin: auto;
+  flex: none;
+}
+
+.guide-lightbox[data-zoom="actual"] .guide-lightbox__picture {
+  display: block;
+}
+
+.guide-lightbox[data-zoom="actual"] .guide-lightbox__img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.guide-lightbox[data-dragging="true"] .guide-lightbox__stage,
+.guide-lightbox[data-dragging="true"] .guide-lightbox__img {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.guide-lightbox__img {
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--well);
+  box-shadow: 0 12px 48px rgb(0 0 0 / 0.45);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@media (prefers-color-scheme: light) {
+  .guide-lightbox__img {
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.14);
+  }
+}
+
+/* Bottom caption bar. */
+.guide-lightbox__footer {
+  flex: none;
+  padding: 10px 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.guide-lightbox__footer[hidden] {
+  display: none;
+}
+
+.guide-lightbox__caption {
+  margin: 0 auto;
+  max-width: 82ch;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Motion only when the user has not asked to reduce it. */
+@keyframes guide-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset .guide-shot-trigger img {
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .md-typeset .guide-shot-hint {
+    transition: opacity 140ms ease, border-color 140ms ease;
+  }
+
+  .guide-lightbox__btn {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .guide-lightbox[open] .guide-lightbox__chrome {
+    animation: guide-lightbox-in 140ms ease-out;
+  }
+}
+
+@media (max-width: 640px) {
+  .md-typeset .guide-shot-hint {
+    right: 8px;
+    bottom: 8px;
+    height: 26px;
+    padding: 0 8px;
+  }
+
+  .guide-lightbox__bar {
+    padding: 8px 12px;
+    min-height: 48px;
+  }
+
+  .guide-lightbox__shortcuts {
+    display: none;
+  }
+
+  .guide-lightbox__btn {
+    height: 36px;
+  }
+
+  .guide-lightbox__close {
+    width: 36px;
+  }
+
+  .guide-lightbox[data-zoom="fit"] .guide-lightbox__stage {
+    padding: 10px 12px;
+  }
+
+  .guide-lightbox[data-zoom="actual"] .guide-lightbox__stage {
+    padding: 12px;
+  }
+
+  .guide-lightbox__footer {
+    padding: 8px 14px;
+  }
+
+  .guide-lightbox__caption {
+    font-size: 12px;
+    line-height: 18px;
+    max-height: 4.5em;
+    overflow-y: auto;
+    text-align: left;
+  }
+}
