@@ -1,6 +1,6 @@
 # Google Drive
 
-Connect your Google account so put.gd uploads to a folder in your Google Drive and, if you like, creates a share link for each file.
+Connect your Google account so put.gd uploads to a folder in Google Drive and optionally creates a share link.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
@@ -15,33 +15,34 @@ Connect your Google account so put.gd uploads to a folder in your Google Drive a
 ## Set it up
 
 1. In **Destinations**, click **Add destination** → **Google Drive**.
-2. If your build has no built-in Google OAuth client—or if you click **Use your own OAuth client** in **Account**—add a Google Cloud Console **Desktop app** OAuth client JSON (`"installed"`) under **Credentials**: paste it into **OAuth client JSON** or click **Import JSON file…**, choose **Credential storage**, then click **Save to keychain** or **Use for this session**. Web and Service Account JSON files are rejected.
-3. Click **Sign in with Google…**. Your browser opens Google sign-in with PKCE and a local loopback callback (`127.0.0.1`), requesting only the non-sensitive `drive.file` scope so put.gd accesses only files and folders it creates or opens. Use **Open browser again** (or **Try opening browser again** if launching failed) to reopen it, or **Cancel sign-in** to stop waiting.
-4. Under **Where files go**, choose **My Drive (root)** in **Upload folder**, pick an accessible folder (use **Refresh folders** to reload names), or click **New folder…** to create a dedicated folder. Shared Drives aren't supported.
-5. Under **Links**, choose **Create a share link** (default) or **Keep private (upload only)**.
-6. Click **Test upload and link** (shown as **Test upload** when **Keep private (upload only)** is selected).
+2. Click **Sign in with Google…** and approve access in your browser. Sign-in uses OAuth2 PKCE (`127.0.0.1` loopback) with the non-sensitive `drive.file` scope (files and folders put.gd creates or opens). Use **Open browser again** (**Try opening browser again** on failure) or **Cancel sign-in** while waiting.
+3. Under **Where files go**, choose **My Drive (root)** or a folder in **Upload folder** (**Refresh folders** reloads names), or click **New folder…**. Shared Drives aren't supported.
+4. Under **Links**, choose **Create a share link** (default) or **Keep private (upload only)**.
+5. Click **Test upload and link** (**Test upload** in private mode).
+
+Without a built-in OAuth client—or after clicking **Use your own OAuth client** in **Account**—paste a Google Cloud Console **Desktop app** (`"installed"`) JSON into **OAuth client JSON** under **Credentials** or click **Import JSON file…**, then **Save to keychain** or **Use for this session**. Web and Service Account JSONs are rejected.
 
 ## Links
 
-- **Create a share link** (default): creates a view-only link (`anyone` with the link can view) and copies it per [**Settings → Save & share → After uploading**](settings.md#save-share).
-- **Keep private (upload only)**: creates no link and leaves your clipboard alone. Because Drive files inherit parent folder permissions, uploading into a shared folder can still expose files; put.gd checks non-root folders and refuses private uploads into folders shared with anyone or a domain (or whose permissions can't be verified).
+- **Create a share link** (default): makes a view-only link (`anyone`) and copies it per [**Settings → Save & share → After uploading**](settings.md#save-share).
+- **Keep private (upload only)**: makes no link and leaves the clipboard alone. Drive files inherit folder permissions, so uploading into a shared folder can expose them; put.gd checks non-root folders and refuses private uploads into folders shared with anyone or a domain (or when permissions can't be verified).
 
-Use [exceptions in Settings → Save & share](settings.md#save-share) to override sharing per action. In [History](history.md), use **Create share link** on a private upload, **Finish share link** if a link wasn't made, **Inspect link** to verify status, or **Revoke link…** to end put.gd's link without deleting the file.
+Override sharing per action in [Settings → Save & share](settings.md#save-share). In [History](history.md), use **Create share link**, **Finish share link**, **Inspect link** or **Revoke link…** (ends put.gd's link while keeping the file).
 
 ## Credentials and signing out
 
-**System keychain** saves tokens and any custom OAuth client JSON; **This session only** keeps them in memory until quit. Pick **This session only** before signing in if you don't want tokens saved. [Unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials) matches S3.
+**System keychain** saves tokens and any custom OAuth client JSON; **This session only** keeps them in memory until quit (choose it under **Credential storage** before signing in). [Unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials) matches S3.
 
-Once signed in, the button reads **Sign in again…**. Signing in as a different Google account clears **Upload folder** so uploads never land in another account's folder.
+Once signed in, the button reads **Sign in again…**. Signing in as another Google account clears **Upload folder**.
 
-**Sign out** revokes access and clears the session while keeping any custom OAuth client JSON for one-click sign-in (click **Clear** to remove it, or **Remove destination…** to erase both). Because Google revokes a grant across every destination sharing that account and OAuth client, put.gd skips remote revocation when another saved Google Drive destination shares that grant (or uses the same account while its credentials can't be checked). If remote revocation fails (such as offline), local sign-out still finishes and you can remove put.gd under **Security → Third-party apps & services** in your Google Account.
+**Sign out** revokes access and clears the session while keeping any custom OAuth client JSON (**Clear** removes it; **Remove destination…** erases both). If another saved destination shares that account and OAuth client (or account while unreadable), put.gd skips remote revocation so it stays connected. If revocation fails, local sign-out finishes anyway; remove access under **Security → Third-party apps & services** in your Google Account.
 
 ## What the test does
 
-**Test upload and link** uploads a small test file, creates and checks its share link anonymously, revokes the link, deletes the file, and starts and cancels a resumable upload without sending large-file bytes. **Test upload** (private mode) checks a non-root folder isn't shared publicly, skips link creation, and verifies private upload, cleanup and resumable start/cancel.
+**Test upload and link** uploads a test file, verifies its share link anonymously, revokes it, deletes the file, and starts/cancels a resumable upload without sending large-file bytes. **Test upload** (private mode) checks a non-root folder isn't shared publicly, skips linking, and verifies upload, cleanup and resumable start/cancel.
 
 ## Good to know
 
-- **Encrypted links and albums.** Not available: Drive share links open Google's viewer instead of serving HTML directly, so [encrypted links](encrypted-links.md) and albums can't open there.
-- **Deleting.** **Delete from destination…** in [History](history.md) verifies file identity, revision and checksum, refuses if modified externally, and permanently deletes the file without moving it to Trash. Drive has no atomic conditional delete, so a file replaced right after the check can still be deleted. Re-adding a removed destination for the same Google account and folder restores History deletions, share-link actions and **Unlock saved credentials** (an interrupted deletion runs a read-only check first rather than deleting automatically).
-- **File sizes.** Up to 5 TB. Files up to 5 MB upload in one request; larger files use resumable uploads.
+- **Encrypted links and albums.** Unavailable: Drive links open Google's viewer rather than serving HTML directly, so [encrypted links](encrypted-links.md) and albums can't open there.
+- **Deleting.** **Delete from destination…** in [History](history.md) verifies identity, revision and checksum, refuses external edits, and permanently deletes the file (bypassing Trash). Drive lacks atomic conditional delete, so a file replaced right after the check can still be deleted. Re-adding a removed destination for the same account and folder restores new deletions, share-link actions and **Unlock saved credentials**; interrupted deletions from before removal only check status and aren't resumed.
+- **File sizes.** Up to 5 TiB. Files up to 5 MiB upload in one request; larger files use resumable uploads.

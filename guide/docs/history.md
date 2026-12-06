@@ -85,7 +85,7 @@ If nothing was stored, the item is marked **Edit failed**, **Upload failed** or 
 
 Your local copies and History stay. Copies cached by browsers or a CDN can stay visible for a while. put.gd can't safely delete from Proton Drive, and a [custom uploader](destinations-custom.md) can delete only where the server gave a deletion address. Nextcloud keeps deleted files in its trash bin, while Google Drive deletes files permanently without moving them to Trash.
 
-put.gd deletes a file only while it is still the one it uploaded. A file that was changed since is left alone.
+put.gd checks that a file is still the one it uploaded before deleting it, and leaves changed files alone (on [SFTP](destinations-sftp.md) and [Google Drive](destinations-gdrive.md#good-to-know), the check isn't atomic, so a file replaced right after the check can still be deleted).
 
 ### When the destination was removed
 
