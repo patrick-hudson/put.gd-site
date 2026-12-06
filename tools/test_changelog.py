@@ -159,6 +159,7 @@ class Changelog(unittest.TestCase):
         self.assertIn('<nav aria-label="Footer">', page)
         self.assertIn('User guide', page)
         self.assertIn('<a href="https://app.put.gd/privacy">Privacy Policy</a>', page)
+        self.assertIn('<a href="https://app.put.gd/terms">Terms of Service</a>', page)
 
     def test_standalone_has_no_external_asset_dependencies(self):
         page = changelog.standalone(changelog.build([stable()]))
@@ -171,6 +172,7 @@ class Changelog(unittest.TestCase):
         self.assertNotIn('/_site/', page)
         self.assertNotIn('href="/privacy"', page)
         self.assertIn('href="https://app.put.gd/privacy"', page)
+        self.assertIn('href="https://app.put.gd/terms"', page)
         self.assertIn("data:font/woff2;base64,", page)
 
 if __name__ == "__main__":

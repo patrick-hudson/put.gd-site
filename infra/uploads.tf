@@ -47,9 +47,9 @@ resource "aws_cloudfront_distribution" "uploads" {
 
   }
 
-  # Landing page: the page itself, the privacy policy, and their assets come from the site bucket.
+  # Landing page: the page itself, the legal pages, and their assets come from the site bucket.
   dynamic "ordered_cache_behavior" {
-    for_each = ["/index.html", "/_site/*", "/privacy", "/privacy/"]
+    for_each = ["/index.html", "/_site/*", "/privacy", "/privacy/", "/terms", "/terms/"]
     content {
       path_pattern               = ordered_cache_behavior.value
       target_origin_id           = "site"
@@ -61,7 +61,7 @@ resource "aws_cloudfront_distribution" "uploads" {
       response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
 
       dynamic "function_association" {
-        for_each = ordered_cache_behavior.value == "/privacy/" ? [1] : []
+        for_each = contains(["/privacy/", "/terms/"], ordered_cache_behavior.value) ? [1] : []
         content {
           event_type   = "viewer-request"
           function_arn = aws_cloudfront_function.router.arn

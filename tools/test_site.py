@@ -135,8 +135,10 @@ class Render(unittest.TestCase):
         footer = re.search(r'<footer class="foot">.*?</footer>', home, re.S)
         self.assertIsNotNone(footer)
         self.assertIn('<a href="https://app.put.gd/privacy">Privacy Policy</a>', footer[0])
+        self.assertIn('<a href="https://app.put.gd/terms">Terms of Service</a>', footer[0])
 
         self.assertIn("privacy.html", render.PAGES)
+        self.assertIn("terms.html", render.PAGES)
         privacy = (HERE.parent / "public/privacy.html").read_text()
         self.assertIn('<link rel="canonical" href="https://app.put.gd/privacy">', privacy)
         self.assertIn('<link rel="stylesheet" href="/_site/tokens.css">', privacy)
@@ -150,11 +152,20 @@ class Render(unittest.TestCase):
         )
         self.assertIn("https://myaccount.google.com/connections", privacy)
         self.assertIn("https://github.com/patrick-hudson/put.gd-desktop/issues", privacy)
+        terms = (HERE.parent / "public/terms.html").read_text()
+        self.assertIn('<link rel="canonical" href="https://app.put.gd/terms">', terms)
+        self.assertIn('<link rel="stylesheet" href="/_site/tokens.css">', terms)
+        self.assertIn('<link rel="stylesheet" href="/_site/site.css">', terms)
+        self.assertIn("https://github.com/patrick-hudson/put.gd-desktop/blob/main/LICENSE", terms)
+        self.assertIn("https://app.put.gd/privacy", terms)
+        self.assertIn("https://github.com/patrick-hudson/put.gd-desktop/issues", terms)
         sitemap = (HERE.parent / "public/sitemap.xml").read_text()
         self.assertIn("<loc>https://app.put.gd/privacy</loc>", sitemap)
+        self.assertIn("<loc>https://app.put.gd/terms</loc>", sitemap)
         # No external scripts, stylesheets, or font CDNs.
-        self.assertNotRegex(privacy, r'<(?:script|img)\b[^>]*\bsrc="https?://')
-        self.assertNotRegex(privacy, r'<link\b[^>]*rel="(?:stylesheet|preload)"[^>]*href="https?://')
+        for page in (privacy, terms):
+            self.assertNotRegex(page, r'<(?:script|img)\b[^>]*\bsrc="https?://')
+            self.assertNotRegex(page, r'<link\b[^>]*rel="(?:stylesheet|preload)"[^>]*href="https?://')
         self.assertEqual(render.missing(), [])
 
 
