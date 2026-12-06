@@ -69,7 +69,7 @@ Enter the service's own S3 address, not one that redirects to it.
 
 The service should support conditional writes, which stop an upload replacing another file. The test tells you if it refuses them. Garage and Zenko CloudServer accept them but ignore them: put.gd still checks each name before it uploads, but if another app uploads the same name at the same moment, one file can replace the other. If several apps upload to the same folder there, choose **Random names** under **Settings → Save & share → File names**.
 
-For Cloudflare R2, use the [Cloudflare R2](destinations-r2.md) destination. An S3 destination that already points at R2 keeps working, and offers **Move to Cloudflare R2**. For Backblaze, use the [Backblaze B2](destinations-b2.md) destination.
+For Cloudflare R2, use the [Cloudflare R2](destinations-r2.md) destination. An S3 destination that already points at R2 keeps working, and offers **Move to Cloudflare R2**. For Backblaze, use the [Backblaze B2](destinations-b2.md) destination. For Google Cloud Storage, use the [Google Cloud Storage](destinations-gcs.md) destination (nightly).
 
 ## Unlocking saved credentials
 

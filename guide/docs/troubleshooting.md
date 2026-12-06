@@ -32,7 +32,7 @@ The desktop may not have given put.gd that key.
 Your storage refused the request, usually because the credentials lack a permission.
 
 1. In **Destinations**, check the bucket and credentials.
-2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read.
+2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**).
 3. In History, click **Retry upload** on the item's row.
 
 ## The public link does not open
@@ -53,7 +53,7 @@ A [custom uploader](destinations-custom.md) is the exception: its server names e
 
 ## A link has expired
 
-Links from a private S3, Cloudflare R2 or Backblaze B2 bucket stop working after the time set on the destination. The file is still in your bucket.
+Expiring links from S3, Cloudflare R2, Backblaze B2 or Google Cloud Storage stop working after the time set on the destination. The file is still in your bucket.
 
 In History, select the item and click **Refresh and copy link**. See [when a link expires](history.md#when-a-link-expires).
 

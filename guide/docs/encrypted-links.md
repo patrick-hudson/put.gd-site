@@ -51,7 +51,7 @@ Something meant to be encrypted is never uploaded unencrypted. If put.gd can't e
 
 | Destination | Encrypted links |
 | --- | --- |
-| Amazon S3, Cloudflare R2, Backblaze B2 | Yes. Files up to 2 GB with public links, up to 64 MB with expiring links. |
+| Amazon S3, Cloudflare R2, Backblaze B2, [Google Cloud Storage](destinations-gcs.md) (nightly) | Yes. Files up to 2 GB with public links, up to 64 MB with expiring links. |
 | WebDAV, and SFTP with a **Link address** | Yes, when the web server opens `.html` files as web pages. |
 | Custom uploader | Files up to 64 MB, when the test shows the page opening. |
 | Nextcloud | No: its share links download web pages instead of opening them. |
