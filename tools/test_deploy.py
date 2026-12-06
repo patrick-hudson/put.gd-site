@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -57,6 +58,15 @@ class Deploy(unittest.TestCase):
         self.assertEqual(deploy.paths_for(['_site/releases.json'], 'EP85P0MVCKASG'), ['/_site/*'])
         self.assertEqual(deploy.paths_for(['userguide', 'userguide/capture.html', 'userguide/assets/x.js'], 'EP85P0MVCKASG'),
                          ['/userguide', '/userguide/*'])
+        for dist in ('EP85P0MVCKASG', deploy.UPLOADS_DISTRIBUTION):
+            self.assertEqual(deploy.paths_for(['privacy', 'privacy/index.html'], dist),
+                             ['/privacy', '/privacy/', '/privacy/index.html'])
+
+    def test_privacy_keys_are_short_lived_html(self):
+        self.assertEqual(deploy.ROOT_FILES['privacy'], 'privacy.html')
+        self.assertEqual(deploy.ROOT_FILES['privacy/index.html'], 'privacy.html')
+        self.assertEqual(deploy.headers('privacy'), ('text/html; charset=utf-8', 'public, max-age=300'))
+        self.assertEqual(deploy.headers('privacy/index.html'), ('text/html; charset=utf-8', 'public, max-age=300'))
 
     def test_guide_pages_are_short_lived_html_and_hashed_assets_long_lived(self):
         self.assertEqual(deploy.headers('userguide'), ('text/html; charset=utf-8', 'public, max-age=300'))
@@ -108,12 +118,32 @@ class Deploy(unittest.TestCase):
         for key, call in puts.items():
             self.assertEqual(call[call.index('--server-side-encryption') + 1], 'AES256')
             self.assertIn('--content-md5', call)
-            if key in ('index.html', 'changelog', '404.html', 'install', '_site/releases.json'):
+            if key in ('index.html', 'changelog', 'privacy', 'privacy/index.html', '404.html', 'install', '_site/releases.json'):
                 self.assertEqual(call[call.index('--cache-control') + 1], 'public, max-age=300')
         self.assertEqual(deploy.headers('_site/a.avif')[0], 'image/avif')
         install = puts['install']
         self.assertEqual(json.loads(install[install.index('--metadata') + 1]), {'source-commit': 'a' * 40})
         self.assertFalse(any(key.startswith('update/') for key in puts))
+
+    def test_cloudfront_privacy_routing_contract(self):
+        repo = Path(__file__).resolve().parent.parent
+        uploads_tf = (repo / 'infra/uploads.tf').read_text()
+        self.assertIn('for_each = ["/index.html", "/_site/*", "/privacy", "/privacy/"]', uploads_tf)
+        self.assertIn('ordered_cache_behavior.value == "/privacy/"', uploads_tf)
+        self.assertIn('function_arn = aws_cloudfront_function.router.arn', uploads_tf)
+
+        router = (repo / 'cloudfront/download-redirect.js').read_text()
+        script = (
+            "const cf = { kvs: () => ({ get: async () => { throw new Error('unused'); } }) };\n"
+            + router.replace("import cf from 'cloudfront';", "")
+            + "\n(async () => {\n"
+            "  const bare = await handler({ request: { uri: '/privacy' } });\n"
+            "  const slash = await handler({ request: { uri: '/privacy/' } });\n"
+            "  console.log(JSON.stringify({ bare: bare.uri, slash: slash.uri }));\n"
+            "})().catch((err) => { console.error(err); process.exit(1); });\n"
+        )
+        run = subprocess.run(['node', '-e', script], check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(run.stdout), {'bare': '/privacy', 'slash': '/privacy/index.html'})
 
 
 if __name__ == '__main__':
