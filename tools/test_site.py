@@ -142,11 +142,17 @@ class Render(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="/_site/tokens.css">', privacy)
         self.assertIn('<link rel="stylesheet" href="/_site/site.css">', privacy)
         self.assertIn("https://www.googleapis.com/auth/drive.file", privacy)
-        self.assertIn("Google API Services User Data Policy", privacy)
-        self.assertIn("Limited Use requirements", privacy)
-        self.assertIn("https://developers.google.com/terms/api-services-user-data-policy", privacy)
+        self.assertIn(
+            "put.gd's use and transfer of information received from Google APIs will adhere to the "
+            '<a href="https://developers.google.com/terms/api-services-user-data-policy">'
+            "Google API Services User Data Policy</a>, including the Limited Use requirements.",
+            privacy,
+        )
         self.assertIn("https://myaccount.google.com/connections", privacy)
         self.assertIn("https://github.com/patrick-hudson/put.gd-desktop/issues", privacy)
+        # Sitemap on app.put.gd should not conflict with the canonical https://put.gd/privacy URL.
+        sitemap = (HERE.parent / "public/sitemap.xml").read_text()
+        self.assertNotIn("https://app.put.gd/privacy", sitemap)
         # No external scripts, stylesheets, or font CDNs.
         self.assertNotRegex(privacy, r'<(?:script|img)\b[^>]*\bsrc="https?://')
         self.assertNotRegex(privacy, r'<link\b[^>]*rel="(?:stylesheet|preload)"[^>]*href="https?://')

@@ -170,7 +170,9 @@ def standalone(page):
     page = page.replace('<script src="/_site/season.js"></script>\n', "")
     logo = base64.b64encode((PUBLIC / "_site/logo.svg").read_bytes()).decode("ascii")
     page = page.replace('/_site/logo.svg', f"data:image/svg+xml;base64,{logo}")
-    return page.replace('href="/changelog#', 'href="#').replace('href="/"', 'href="https://app.put.gd/"')
+    return (page.replace('href="/changelog#', 'href="#')
+                .replace('href="/"', 'href="https://app.put.gd/"')
+                .replace('href="/privacy"', 'href="https://put.gd/privacy"'))
 
 
 def main():

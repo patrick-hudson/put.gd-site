@@ -2,6 +2,7 @@
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -123,6 +124,26 @@ class Deploy(unittest.TestCase):
         install = puts['install']
         self.assertEqual(json.loads(install[install.index('--metadata') + 1]), {'source-commit': 'a' * 40})
         self.assertFalse(any(key.startswith('update/') for key in puts))
+
+    def test_cloudfront_privacy_routing_contract(self):
+        repo = Path(__file__).resolve().parent.parent
+        uploads_tf = (repo / 'infra/uploads.tf').read_text()
+        self.assertIn('for_each = ["/index.html", "/_site/*", "/privacy", "/privacy/"]', uploads_tf)
+        self.assertIn('ordered_cache_behavior.value == "/privacy/"', uploads_tf)
+        self.assertIn('function_arn = aws_cloudfront_function.router.arn', uploads_tf)
+
+        router = (repo / 'cloudfront/download-redirect.js').read_text()
+        script = (
+            "const cf = { kvs: () => ({ get: async () => { throw new Error('unused'); } }) };\n"
+            + router.replace("import cf from 'cloudfront';", "")
+            + "\n(async () => {\n"
+            "  const bare = await handler({ request: { uri: '/privacy' } });\n"
+            "  const slash = await handler({ request: { uri: '/privacy/' } });\n"
+            "  console.log(JSON.stringify({ bare: bare.uri, slash: slash.uri }));\n"
+            "})().catch((err) => { console.error(err); process.exit(1); });\n"
+        )
+        run = subprocess.run(['node', '-e', script], check=True, capture_output=True, text=True)
+        self.assertEqual(json.loads(run.stdout), {'bare': '/privacy', 'slash': '/privacy/index.html'})
 
 
 if __name__ == '__main__':

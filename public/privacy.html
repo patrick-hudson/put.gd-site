@@ -45,7 +45,7 @@
   <section id="overview" aria-labelledby="overview-heading">
     <h2 id="overview-heading">Desktop-only, zero telemetry</h2>
     <p>put.gd is a native Linux desktop application. There is no put.gd account, no put.gd server receiving or storing your uploads, and no analytics, crash reporting, or usage telemetry.</p>
-    <p>put.gd only connects to the network when you upload or manage files at a storage destination you configured, test a destination, or run an optional update check.</p>
+    <p>put.gd only connects to the network when you sign in to, refresh, or revoke credentials for a storage destination; upload, manage, or test files and folders at a destination you configured; run an optional update check; or explicitly download an AppImage update and its signed checksums.</p>
   </section>
 
   <section id="local-data" aria-labelledby="local-data-heading">
@@ -58,16 +58,16 @@
   <section id="destinations" aria-labelledby="destinations-heading">
     <h2 id="destinations-heading">User-chosen destinations</h2>
     <p>When you upload captures, recordings, or files, put.gd transfers them directly from your machine to the destination you configured — such as Amazon S3 (and S3-compatible storage), Cloudflare R2, Backblaze B2, Google Cloud Storage, Google Drive, Nextcloud, WebDAV, Proton Drive, SFTP, or a custom HTTP uploader.</p>
-    <p>Those transfers do not pass through put.gd servers and are subject to the privacy policy of the storage provider you choose. You can also set your destination to <strong>No destination</strong> to keep captures strictly local.</p>
+    <p>Those transfers do not pass through put.gd servers and are subject to the privacy policy of the storage provider you choose. To keep captures strictly local, set your default destination to <strong>No destination</strong>, clear any action-specific destination exceptions in <strong>Settings → Save &amp; share</strong>, and turn on <strong>Keep a local copy</strong>.</p>
   </section>
 
   <section id="google-drive" aria-labelledby="google-drive-heading">
     <h2 id="google-drive-heading">Google Drive and Google API Services</h2>
     <p>If you choose to connect a Google Drive destination, put.gd requests only the non-sensitive <code>https://www.googleapis.com/auth/drive.file</code> scope.</p>
     <ul>
-      <li><strong>Limited access:</strong> Access is restricted strictly to files and folders that put.gd creates or that you explicitly select, plus basic Drive account details (display name, email address, and storage quota) used only to display your connected account and folder picker in Settings. put.gd cannot view, list, or modify other files in your Google Drive.</li>
-      <li><strong>Purpose:</strong> Google Drive access is used solely to upload captures, files, and albums you initiate, list or create your chosen destination folder, optionally create a share link when you enable sharing, and delete items you explicitly remove via put.gd.</li>
-      <li><strong>No external sharing or secondary use:</strong> Google OAuth tokens are stored locally in your OS keychain (or in memory for the current session only when chosen). Google user data is never transmitted to put.gd servers, never sold or shared with third parties, and never used for advertising, profiling, or training AI or machine learning models.</li>
+      <li><strong>Limited access:</strong> Access is restricted strictly to files and folders that put.gd creates or that you explicitly select, plus basic Drive account details (display name, email address, and Drive account identifier). put.gd cannot view, list, read, or modify other files in your Google Drive.</li>
+      <li><strong>Purpose and local storage:</strong> Google Drive access is used solely to show the connected account in Settings, verify that uploads and deletions target the connected account, list or create your chosen destination folder, upload captures, files, and albums you initiate, optionally create a share link when you enable sharing, and delete items you explicitly remove via put.gd. Your connected account details, chosen folder ID/name, and History records for uploaded items are stored locally in your put.gd configuration and History on your computer; OAuth tokens stay locally in your OS keychain (or in memory for the current session only when chosen).</li>
+      <li><strong>No developer sharing or secondary use:</strong> Google user data is never transmitted to put.gd servers, never sold, never used for advertising, profiling, or training AI or machine learning models, and never shared with third parties by put.gd. An uploaded file becomes accessible to others only if you explicitly enable link sharing on that upload, in which case Google Drive makes that specific file readable via its share link; otherwise uploaded files remain private in your Drive.</li>
     </ul>
 
     <div class="policy-callout" role="note" aria-label="Google API Services User Data Policy compliance">
@@ -75,7 +75,7 @@
     </div>
 
     <h3>Disconnecting and revoking access</h3>
-    <p>You can disconnect Google Drive at any time by removing or disconnecting the destination in put.gd (<strong>Destinations</strong>), which clears the locally stored tokens. You can also revoke put.gd's access directly in your Google Account under <a href="https://myaccount.google.com/connections">Third-party apps &amp; services</a> (Google Account → Security → Third-party apps &amp; services).</p>
+    <p>You can disconnect Google Drive at any time in put.gd by opening <strong>Destinations</strong>, selecting your Google Drive destination, and clicking <strong>Sign out</strong> (or removing the destination). put.gd clears the locally stored tokens for that destination and attempts to revoke the OAuth grant with Google; if you are offline, revocation fails, or another configured destination shares the same grant, remote revocation may be skipped or fail. You can always revoke put.gd's access directly in your Google Account under <a href="https://myaccount.google.com/connections">Third-party apps &amp; services</a> (Google Account → Security → Third-party apps &amp; services).</p>
   </section>
 
   <section id="encrypted-links" aria-labelledby="encrypted-links-heading">
@@ -86,7 +86,7 @@
 
   <section id="updates-and-website" aria-labelledby="updates-and-website-heading">
     <h2 id="updates-and-website-heading">Update checks and this website</h2>
-    <p><strong>Update checks:</strong> Optional daily update checks (which can be disabled in <strong>Settings → General</strong>) fetch public release metadata published from GitHub Releases (<code>https://app.put.gd/update/v1/stable.json</code> or <code>nightly.json</code>) without sending identifying information. Version comparison happens locally on your computer, and updates never install automatically.</p>
+    <p><strong>Update checks:</strong> Optional daily update checks (which can be disabled in <strong>Settings → General</strong>) fetch public release metadata published from GitHub Releases (<code>https://app.put.gd/update/v1/stable.json</code> or <code>nightly.json</code>) without sending identifying information. Version comparison happens locally on your computer, and updates never install automatically; AppImage downloads happen only when you click <strong>Download and install</strong>.</p>
     <p><strong>Website:</strong> The <code>put.gd</code> and <code>app.put.gd</code> pages are static files with self-hosted fonts and minimal local JavaScript. The site sets no cookies and loads no third-party analytics, ads, or trackers. Standard CDN infrastructure (AWS CloudFront) processes routine request metadata, such as IP address and requested path, only to deliver the site. During November and December, clicking <strong>Pause decorations</strong> saves that preference locally in your browser's <code>localStorage</code> and never transmits it.</p>
   </section>
 
