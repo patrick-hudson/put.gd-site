@@ -21,7 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 PAGES = ["index.html", "404.html", "changelog.html", "privacy.html", "terms.html"]
-STYLES = ["_site/site.css"]
+STYLES = ["_site/site.css", "_site/guide-lightbox.css"]
 
 
 def pages() -> list[str]:

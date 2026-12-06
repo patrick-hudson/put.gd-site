@@ -110,12 +110,17 @@ class Render(unittest.TestCase):
 
     def test_stamp_covers_srcset_css_and_fonts_once(self):
         text = ('<img srcset="/_site/shots/a.avif 1x, /_site/shots/a@2x.avif 2x">'
+                '<link rel="stylesheet" href="/_site/guide-lightbox.css">'
+                '<script src="/_site/guide-lightbox.js" defer></script>'
                 'src: url("/_site/fonts/A.woff2")')
         out = render.stamp(text, "abc")
         self.assertIn("/_site/shots/a.avif?v=abc 1x", out)
         self.assertIn("/_site/shots/a@2x.avif?v=abc 2x", out)
+        self.assertIn('href="/_site/guide-lightbox.css?v=abc"', out)
+        self.assertIn('src="/_site/guide-lightbox.js?v=abc"', out)
         self.assertIn('/_site/fonts/A.woff2?v=abc"', out)
         self.assertEqual(render.stamp(out, "abc"), out)
+        self.assertIn("_site/guide-lightbox.css", render.STYLES)
 
     def test_references_read_srcset_and_css(self):
         html = '<source srcset="/_site/a.avif 1x, /_site/b.avif?v=1 2x"><img src="/_site/c.webp"><a href="#x">'

@@ -4,10 +4,12 @@ import importlib.util
 import os
 import pathlib
 import re
+import subprocess
 import tempfile
 import tomllib
 import unittest
 
+import render
 import userguide as guide
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -123,9 +125,38 @@ class Source(unittest.TestCase):
 
     def test_codename_absent(self):
         word = os.environ.get("PUTGD_FORBIDDEN_WORD") or "".join(["gra", "ph", "ite"])
-        for path in list(DOCS.rglob("*")) + list((ROOT / "guide").glob("*")):
-            if path.is_file() and path.suffix in (".md", ".toml", ".css", ".html"):
+        lightbox_assets = [ROOT / "public/_site/guide-lightbox.css", ROOT / "public/_site/guide-lightbox.js"]
+        for path in list(DOCS.rglob("*")) + list((ROOT / "guide").glob("*")) + lightbox_assets:
+            if path.is_file() and path.suffix in (".md", ".toml", ".css", ".html", ".js"):
                 self.assertNotIn(word, path.read_text().lower(), f"{path}: names the codename")
+
+    def test_lightbox_assets_are_self_hosted_and_valid(self):
+        css_path = ROOT / "public/_site/guide-lightbox.css"
+        js_path = ROOT / "public/_site/guide-lightbox.js"
+        self.assertTrue(css_path.is_file())
+        self.assertTrue(js_path.is_file())
+
+        css = css_path.read_text()
+        js = js_path.read_text()
+        # Zero external CDNs or outbound requests in the lightbox CSS/JS.
+        self.assertNotRegex(css, r'url\(["\']?https?://|@import\b')
+        self.assertNotRegex(js, r"https://|fetch\s*\(|XMLHttpRequest|sendBeacon")
+        # Uses shared design tokens and respects prefers-reduced-motion.
+        self.assertIn("var(--well)", css)
+        self.assertIn("var(--surface)", css)
+        self.assertIn("var(--accent)", css)
+        self.assertIn("prefers-reduced-motion", css)
+        # Supports Zensical's instant navigation hook and progressive enhancement.
+        self.assertIn("document$", js)
+        self.assertIn("prefers-color-scheme", js)
+        self.assertIn("showModal", js)
+
+        run = subprocess.run(["node", "--check", str(js_path)], capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
+        behavior = subprocess.run(["node", "--test", str(ROOT / "tools/guide_lightbox.test.js")],
+                                  capture_output=True, text=True)
+        self.assertEqual(behavior.returncode, 0, behavior.stdout + behavior.stderr)
 
 
 @unittest.skipUnless(HAS_ZENSICAL, "zensical is not installed")
@@ -153,10 +184,34 @@ class Build(unittest.TestCase):
         self.assertIn('<a href="https://app.put.gd/privacy">Privacy Policy</a>', html)
         self.assertIn('<a href="https://app.put.gd/terms">Terms of Service</a>', html)
         self.assertIn('href="/_site/tokens.css"', html)
+        self.assertIn('href="/_site/guide-lightbox.css"', html)
+        self.assertIn('<script src="/_site/guide-lightbox.js" defer></script>', html)
+        self.assertLess(html.index('href="/userguide/stylesheets/guide.css"'),
+                        html.index('href="/_site/guide-lightbox.css"'))
+        self.assertLess(html.index('/userguide/assets/javascripts/bundle.'),
+                        html.index('<script src="/_site/guide-lightbox.js" defer></script>'))
         self.assertNotIn("fonts.googleapis.com", html)
+        self.assertNotRegex(html, r'<(?:script|img)\b[^>]*\bsrc="https?://')
+        self.assertNotRegex(html, r'<link\b[^>]*rel="(?:stylesheet|preload)"[^>]*href="https?://')
         self.assertIn('"base":"/userguide/"', html)
         self.assertIn('"search":"/userguide/assets/javascripts/workers/search.', html)
         self.assertTrue((self.out / "search.json").is_file())
+
+    def test_lightbox_and_site_assets_exist_and_stamp_cleanly(self):
+        settings = (self.out / "settings.html").read_text()
+        refs = render.references(settings, css=False)
+        self.assertIn("/_site/guide-lightbox.css", refs)
+        self.assertIn("/_site/guide-lightbox.js", refs)
+        self.assertIn("/_site/shots/general-dark@2x.avif", refs)
+        self.assertIn("/_site/shots/general-light@2x.avif", refs)
+        for ref in refs:
+            self.assertTrue((ROOT / "public" / ref.lstrip("/")).is_file(), f"missing {ref}")
+
+        stamped = render.stamp(settings, "abc123")
+        self.assertIn('href="/_site/guide-lightbox.css?v=abc123"', stamped)
+        self.assertIn('<script src="/_site/guide-lightbox.js?v=abc123" defer></script>', stamped)
+        self.assertIn("/_site/shots/general-dark@2x.avif?v=abc123 2736w", stamped)
+        self.assertEqual(render.stamp(stamped, "abc123"), stamped)
 
     def test_no_relative_urls_remain(self):
         for path in self.pages:
