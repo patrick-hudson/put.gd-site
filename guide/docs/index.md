@@ -38,6 +38,10 @@ The installer gives you the stable release, 26.1201. See [what's new](whats-new.
 
 A nightly build comes out every day with everything finished since. The pictures in this guide show the stable release; a nightly can look a little different.
 
+Until the next stable release, you need a nightly for:
+
+- The [Google Cloud Storage](destinations-gcs.md) destination.
+
 To install the nightly:
 
 ```bash

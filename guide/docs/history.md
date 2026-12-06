@@ -55,7 +55,7 @@ Select an uploaded item and click **QR code**, or choose **Show QR code** in its
 
 ## When a link expires
 
-Links from a private [S3](destinations-s3.md#links), [Cloudflare R2](destinations-r2.md) or [Backblaze B2](destinations-b2.md) bucket stop working after the time you chose, and History shows when. The file stays in your bucket.
+Links from a private [S3](destinations-s3.md#links), [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md#links) bucket stop working after the time you chose, and History shows when. The file stays in your bucket.
 
 1. Select the item.
 2. Click **Refresh and copy link**.

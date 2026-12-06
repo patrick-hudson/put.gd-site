@@ -16,6 +16,7 @@ A destination is the place put.gd uploads your files to, such as a storage bucke
         - [**Amazon S3 / S3-compatible**](destinations-s3.md): your own bucket on Amazon S3 or a similar service.
         - [**Backblaze B2**](destinations-b2.md): a Backblaze bucket with public or expiring links.
         - [**Cloudflare R2**](destinations-r2.md): an R2 bucket, from its account ID or its S3 API address.
+        - [**Google Cloud Storage**](destinations-gcs.md): a Google Cloud bucket with public, custom-domain or expiring links.
     - **Cloud drives**:
         - [**Nextcloud**](destinations-nextcloud.md): a folder on your Nextcloud, with a share link for each file.
         - [**Proton Drive**](destinations-proton.md): a folder in your Proton account, shared through Proton's own page.

@@ -25,6 +25,7 @@ nav = [
     { "Amazon S3 and compatible" = "destinations-s3.md" },
     { "Cloudflare R2" = "destinations-r2.md" },
     { "Backblaze B2" = "destinations-b2.md" },
+    { "Google Cloud Storage" = "destinations-gcs.md" },
     { "Proton Drive" = "destinations-proton.md" },
     { "Nextcloud and WebDAV" = "destinations-nextcloud.md" },
     { "SFTP" = "destinations-sftp.md" },
