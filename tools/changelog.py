@@ -171,8 +171,7 @@ def standalone(page):
     logo = base64.b64encode((PUBLIC / "_site/logo.svg").read_bytes()).decode("ascii")
     page = page.replace('/_site/logo.svg', f"data:image/svg+xml;base64,{logo}")
     return (page.replace('href="/changelog#', 'href="#')
-                .replace('href="/"', 'href="https://app.put.gd/"')
-                .replace('href="/privacy"', 'href="https://put.gd/privacy"'))
+                .replace('href="/"', 'href="https://app.put.gd/"'))
 
 
 def main():
