@@ -1,9 +1,9 @@
 # The original put.gd distribution: every uploaded file is served by its key at the root of
-# this host, so it stays the default origin. Only the bare "/" (and the page's own files under
-# /_site/) are routed to the site bucket: the default root object turns "/" into "/index.html",
-# and the "/index.html" behavior sends that to the site bucket. (A viewer-request function
-# rewrite cannot do this: it stays on the cache behavior it matched.) Imported on 2026-10-20
-# exactly as it was; the blocks marked "landing page" are the additions.
+# this host, so it stays the default origin. Only the bare "/", the privacy policy, and the
+# site's own files under /_site/ are routed to the site bucket: the default root object turns
+# "/" into "/index.html", and the ordered behaviors send those paths to the site bucket. (A
+# viewer-request function rewrite cannot do this: it stays on the cache behavior it matched.)
+# Imported on 2026-10-20 exactly as it was; the blocks marked "landing page" are the additions.
 
 resource "aws_cloudfront_distribution" "uploads" {
   enabled = true
@@ -47,9 +47,9 @@ resource "aws_cloudfront_distribution" "uploads" {
 
   }
 
-  # Landing page: the page itself and its assets come from the site bucket.
+  # Landing page: the page itself, the privacy policy, and their assets come from the site bucket.
   dynamic "ordered_cache_behavior" {
-    for_each = ["/index.html", "/_site/*"]
+    for_each = ["/index.html", "/_site/*", "/privacy", "/privacy/"]
     content {
       path_pattern               = ordered_cache_behavior.value
       target_origin_id           = "site"
@@ -59,6 +59,14 @@ resource "aws_cloudfront_distribution" "uploads" {
       compress                   = true
       cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
       response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
+
+      dynamic "function_association" {
+        for_each = ordered_cache_behavior.value == "/privacy/" ? [1] : []
+        content {
+          event_type   = "viewer-request"
+          function_arn = aws_cloudfront_function.router.arn
+        }
+      }
     }
   }
 

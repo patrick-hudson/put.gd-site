@@ -57,6 +57,15 @@ class Deploy(unittest.TestCase):
         self.assertEqual(deploy.paths_for(['_site/releases.json'], 'EP85P0MVCKASG'), ['/_site/*'])
         self.assertEqual(deploy.paths_for(['userguide', 'userguide/capture.html', 'userguide/assets/x.js'], 'EP85P0MVCKASG'),
                          ['/userguide', '/userguide/*'])
+        for dist in ('EP85P0MVCKASG', deploy.UPLOADS_DISTRIBUTION):
+            self.assertEqual(deploy.paths_for(['privacy', 'privacy/index.html'], dist),
+                             ['/privacy', '/privacy/', '/privacy/index.html'])
+
+    def test_privacy_keys_are_short_lived_html(self):
+        self.assertEqual(deploy.ROOT_FILES['privacy'], 'privacy.html')
+        self.assertEqual(deploy.ROOT_FILES['privacy/index.html'], 'privacy.html')
+        self.assertEqual(deploy.headers('privacy'), ('text/html; charset=utf-8', 'public, max-age=300'))
+        self.assertEqual(deploy.headers('privacy/index.html'), ('text/html; charset=utf-8', 'public, max-age=300'))
 
     def test_guide_pages_are_short_lived_html_and_hashed_assets_long_lived(self):
         self.assertEqual(deploy.headers('userguide'), ('text/html; charset=utf-8', 'public, max-age=300'))
@@ -108,7 +117,7 @@ class Deploy(unittest.TestCase):
         for key, call in puts.items():
             self.assertEqual(call[call.index('--server-side-encryption') + 1], 'AES256')
             self.assertIn('--content-md5', call)
-            if key in ('index.html', 'changelog', '404.html', 'install', '_site/releases.json'):
+            if key in ('index.html', 'changelog', 'privacy', 'privacy/index.html', '404.html', 'install', '_site/releases.json'):
                 self.assertEqual(call[call.index('--cache-control') + 1], 'public, max-age=300')
         self.assertEqual(deploy.headers('_site/a.avif')[0], 'image/avif')
         install = puts['install']

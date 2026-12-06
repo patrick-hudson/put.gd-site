@@ -1,6 +1,7 @@
 """Offline tests for the page renderer and the colour token generator."""
 import importlib.util
 import pathlib
+import re
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -128,6 +129,28 @@ class Render(unittest.TestCase):
                                 {"shots": [], "media": []})
         marked = {m[0] for m in render.MARK.findall(page)}
         self.assertEqual(set(vals) - marked, set())
+
+    def test_privacy_page_and_homepage_footer_link(self):
+        home = (HERE.parent / "public/index.html").read_text()
+        footer = re.search(r'<footer class="foot">.*?</footer>', home, re.S)
+        self.assertIsNotNone(footer)
+        self.assertIn('<a href="/privacy">Privacy Policy</a>', footer[0])
+
+        self.assertIn("privacy.html", render.PAGES)
+        privacy = (HERE.parent / "public/privacy.html").read_text()
+        self.assertIn('<link rel="canonical" href="https://put.gd/privacy">', privacy)
+        self.assertIn('<link rel="stylesheet" href="/_site/tokens.css">', privacy)
+        self.assertIn('<link rel="stylesheet" href="/_site/site.css">', privacy)
+        self.assertIn("https://www.googleapis.com/auth/drive.file", privacy)
+        self.assertIn("Google API Services User Data Policy", privacy)
+        self.assertIn("Limited Use requirements", privacy)
+        self.assertIn("https://developers.google.com/terms/api-services-user-data-policy", privacy)
+        self.assertIn("https://myaccount.google.com/connections", privacy)
+        self.assertIn("https://github.com/patrick-hudson/put.gd-desktop/issues", privacy)
+        # No external scripts, stylesheets, or font CDNs.
+        self.assertNotRegex(privacy, r'<(?:script|img)\b[^>]*\bsrc="https?://')
+        self.assertNotRegex(privacy, r'<link\b[^>]*rel="(?:stylesheet|preload)"[^>]*href="https?://')
+        self.assertEqual(render.missing(), [])
 
 
 HEADER = """struct Palette {

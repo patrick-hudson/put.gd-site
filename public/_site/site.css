@@ -158,7 +158,7 @@ code { font: 400 0.88em/1 var(--mono); }
 /* Footer */
 .foot { margin-top: var(--section); border-top: 1px solid var(--border); padding: 24px 0 32px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-.foot nav { display: flex; gap: 24px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot a { text-decoration: none; }
 .foot a:hover { color: var(--text); }
 .credits { margin-top: 12px; font-size: 12px; line-height: 18px; }
@@ -196,6 +196,21 @@ code { font: 400 0.88em/1 var(--mono); }
 .changelog-notes table { display: block; overflow-x: auto; border-collapse: collapse; }
 .changelog-notes th, .changelog-notes td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
 .changelog-notes a { color: var(--link); }
+
+/* Policy prose: shared typography and surfaces in a single comfortable reading column. */
+.policy-body { margin-top: 48px; }
+.policy-body > section { max-width: 68ch; padding-top: 32px; border-top: 1px solid var(--border); }
+.policy-body > section + section { margin-top: 40px; }
+.policy-body h2 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.policy-body h3 { margin: 24px 0 0; font-size: 17px; line-height: 24px; font-weight: 600; }
+.policy-body p { margin-top: 12px; color: var(--text-secondary); }
+.policy-body strong { color: var(--text); font-weight: 600; }
+.policy-body ul { margin-top: 16px; padding-left: 22px; color: var(--text-secondary); }
+.policy-body li + li { margin-top: 10px; }
+.policy-body a { color: var(--link); }
+.policy-body code { padding: 2px 5px; border-radius: 4px; background: var(--surface); color: var(--text); font-size: 0.85em; overflow-wrap: anywhere; }
+.policy-callout { margin-top: 20px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
+.policy-callout p { margin-top: 0; color: var(--text); }
 
 /* Seasons: season.js sets data-season on <html> from the visitor's own calendar. Everything below
    layers over the tokens and adds decoration behind the page; none of it takes part in layout.

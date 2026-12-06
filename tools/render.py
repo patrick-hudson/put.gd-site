@@ -20,7 +20,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
-PAGES = ["index.html", "404.html", "changelog.html"]
+PAGES = ["index.html", "404.html", "changelog.html", "privacy.html"]
 STYLES = ["_site/site.css"]
 
 

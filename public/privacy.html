@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · put.gd</title>
+<meta name="description" content="How put.gd handles your captures, credentials, storage destinations, and Google Drive data. Desktop-only, no accounts, and no telemetry.">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://put.gd/privacy">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy · put.gd">
+<meta property="og:description" content="put.gd runs locally on Linux with no accounts, no analytics, and no put.gd servers collecting your files.">
+<meta property="og:url" content="https://put.gd/privacy">
+<link rel="icon" href="/_site/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/_site/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/_site/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/_site/tokens.css">
+<link rel="stylesheet" href="/_site/site.css">
+<script src="/_site/season.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/" aria-label="put.gd home"><img src="/_site/logo.svg" alt="" width="24" height="24"><span>put.gd</span></a>
+    <nav aria-label="Primary">
+      <a href="/#install">Install</a>
+      <a href="https://app.put.gd/changelog">Changelog</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="policy">
+<section class="hero wrap" aria-labelledby="privacy-title">
+  <h1 id="privacy-title">Privacy Policy</h1>
+  <p class="lede">put.gd runs locally on your Linux desktop. No put.gd accounts, no telemetry, and no backend servers collecting your files.</p>
+  <p class="status"><span>Last updated <time datetime="2026-12-06">6 December 2026</time></span></p>
+</section>
+
+<article class="wrap policy-body">
+  <section id="overview" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Desktop-only, zero telemetry</h2>
+    <p>put.gd is a native Linux desktop application. There is no put.gd account, no put.gd server receiving or storing your uploads, and no analytics, crash reporting, or usage telemetry.</p>
+    <p>put.gd only connects to the network when you upload or manage files at a storage destination you configured, test a destination, or run an optional update check.</p>
+  </section>
+
+  <section id="local-data" aria-labelledby="local-data-heading">
+    <h2 id="local-data-heading">Local data and credentials</h2>
+    <p>Captures, screen recordings, edits, thumbnails, History records, settings, and local error or debug logs stay on your computer unless you explicitly upload a capture or export and share a diagnostics file yourself.</p>
+    <p>Storage credentials, API keys, encryption passphrases, and OAuth tokens are stored locally in your operating system keychain (Secret Service), or kept in memory for the current session only when you choose that option. Credentials and tokens are never sent to put.gd.</p>
+    <p>You can clear local History records, temporary files, and logs from inside put.gd at any time.</p>
+  </section>
+
+  <section id="destinations" aria-labelledby="destinations-heading">
+    <h2 id="destinations-heading">User-chosen destinations</h2>
+    <p>When you upload captures, recordings, or files, put.gd transfers them directly from your machine to the destination you configured — such as Amazon S3 (and S3-compatible storage), Cloudflare R2, Backblaze B2, Google Cloud Storage, Google Drive, Nextcloud, WebDAV, Proton Drive, SFTP, or a custom HTTP uploader.</p>
+    <p>Those transfers do not pass through put.gd servers and are subject to the privacy policy of the storage provider you choose. You can also set your destination to <strong>No destination</strong> to keep captures strictly local.</p>
+  </section>
+
+  <section id="google-drive" aria-labelledby="google-drive-heading">
+    <h2 id="google-drive-heading">Google Drive and Google API Services</h2>
+    <p>If you choose to connect a Google Drive destination, put.gd requests only the non-sensitive <code>https://www.googleapis.com/auth/drive.file</code> scope.</p>
+    <ul>
+      <li><strong>Limited access:</strong> Access is restricted strictly to files and folders that put.gd creates or that you explicitly select, plus basic Drive account details (display name, email address, and storage quota) used only to display your connected account and folder picker in Settings. put.gd cannot view, list, or modify other files in your Google Drive.</li>
+      <li><strong>Purpose:</strong> Google Drive access is used solely to upload captures, files, and albums you initiate, list or create your chosen destination folder, optionally create a share link when you enable sharing, and delete items you explicitly remove via put.gd.</li>
+      <li><strong>No external sharing or secondary use:</strong> Google OAuth tokens are stored locally in your OS keychain (or in memory for the current session only when chosen). Google user data is never transmitted to put.gd servers, never sold or shared with third parties, and never used for advertising, profiling, or training AI or machine learning models.</li>
+    </ul>
+
+    <div class="policy-callout" role="note" aria-label="Google API Services User Data Policy compliance">
+      <p>put.gd's use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    </div>
+
+    <h3>Disconnecting and revoking access</h3>
+    <p>You can disconnect Google Drive at any time by removing or disconnecting the destination in put.gd (<strong>Destinations</strong>), which clears the locally stored tokens. You can also revoke put.gd's access directly in your Google Account under <a href="https://myaccount.google.com/connections">Third-party apps &amp; services</a> (Google Account → Security → Third-party apps &amp; services).</p>
+  </section>
+
+  <section id="encrypted-links" aria-labelledby="encrypted-links-heading">
+    <h2 id="encrypted-links-heading">Encrypted links</h2>
+    <p>When you turn on encrypted links for a supported destination, put.gd encrypts the file end-to-end locally on your computer before uploading it to your chosen storage provider.</p>
+    <p>The decryption key remains in the URL fragment (<code>#...</code>), which web browsers do not transmit in HTTP requests to <code>put.gd</code>, <code>app.put.gd</code>, or storage hosts and CDNs. Encrypted files stay on your chosen storage destination; put.gd never receives your files or decryption keys.</p>
+  </section>
+
+  <section id="updates-and-website" aria-labelledby="updates-and-website-heading">
+    <h2 id="updates-and-website-heading">Update checks and this website</h2>
+    <p><strong>Update checks:</strong> Optional daily update checks (which can be disabled in <strong>Settings → General</strong>) fetch public release metadata published from GitHub Releases (<code>https://app.put.gd/update/v1/stable.json</code> or <code>nightly.json</code>) without sending identifying information. Version comparison happens locally on your computer, and updates never install automatically.</p>
+    <p><strong>Website:</strong> The <code>put.gd</code> and <code>app.put.gd</code> pages are static files with self-hosted fonts and minimal local JavaScript. The site sets no cookies and loads no third-party analytics, ads, or trackers. Standard CDN infrastructure (AWS CloudFront) processes routine request metadata, such as IP address and requested path, only to deliver the site. During November and December, clicking <strong>Pause decorations</strong> saves that preference locally in your browser's <code>localStorage</code> and never transmits it.</p>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Changes and contact</h2>
+    <p>Updates to this policy are posted on this page with a revised date and tracked publicly in the <a href="https://github.com/patrick-hudson/put.gd-site">put.gd-site repository</a>.</p>
+    <p>For privacy questions or support, open an issue on <a href="https://github.com/patrick-hudson/put.gd-desktop/issues">GitHub Issues</a>.</p>
+  </section>
+</article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>put.gd · MIT</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases">Releases</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="/privacy" aria-current="page">Privacy Policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
