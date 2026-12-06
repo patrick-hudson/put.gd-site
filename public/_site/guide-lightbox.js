@@ -602,8 +602,8 @@
       document.querySelector(".md-content .md-typeset");
     if (!scope) return;
 
-    // 1. Enhance <picture class="shot"> elements (primary path for all lab shots).
-    for (const pic of scope.querySelectorAll("picture.shot")) {
+    // 1. Enhance <picture class="shot"> and <picture><img class="shot"></picture> elements.
+    for (const pic of scope.querySelectorAll("picture")) {
       const img = pic.querySelector("img");
       if (!isEligibleShot(pic, img)) continue;
       wrapTarget(pic, img);

@@ -355,15 +355,13 @@ html.guide-lightbox-open {
   text-align: center;
 }
 
-/* Motion only when the user has not asked to reduce it. */
+/* Motion only when the user has not asked to reduce it (opacity-only so bounding-rect geometry never drifts). */
 @keyframes guide-lightbox-in {
   from {
     opacity: 0;
-    transform: scale(0.985);
   }
   to {
     opacity: 1;
-    transform: scale(1);
   }
 }
 

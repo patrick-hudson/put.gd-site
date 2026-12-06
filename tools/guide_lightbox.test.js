@@ -485,6 +485,20 @@ test("strictly scopes enhancement to .shot images inside .md-content .md-typeset
   standaloneShot.setAttribute("src", "/_site/shots/tray-dark.webp");
   standaloneShot.setAttribute("alt", "Tray");
 
+  // Unmarked <picture> containing an explicitly marked <img class="shot"> MUST be enhanced.
+  const unmarkedPicWithShotImg = document.createElement("picture");
+  const markedImg = document.createElement("img");
+  markedImg.className = "shot";
+  markedImg.setAttribute("src", "/_site/shots/about-dark.webp");
+  markedImg.setAttribute("alt", "About");
+  unmarkedPicWithShotImg.appendChild(markedImg);
+
+  // Unmarked <picture> without .shot on either element must NOT be enhanced.
+  const unmarkedPic = document.createElement("picture");
+  const plainPicImg = document.createElement("img");
+  plainPicImg.setAttribute("src", "/_site/decorative.png");
+  unmarkedPic.appendChild(plainPicImg);
+
   // Non-screenshot 16x16 PNG icon without explicit width attribute must NOT be enhanced.
   const tinyIcon = document.createElement("img");
   tinyIcon.setAttribute("src", "/_site/icon.png");
@@ -505,13 +519,15 @@ test("strictly scopes enhancement to .shot images inside .md-content .md-typeset
   outsideTypeset.appendChild(makeShotPicture(document, "outside"));
   body.appendChild(outsideTypeset);
 
-  article.append(p, standaloneShot, tinyIcon, link, optOut);
+  article.append(p, standaloneShot, unmarkedPicWithShotImg, unmarkedPic, tinyIcon, link, optOut);
   env.run();
 
   const triggers = document.querySelectorAll(".guide-shot-trigger");
-  assert.equal(triggers.length, 2);
+  assert.equal(triggers.length, 3);
   assert.ok(pic.closest(".guide-shot-trigger"));
   assert.ok(standaloneShot.closest(".guide-shot-trigger"));
+  assert.ok(unmarkedPicWithShotImg.closest(".guide-shot-trigger"));
+  assert.equal(unmarkedPic.closest(".guide-shot-trigger"), null);
   assert.equal(tinyIcon.closest(".guide-shot-trigger"), null);
   assert.equal(link.querySelector(".guide-shot-trigger"), null);
   assert.equal(optOut.closest(".guide-shot-trigger"), null);
@@ -759,6 +775,69 @@ test("handles repeated enhancement and Zensical document$ instant navigation saf
   assert.equal(dlg.open, false);
   assert.equal(article.querySelectorAll(".guide-shot-trigger").length, 1);
   assert.ok(nextPic.closest(".guide-shot-trigger"));
+});
+
+test("ignores stale image events across successive opens and resets zoom on error while zoomed", () => {
+  const env = createEnv();
+  const { document, article } = env;
+  article.append(makeShotPicture(document, "general", { alt: "Shot A" }), makeShotPicture(document, "edit", { alt: "Shot B" }));
+  env.run();
+
+  const [triggerA, triggerB] = article.querySelectorAll(".guide-shot-trigger");
+  triggerA.dispatchEvent({ type: "click" });
+
+  const dlg = document.querySelector(".guide-lightbox");
+  const stage = dlg.querySelector(".guide-lightbox__stage");
+  const zoomBtn = dlg.querySelector(".guide-lightbox__zoom");
+  const imgA = dlg.querySelector(".guide-lightbox__img");
+
+  stage.clientWidth = 1000;
+  stage.clientHeight = 600;
+  imgA.naturalWidth = 2736;
+  imgA.naturalHeight = 1856;
+  imgA.clientWidth = 900;
+  imgA.clientHeight = 610;
+  imgA.dispatchEvent({ type: "load" });
+  assert.equal(dlg.dataset.canZoom, "true");
+
+  // Zoom into Shot A, then simulate an image error while zoomed (e.g. failed live theme swap):
+  // mode MUST reset back to fit and zoom MUST disable.
+  zoomBtn.dispatchEvent({ type: "click" });
+  assert.equal(dlg.dataset.zoom, "actual");
+  imgA.dispatchEvent({ type: "error" });
+  assert.equal(dlg.dataset.zoom, "fit");
+  assert.equal(dlg.dataset.canZoom, "false");
+  assert.equal(zoomBtn.disabled, true);
+
+  // Reload A cleanly and close.
+  imgA.dispatchEvent({ type: "load" });
+  assert.equal(dlg.dataset.canZoom, "true");
+  dlg.querySelector(".guide-lightbox__close").dispatchEvent({ type: "click" });
+  assert.equal(dlg.open, false);
+
+  // Open Shot B: fresh <img> is created and zoom starts disabled until B loads.
+  triggerB.dispatchEvent({ type: "click" });
+  const imgB = dlg.querySelector(".guide-lightbox__img");
+  assert.notEqual(imgB, imgA);
+  assert.equal(dlg.dataset.canZoom, "false");
+  assert.equal(zoomBtn.disabled, true);
+
+  // Delayed load/error events from A's old <img> MUST be ignored.
+  imgA.dispatchEvent({ type: "load" });
+  assert.equal(dlg.dataset.canZoom, "false");
+  assert.equal(zoomBtn.disabled, true);
+  imgA.dispatchEvent({ type: "error" });
+  assert.equal(dlg.dataset.canZoom, "false");
+  assert.equal(zoomBtn.disabled, true);
+
+  // Once B itself loads, zoom enables.
+  imgB.naturalWidth = 3218;
+  imgB.naturalHeight = 2040;
+  imgB.clientWidth = 920;
+  imgB.clientHeight = 583;
+  imgB.dispatchEvent({ type: "load" });
+  assert.equal(dlg.dataset.canZoom, "true");
+  assert.equal(zoomBtn.disabled, false);
 });
 
 test("gracefully skips enhancement when HTMLDialogElement.showModal is unavailable", () => {
