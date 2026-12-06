@@ -150,7 +150,7 @@ class Build(unittest.TestCase):
         html = (self.out / "capture.html").read_text()
         self.assertIn('<header class="top" data-md-component="header">', html)
         self.assertIn('<footer class="foot">', html)
-        self.assertIn('<a href="/privacy">Privacy Policy</a>', html)
+        self.assertIn('<a href="https://app.put.gd/privacy">Privacy Policy</a>', html)
         self.assertIn('href="/_site/tokens.css"', html)
         self.assertNotIn("fonts.googleapis.com", html)
         self.assertIn('"base":"/userguide/"', html)
