@@ -1,6 +1,6 @@
 # Google Cloud Storage
 
-Connect a Google Cloud Storage bucket so put.gd uploads to it and copies a link for each file. Create the bucket and service account key in Google Cloud, then enter them in put.gd.
+Connect a Google Cloud Storage bucket so put.gd uploads there and copies a link. Create the bucket and service account key in Google Cloud, then enter them in put.gd.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
@@ -14,14 +14,14 @@ Connect a Google Cloud Storage bucket so put.gd uploads to it and copies a link 
 
 ## In the Google Cloud Console
 
-1. Create or choose a bucket. Names need 3–63 lowercase letters, digits, hyphens or underscores (up to 222 for domain-verified dotted names, each label ≤ 63), starting and ending with a letter or digit, with no `..`, `.-`, `-.`, IP address, leading `goog`, or `google`/`g00gle`/`g0ogle`/`go0gle`.
-    - For direct public links, grant `allUsers` **Storage Object Viewer** on a dedicated bucket.
-    - Otherwise keep the bucket private and use a CDN/load balancer **Link domain** or expiring links.
+1. Create or choose a bucket. Names need 3–63 lowercase letters, digits, hyphens or underscores (up to 222 for domain-verified dotted names, labels ≤ 63), starting and ending with a letter or digit, with no `..`, `.-`, `-.`, IP address, leading `goog`, or `google`/`g00gle`/`g0ogle`/`go0gle`.
+    - For direct public links, set a dedicated bucket's public access prevention to inherited (where organization policy allows) and grant `allUsers` **Storage Object Viewer**.
+    - Otherwise—or when organization policy enforces public access prevention—keep the bucket private and use a CDN/load balancer **Link domain** or expiring links.
 2. Create a **service account** with object-level access on that bucket, such as **Storage Object User** or **Storage Object Admin** (`storage.objects.create`, `storage.objects.get`, `storage.objects.delete`). `storage.buckets.get`, `storage.objects.list` and project-wide roles aren't needed.
 3. Under the service account's **Keys** tab, create and download a **JSON** key.
 
 !!! warning "Use a dedicated bucket for public links"
-    Granting `allUsers` **Storage Object Viewer** lets anyone read and list every file in that bucket. Never grant it on a bucket with private files.
+    Granting `allUsers` **Storage Object Viewer** lets anyone read and list every file in it. Never grant it on a bucket with private files.
 
 ## In put.gd
 
@@ -30,12 +30,12 @@ Connect a Google Cloud Storage bucket so put.gd uploads to it and copies a link 
 3. Under **Links**, set **Who can open files**:
     - **Public bucket: links that never expire** (default), for a public bucket or a private bucket behind a **Link domain**.
     - **Private bucket: links that expire**, then set **Links last** (1–7 days, default 7).
-4. For non-expiring links, enter **Link domain** if you have one (such as `https://gcs.example.com`). Expiring links hide this row.
+4. For non-expiring links, enter **Link domain** if used (e.g. `https://gcs.example.com`). Expiring links hide this row.
 5. Under **Credentials**, paste the JSON into **Service account key** or click **Import key file…**.
 6. Choose **Credential storage**, then click **Save to keychain** or **Use for this session**.
 7. Click **Test upload and link**.
 
-**System keychain** saves the key; **This session only** keeps it in memory until put.gd closes. **Service account** shows status such as **Locked in the system keychain**, never key contents. [Unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials) matches S3.
+**System keychain** saves the key; **This session only** keeps it in memory until quit. **Service account** shows status (such as **Locked in the system keychain**), never key contents. [Unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials) matches S3.
 
 **Advanced connection settings** has **Storage class** (**Bucket default**, **Standard**, **Nearline**, **Coldline**, **Archive**), **Connect timeout** (10 seconds) and **Request timeout** (600 seconds).
 
@@ -48,10 +48,10 @@ put.gd never changes bucket IAM. Expiring links don't delete files; [renew them 
 
 ## What the test does
 
-**Test upload and link** uploads a small test file, opens its link, deletes it, and starts and cancels a resumable upload without sending large-file contents. With expiring links, it also confirms unsigned access to that test file is refused (without proving IAM for other objects).
+**Test upload and link** uploads a small test file, opens its link, deletes it, and starts and cancels a resumable upload without sending large-file bytes. For expiring links, it also confirms unsigned access to that file is refused (not IAM for other objects).
 
 ## Good to know
 
-- **Encrypted links and albums.** Both link modes support [encrypted links](encrypted-links.md) (up to 2 GB public, 64 MB expiring) and albums once **Test upload and link** passes its HTML viewer check.
-- **Deleting.** **Delete from destination…** in [History](history.md) verifies the file hasn't changed and removes only the version put.gd uploaded, without leaving an older copy on versioned buckets. Soft-delete, retention policies, object holds and caches can still affect purge or visibility.
-- **Limits and privacy.** Files can be up to 5 TB. Service account JSON keys never enter settings, History, logs or diagnostics packages.
+- **Encrypted links and albums.** Both modes support [encrypted links](encrypted-links.md) (up to 2 GB public, 64 MB expiring) and albums once **Test upload and link** passes its HTML viewer check.
+- **Deleting.** **Delete from destination…** in [History](history.md) checks the file hasn't changed and deletes only put.gd's uploaded version, without making it noncurrent on versioned buckets (earlier versions stay). Soft-delete, retention policies, object holds and caches can still affect purge or visibility.
+- **Limits and privacy.** Files up to 5 TB. Service account JSON keys never enter settings, History, logs or diagnostics.

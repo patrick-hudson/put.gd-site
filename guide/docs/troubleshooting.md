@@ -53,7 +53,7 @@ A [custom uploader](destinations-custom.md) is the exception: its server names e
 
 ## A link has expired
 
-Links from a private S3, Cloudflare R2, Backblaze B2 or Google Cloud Storage bucket stop working after the time set on the destination. The file is still in your bucket.
+Expiring links from S3, Cloudflare R2, Backblaze B2 or Google Cloud Storage stop working after the time set on the destination. The file is still in your bucket.
 
 In History, select the item and click **Refresh and copy link**. See [when a link expires](history.md#when-a-link-expires).
 
