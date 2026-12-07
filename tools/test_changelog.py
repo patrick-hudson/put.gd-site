@@ -518,6 +518,29 @@ class Changelog(unittest.TestCase):
         self.assertEqual(changelog.compare_base(inline_code, fallback_tag="v26.1124.6926"), "v26.1124.6926")
         self.assertIsNone(changelog.compare_base(inline_code))
 
+        # Struck-through and spoofed-href comparison metadata are ignored so they never override the fallback.
+        struck = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## Downloads and sources\n\n"
+                f"~~Full comparison: https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501~~\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(struck, fallback_tag="v26.1124.6926"), "v26.1124.6926")
+        self.assertIsNone(changelog.compare_base(struck))
+
+        spoofed_link = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## Downloads and sources\n\n"
+                f"Full comparison: [https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501](https://evil.example)\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(spoofed_link, fallback_tag="v26.1124.6926"), "v26.1124.6926")
+        self.assertIsNone(changelog.compare_base(spoofed_link))
+
         # Subsequent line inside a multi-line top-level paragraph is recognized.
         multiline = stable(
             "v26.1201.7501",

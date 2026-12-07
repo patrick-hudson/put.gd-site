@@ -495,17 +495,33 @@ def compare_url(base_tag: str, head_tag: str) -> str:
 
 
 def _paragraph_lines(inline) -> list[str]:
-    """Split a Markdown inline token into logical lines while masking inline-code spans."""
+    """Split a Markdown inline token into logical lines while masking non-active/code spans."""
     if not inline.children:
         return inline.content.splitlines()
     lines: list[list[str]] = [[]]
+    strike_depth = 0
+    link_href: str | None = None
     for child in inline.children:
         if child.type in {"softbreak", "hardbreak"}:
             lines.append([])
-        elif child.type == "code_inline":
+        elif child.type == "s_open":
+            strike_depth += 1
+            lines[-1].append("\x00")
+        elif child.type == "s_close":
+            strike_depth = max(0, strike_depth - 1)
+        elif child.type == "link_open":
+            link_href = child.attrGet("href") or ""
+        elif child.type == "link_close":
+            link_href = None
+        elif child.type in {"code_inline", "image", "html_inline"}:
             lines[-1].append("\x00")
         elif child.type == "text":
-            lines[-1].append(child.content)
+            if strike_depth > 0:
+                continue
+            if link_href is not None and child.content != link_href:
+                lines[-1].append("\x00")
+            else:
+                lines[-1].append(child.content)
     return ["".join(parts) for parts in lines]
 
 
