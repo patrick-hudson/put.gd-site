@@ -17,7 +17,9 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 
 - **Page shape.** An `#` title that names the task. One or two sentences saying what the reader
   will have done by the end. A picture. Numbered steps. Then short `##` sections for the details.
-  150 to 600 words.
+  150 to 600 words for most pages; step-by-step destination configuration walkthroughs
+  (`destinations-*.md`) may be longer as needed for complete provider console steps, field
+  mappings and copy-paste policies or examples.
 - **Steps.** One action per step. Bold UI labels exactly as the app shows them, with arrows for
   paths: **Settings → Capture**. Keys as `++ctrl+shift+4++`. Put a result sentence after a step
   only when the reader needs to know what to expect.
