@@ -55,7 +55,7 @@ BOILERPLATE = re.compile(
     r"Individual DEBs|Automated coverage:|Built(?:, tested)? and packaged by|"
     r"Channel/source and automated producer evidence:)", re.I,
 )
-LEGACY_SINCE_RE = re.compile(rf"^##\s+Changes since ({TAG_RE})\s*$", re.M)
+LEGACY_SINCE_RE = re.compile(rf"^Changes since ({TAG_RE})$")
 WHATS_NEW_HEADING_RE = re.compile(r"^#\s+What['’]s new in (\d{2}\.\d{3,4}(?:\.\d+)?)\s*$")
 DEV_SUMMARY_RE = re.compile(
     r"^Also \d+ (?:documentation|lab|test)(?:,\s*(?:documentation|lab|test))*"
@@ -495,18 +495,43 @@ def compare_url(base_tag: str, head_tag: str) -> str:
 
 
 def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
-    """Find the validated comparison base tag from release notes or the previous channel tag."""
+    """Find the validated comparison base tag from top-level release metadata or the previous channel tag."""
     tag = release["tag_name"]
     body = release.get("body") or ""
-    explicit = re.search(
-        rf"Full comparison:\s*https://github\.com/{re.escape(REPO)}/compare/({TAG_RE})\.\.\.{re.escape(tag)}(?:\s|$)",
-        body,
+    compare_re = re.compile(
+        rf"^Full comparison:\s*https://github\.com/{re.escape(REPO)}/compare/({TAG_RE})\.\.\.{re.escape(tag)}(?:\s|$)"
     )
-    candidate = explicit.group(1) if explicit else None
-    if not candidate:
-        legacy = LEGACY_SINCE_RE.search(body)
-        if legacy:
-            candidate = legacy.group(1)
+    candidate = None
+    if body.strip():
+        tokens = MARKDOWN.parse(body)
+        downloads_idx = next(
+            (i for i, t in enumerate(tokens)
+             if t.type == "heading_open" and t.tag == "h2" and t.level == 0
+             and i + 1 < len(tokens) and tokens[i + 1].content.strip().lower() == "downloads and sources"),
+            None,
+        )
+        # Prefer top-level paragraphs under Downloads and sources; otherwise scan top-level paragraphs
+        # (fenced/indented code blocks, blockquotes and list items are never level-0 paragraphs).
+        search_ranges = (
+            [tokens[downloads_idx + 1:], tokens[:downloads_idx]]
+            if downloads_idx is not None else [tokens]
+        )
+        for span in search_ranges:
+            for i, tok in enumerate(span):
+                if tok.type == "paragraph_open" and tok.level == 0 and i + 1 < len(span):
+                    match = compare_re.match(span[i + 1].content.strip())
+                    if match:
+                        candidate = match.group(1)
+                        break
+            if candidate:
+                break
+        if not candidate:
+            for i, tok in enumerate(tokens):
+                if tok.type == "heading_open" and tok.tag == "h2" and tok.level == 0 and i + 1 < len(tokens):
+                    match = LEGACY_SINCE_RE.match(tokens[i + 1].content.strip())
+                    if match:
+                        candidate = match.group(1)
+                        break
     if candidate and candidate != tag and (CALVER.fullmatch(candidate) or NIGHTLY.fullmatch(candidate)):
         return candidate
     if fallback_tag and fallback_tag != tag and (CALVER.fullmatch(fallback_tag) or NIGHTLY.fullmatch(fallback_tag)):

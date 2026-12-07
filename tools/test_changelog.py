@@ -470,13 +470,40 @@ class Changelog(unittest.TestCase):
         self.assertNotIn("tracker.png", rendered)
         self.assertIn('href="https://github.com/patrick-hudson/put.gd-desktop/issues/1"', rendered)
 
-    def test_untrusted_compare_url_is_ignored(self):
-        rel = stable(
+    def test_untrusted_and_fenced_compare_urls_are_ignored(self):
+        evil = stable(
             "v26.1201.7501",
             "2026-12-01T06:23:01Z",
             body="## What's changed\n\n- Ok.\n\n## Downloads and sources\n\nFull comparison: https://evil.example/compare/v26.1124.6926...v26.1201.7501",
         )
-        self.assertIsNone(changelog.compare_base(rel))
+        self.assertIsNone(changelog.compare_base(evil))
+
+        fenced = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## What's changed\n\n"
+                "```md\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501\n"
+                "## Changes since v26.1002.2000\n"
+                "```\n\n"
+                "## Downloads and sources\n\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1124.6926...v26.1201.7501\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(fenced), "v26.1124.6926")
+
+        fenced_only = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## What's changed\n\n"
+                "```md\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501\n"
+                "```\n"
+            ),
+        )
+        self.assertIsNone(changelog.compare_base(fenced_only))
 
     def test_missing_notes_and_deterministic_output(self):
         self.assertIn("No release notes provided.", changelog.build([stable(body=None)]))
@@ -606,7 +633,13 @@ class ChangelogBrowser(unittest.TestCase):
             "## Downloads and sources\n\n"
             f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1204.8118-nightly...v26.1206.8135-nightly\n"
         )
-        long_stable_body = "## What's changed\n\n### Features\n\n" + bullets(8, "Long feature description " * 4)
+        long_stable_body = (
+            "## What's changed\n\n### Features\n\n"
+            + "\n".join(
+                f"- Long feature description {i} with link ([#{2100 + i}](https://github.com/{changelog.REPO}/pull/{2100 + i}))"
+                for i in range(1, 9)
+            )
+        )
         listing = [
             stable("v26.1201.7501", "2026-12-01T06:23:01Z", body=long_stable_body),
             stable("v26.1124.6926", "2026-11-24T06:23:01Z", body=long_stable_body),
@@ -759,6 +792,42 @@ class ChangelogBrowser(unittest.TestCase):
                     page.goto(nightly_path.as_uri() + "#unknown", wait_until="load")
                     st_u = page.evaluate(state_js)
                     self.assertEqual((st_u["stable"], st_u["nightly"], st_u["tabNightly"]), (False, True, True))
+
+                    # Reverse keyboard navigation (Shift+Tab) at 390x660 keeps focused links clear of the sticky bar.
+                    page.set_viewport_size({"width": 390, "height": 660})
+                    page.goto(both_path.as_uri(), wait_until="load")
+                    page.evaluate("() => window.scrollTo(0, document.body.scrollHeight)")
+                    footer_link = page.locator("footer a").first
+                    footer_link.focus()
+                    checked = 0
+                    for _ in range(12):
+                        page.keyboard.press("Shift+Tab")
+                        info = page.evaluate("""() => {
+                          const el = document.activeElement;
+                          const nav = document.querySelector('.channel-switch');
+                          if (!el || !el.closest('.changelog-release')) return null;
+                          const r = el.getBoundingClientRect();
+                          const nr = nav.getBoundingClientRect();
+                          const cx = r.left + Math.min(r.width / 2, 10);
+                          const cy = r.top + r.height / 2;
+                          const hit = document.elementFromPoint(cx, cy);
+                          return {
+                            top: r.top,
+                            navBottom: nr.bottom,
+                            obscured: Boolean(hit && nav.contains(hit)),
+                          };
+                        }""")
+                        if info is not None:
+                            checked += 1
+                            self.assertGreaterEqual(info["top"], info["navBottom"] - 1)
+                            self.assertFalse(info["obscured"])
+                    self.assertGreater(checked, 0)
+
+                    # No horizontal overflow at 320px viewport width (including header nav with User guide).
+                    page.set_viewport_size({"width": 320, "height": 640})
+                    page.goto(both_path.as_uri(), wait_until="load")
+                    dims = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
+                    self.assertLessEqual(dims["sw"], dims["iw"])
                 finally:
                     browser.close()
 
