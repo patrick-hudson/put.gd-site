@@ -1,6 +1,6 @@
 # Set up a destination
 
-A destination is the place put.gd uploads your files to, such as a storage bucket or a Proton Drive folder, together with how it makes your links. By the end of this page you will have added one and made it your default.
+A destination is the place put.gd uploads your files to, such as a storage bucket, a cloud drive or your own server, together with how it makes your links. By the end of this page you will have picked a service, added it in put.gd and made it your default.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
@@ -9,9 +9,34 @@ A destination is the place put.gd uploads your files to, such as a storage bucke
   <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with an S3 bucket: S3 service, bucket, region, folder, upload access request, who can open files and link domain.">
 </picture>
 
+## Which destination should I pick?
+
+put.gd never runs its own hosting service: your files go straight to storage you control. Pick the service that best fits how you want to share links.
+
+| Destination | Best for | Free tier / billing | Setup | Link types | Encrypted links |
+| --- | --- | --- | --- | --- | --- |
+| [**Cloudflare R2**](destinations-r2.md) | Direct links & custom domains with low cost | Generous free tier, no egress fees (card required) | Bucket + API token | Expiring (1–7 days), `r2.dev`, or custom HTTPS domain | Yes (up to 2 GB public / 64 MB expiring) |
+| [**Amazon S3 & compatible**](destinations-s3.md) | AWS accounts, teams, or S3-compatible hosts | Usage-billed (AWS) or varies by provider | Bucket + IAM access key | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
+| [**Backblaze B2**](destinations-b2.md) | Simple, low-cost object storage | 10 GB free (public buckets need payment history) | Bucket + application key | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
+| [**Google Cloud Storage**](destinations-gcs.md) (nightly) | Google Cloud projects & teams | Usage-billed (Always Free allowance in select US regions) | Bucket + service account JSON | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
+| [**Google Drive**](destinations-gdrive.md) (nightly) | Fastest setup with an existing Google account | Uses your Google Drive storage | Browser sign-in | Public share link or private (upload only) | No |
+| [**Nextcloud**](destinations-nextcloud.md) | Self-hosted or hosted Nextcloud users | Uses your Nextcloud server | Browser sign-in or app password | Nextcloud public share page | No |
+| [**Proton Drive**](destinations-proton.md) | End-to-end encrypted cloud drive | Uses your Proton plan (free or paid) | Browser sign-in | Proton share page (optional expiry & password) or private | No (Proton encrypts files end to end) |
+| [**SFTP**](destinations-sftp.md) | Your own Linux server or VPS | Uses your server | SSH key, agent, or password | Custom HTTPS URL or upload only (**Copy path** in History) | Yes (with a **Link address**) |
+| [**WebDAV**](destinations-nextcloud.md#webdav) | Any standard WebDAV server | Uses your server | URL + user & password | WebDAV URL or custom HTTPS **Link address** | Yes (when server serves `.html`) |
+| [**Custom uploader (HTTP)**](destinations-custom.md) | Zipline, Chibisafe, XBackBone, or your own API | Uses your server or host | Import `.sxcu` file or fill form | Whatever URL the server returns | Up to 64 MB (when test passes) |
+
+!!! tip "Quick recommendations"
+    - **Fastest 1-click sign-in:** [**Google Drive**](destinations-gdrive.md) (nightly), [**Nextcloud**](destinations-nextcloud.md) or [**Proton Drive**](destinations-proton.md) — no buckets or IAM policies required.
+    - **Best for direct image embeds & custom domains:** [**Cloudflare R2**](destinations-r2.md) — zero bandwidth fees, built-in custom domain TLS and single-bucket API tokens.
+    - **Best for private expiring links or encrypted links:** [**Cloudflare R2**](destinations-r2.md), [**Amazon S3**](destinations-s3.md), [**Backblaze B2**](destinations-b2.md) or [**Google Cloud Storage**](destinations-gcs.md) (nightly).
+    - **Already using a self-hosted uploader?** [**Custom uploader (HTTP)**](destinations-custom.md) imports ShareX `.sxcu` files directly.
+
+## Add a destination
+
 1. Open the put.gd window and choose **Destinations**.
 2. Click **Add destination**, below the list.
-3. Choose your storage service, then follow its page to fill in the form. The menu groups them:
+3. Choose your storage service, then follow its walkthrough to configure the provider and fill in the form. The menu groups them:
     - **Object storage**:
         - [**Amazon S3 / S3-compatible**](destinations-s3.md): your own bucket on Amazon S3 or a similar service.
         - [**Backblaze B2**](destinations-b2.md): a Backblaze bucket with public or expiring links.
@@ -26,11 +51,11 @@ A destination is the place put.gd uploads your files to, such as a storage bucke
         - [**WebDAV**](destinations-nextcloud.md#webdav): a folder on any WebDAV server.
     - [**Custom uploader (HTTP)**](destinations-custom.md), at the end: your own server, or any service that gives you a ShareX `.sxcu` file.
 4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address or Google Drive set to **Keep private (upload only)** it is **Test upload**. On destinations that support them, a passed **Test upload and link** also checks whether the destination can make [encrypted links](encrypted-links.md) (private tests skip linking).
-5. Click **Make default…** to send your captures there.
+5. Click **Make default** (or **Make default…** before testing) to send your captures there.
 
-Valid fields save by themselves. Keys are the exception: each form has its own button for them. A destination you haven't finished never stops another one from saving.
+Valid fields save by themselves (grouped fields, such as Cloudflare R2's **Account ID**, **Jurisdiction** and **Bucket**, save together once all fields in the group are valid). Keys and secrets are the exception: each form has its own **Save to keychain** / **Use for this session** button for them, and secrets never enter your settings file or History. A destination you haven't finished never stops another one from saving.
 
-The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. **Connected** stays across restarts, until you change where or how the destination connects.
+The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. Proton Drive uses its own read-only account check states (**Configured**, **Account and folder checked**, **Check failed**, or **Needs checking**), which verify account and folder access without uploading a test file. **Connected** (and **Account and folder checked**) stay across restarts until you change where or how the destination connects, or until an upload is refused for sign-in, permissions or a missing bucket or folder.
 
 ## Choose the default destination
 
