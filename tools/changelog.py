@@ -494,6 +494,21 @@ def compare_url(base_tag: str, head_tag: str) -> str:
     return f"https://github.com/{REPO}/compare/{base_tag}...{head_tag}"
 
 
+def _paragraph_lines(inline) -> list[str]:
+    """Split a Markdown inline token into logical lines while masking inline-code spans."""
+    if not inline.children:
+        return inline.content.splitlines()
+    lines: list[list[str]] = [[]]
+    for child in inline.children:
+        if child.type in {"softbreak", "hardbreak"}:
+            lines.append([])
+        elif child.type == "code_inline":
+            lines[-1].append("\x00")
+        elif child.type == "text":
+            lines[-1].append(child.content)
+    return ["".join(parts) for parts in lines]
+
+
 def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
     """Find the validated comparison base tag from top-level release metadata or the previous channel tag."""
     tag = release["tag_name"]
@@ -525,7 +540,7 @@ def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
         for span in search_ranges:
             for i, tok in enumerate(span):
                 if tok.type == "paragraph_open" and tok.level == 0 and i + 1 < len(span):
-                    for line in span[i + 1].content.splitlines():
+                    for line in _paragraph_lines(span[i + 1]):
                         match = compare_re.match(line.strip())
                         if match:
                             candidate = match.group(1)

@@ -505,6 +505,19 @@ class Changelog(unittest.TestCase):
         )
         self.assertIsNone(changelog.compare_base(fenced_only))
 
+        # Multiline inline-code spans are ignored so examples never override the fallback base.
+        inline_code = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## What's changed\n\n"
+                "Example: `header\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501`\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(inline_code, fallback_tag="v26.1124.6926"), "v26.1124.6926")
+        self.assertIsNone(changelog.compare_base(inline_code))
+
         # Subsequent line inside a multi-line top-level paragraph is recognized.
         multiline = stable(
             "v26.1201.7501",
