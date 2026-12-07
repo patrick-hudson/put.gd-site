@@ -16,7 +16,7 @@ Most self-hosted image hosts (such as Zipline, Chibisafe and XBackBone) include 
 1. Download the `.sxcu` file from your upload service (or copy its JSON text).
 2. In put.gd, open **Destinations**, click **Add destination**, and choose **Custom uploader (HTTP)**.
 3. Click **Import .sxcu…**, then either click **Choose file…** to pick the `.sxcu` file or paste its text into the box and click **Import**.
-4. put.gd fills in the **Request** and **Response** cards and marks imported header, parameter, form-field and body values as **Secret** automatically.
+4. put.gd fills in the **Request** and **Response** cards and marks imported header, parameter, form-field and body values as **Secret** automatically (except empty values and values consisting only of `{filename}` or `{input}`).
 5. Scroll to **Credentials**, choose **System keychain** or **This session only**, and click **Save to keychain** (or **Use for this session**).
 6. Click **Test upload and link**.
 7. Once the test passes, click **Make default**.
@@ -66,7 +66,7 @@ Use these in **Request URL** (path only), **Headers**, **URL parameters** and **
 | --- | --- | --- |
 | `{filename}` | The file's name (for example `shot.png`) | `https://files.example.com/up/{filename}` |
 | `{input}` | The text being uploaded (up to 16 MB; empty for non-text uploads when a file is also sent) | Form field `content` = `{input}` |
-| `{random:a\|b\|c}` | One randomly chosen item from the list | `https://{random:a\|b}.example.com/upload` |
+| `{random:a\|b\|c}` | One randomly chosen item from the list | `https://files.example.com/{random:a\|b}/upload` |
 | `{base64:text}` | Base64-encoded text | Header `Authorization` = `Basic {base64:user:pass}` |
 | `{secret:key}` | A stored secret of this destination: `headers/<name>`, `parameters/<name>`, `arguments/<name>`, `secrets/<name>` or `data` | `https://up.example.com/{secret:secrets/key}/{filename}` |
 
@@ -90,9 +90,7 @@ To insert a literal `{`, `}`, `|` or `\` inside any template field, precede it w
 
 === "Multipart JSON API"
 
-    The standard pattern used by most self-hosted image and file hosts (such as Zipline or custom upload APIs):
-
-    Suppose your server accepts a multipart `POST` with a `file` field and returns:
+    An example for a hypothetical JSON upload API (such as your own server) that accepts a multipart `POST` with a `file` field and returns both a file link and a `GET`-based deletion link:
 
     ```json
     {
@@ -116,10 +114,13 @@ To insert a literal `{`, `}`, `|` or `\` inside any template field, precede it w
     | **Request** | **Headers** | Name: `Authorization` · Value: `Bearer YOUR_API_TOKEN` · **Secret**: checked |
     | **Request** | **Uploads** | **Images**, **Text**, **Files** |
     | **Response** | **URL** | `{json:files[0].url}` |
-    | **Response** | **Deletion URL** | `{json:files[0].deleteUrl}` |
+    | **Response** | **Deletion URL** | `{json:files[0].deleteUrl}` (optional; omit if your service returns none) |
     | **Response** | **Error message** | `{json:error}` |
 
     Scroll to **Credentials**, click **Save to keychain**, then click **Test upload and link**.
+
+    !!! note "How Deletion URL works"
+        put.gd deletes a file by sending an HTTP `GET` request to its recorded **Deletion URL** (and submitting a same-host confirmation form if the page returns one, as XBackBone does), then confirming the original link stops serving the file. A REST endpoint that requires an HTTP `DELETE` method won't work in **Deletion URL**. Zipline and Chibisafe return no deletion URL, so leave **Deletion URL** empty for them and delete uploads on the server.
 
 === "Raw binary PUT"
 
@@ -135,6 +136,9 @@ To insert a literal `{`, `}`, `|` or `\` inside any template field, precede it w
     | **Response** | **URL** | `https://files.example.com/uploads/{filename}` (or leave empty if the server returns the URL as plain text) |
 
     Scroll to **Credentials**, click **Save to keychain**, then click **Test upload and link**.
+
+    !!! warning "Preventing accidental overwrites"
+        Unlike S3, R2, B2, GCS or SFTP, put.gd performs no name or collision check before sending a custom HTTP upload. A `PUT` to a fixed `{filename}` path can overwrite an existing file if two uploads share a name. Configure your server to refuse overwrites or assign unique names, and consider turning on **Random names** under **Settings → Save & share → File names**.
 
 === "Plain-text JSON paste"
 
@@ -155,7 +159,7 @@ To insert a literal `{`, `}`, `|` or `\` inside any template field, precede it w
 
 ## Your token stays secret
 
-Every **Header**, **URL parameter** and **Form field** value is marked **Secret** by default (and automatically on `.sxcu` import). Secret values are stored only in your system keychain or session memory—they never enter your settings file, History, logs or diagnostics.
+Every **Header**, **URL parameter** and **Form field** value is marked **Secret** by default (and automatically on `.sxcu` import, except empty values and values that are just `{filename}` or `{input}`). Secret values are stored only in your system keychain or session memory—they never enter your settings file, History, logs or diagnostics.
 
 - Clear **Secret** only for non-sensitive values such as a folder name, format switch or album ID that also appears in returned links.
 - put.gd refuses to copy or record a returned link that repeats one of your destination's secrets. If a server legitimately puts a non-secret value (such as a folder or album ID) inside returned links, clear **Secret** on that row.
@@ -173,11 +177,11 @@ An `http://` address works without asking only for a server on this computer (`l
 - **Token didn't save after `.sxcu` import:** Scroll to **Credentials** and click **Save to keychain** (or **Use for this session**) right after importing.
 - **Reply could not be read / compressed response:** put.gd requests uncompressed responses so it can verify response length. If your server still forces gzip/brotli compression on the upload endpoint, turn off response compression for that API route.
 - **Returned link rejected for repeating a secret:** Check whether an imported non-secret parameter (like an album ID or folder name) is still marked **Secret**; clear **Secret** on that row if it's meant to appear in public links.
-- **Unsupported ShareX features:** Interactive prompts (`{select}`, `{prompt}`, `{inputbox}`, `{outputbox}`), URL shorteners and URL-sharing services aren't supported, and ShareX date/random tokens like `%y` or `%ra` are sent literally. The importer warns you if a `.sxcu` file uses any of them.
+- **Unsupported ShareX features:** Interactive prompts (`{select}`, `{prompt}`, `{inputbox}`, `{outputbox}`), URL shorteners, URL-sharing services and unsupported HTTP methods are **refused** on `.sxcu` import with an explanation. ShareX date/random tokens like `%y` or `%ra` are kept as literal text with a non-blocking import note.
 
 ## Good to know
 
 - **Lost replies.** Because your server names each upload, put.gd can't look it up afterwards. If a reply is lost, [History](history.md) shows the upload status as unknown; **Retry upload** sends the file again and may leave a second copy on the server.
-- **Deleting.** **Delete from destination…** works only for uploads whose server returned a **Deletion URL** (and verifies the link stops serving the file). Zipline and Chibisafe return no deletion URL, so delete those files on the server.
+- **Deleting.** **Delete from destination…** sends a `GET` request to the recorded **Deletion URL** (submitting a same-host confirmation form if present) and verifies the link stops serving the file. Endpoints requiring HTTP `DELETE` aren't supported, and Zipline and Chibisafe return no deletion URL, so delete those files on the server.
 - **Encrypted links.** Supported for files up to 64 MB when **Test upload and link** confirms your server opens uploaded `.html` pages in a browser over HTTPS.
 - **Keychain unlocking.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).

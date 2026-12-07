@@ -60,7 +60,7 @@ For a **Public** bucket, you can optionally serve links from your own HTTPS doma
     | Optional subfolder | **Folder in bucket** | Optional prefix such as `screenshots`; leave empty for the bucket root |
     | **Public** or **Private** | **Who can open files** | **Public bucket: links that never expire** or **Private bucket: links that expire** |
     | Expiry window | **Links last** | **1 to 7 days** (private buckets only) |
-    | Optional custom CDN URL | **Link domain** | Optional `https://` address such as `https://i.example.com` (public buckets only) |
+    | Optional custom CDN URL | **Link domain** | Optional `https://` base URL such as `https://i.example.com`—no user name/password, query string or fragment; put.gd appends your folder and file name (public buckets only) |
     | Application key **keyID** | **Application key ID** | Paste from Step 2 (under **Credentials**) |
     | Application key **applicationKey** | **Application key** | Paste from Step 2 (under **Credentials**) |
 

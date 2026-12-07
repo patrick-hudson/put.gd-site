@@ -20,7 +20,7 @@ Connect a Cloudflare R2 bucket so that put.gd uploads files there and copies a l
 2. Click **Create bucket**.
 3. Enter a **Bucket name** (3 to 63 lowercase letters, digits and hyphens, starting and ending with a letter or digit).
 4. Leave **Location** on **Automatic** (or pick a region hint) and **Default Storage Class** on **Standard**.
-5. If your bucket must stay in a specific jurisdiction, choose **Default**, **European Union (EU)** or **FedRAMP**. Note which one you picked—put.gd supports those three jurisdictions.
+5. If your bucket must stay in a specific jurisdiction, choose **Default**, **European Union (EU)** or **FedRAMP**. put.gd supports those three jurisdictions (FedRAMP availability depends on your Cloudflare account's eligibility).
 6. Click **Create bucket**.
 
 ## Step 2: Choose how people open your files
@@ -83,7 +83,7 @@ R2's S3 API endpoint never serves public files without a signature. Pick how you
     | Optional subfolder | **Folder in bucket** | Optional prefix such as `screenshots`; leave empty for the bucket root |
     | Access choice from Step 2 | **Who can open files** | **Private bucket: links that expire** (default) or **Public bucket: links that never expire** |
     | Expiry window | **Links last** | **1 to 7 days** (private buckets only) |
-    | Custom domain or `r2.dev` URL | **Link domain** | Required for public links, such as `https://i.example.com` or `https://pub-….r2.dev` |
+    | Custom domain or `r2.dev` URL | **Link domain** | Required for public links: an `https://` base URL such as `https://i.example.com` or `https://pub-….r2.dev` with no user name/password, query string or fragment; put.gd appends your folder and file name |
     | Token **Access Key ID** | **Access key ID** | Paste from Step 3 (under **Credentials**) |
     | Token **Secret Access Key** | **Secret access key** | Paste from Step 3 (under **Credentials**) |
 

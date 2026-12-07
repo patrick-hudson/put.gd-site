@@ -29,7 +29,7 @@ Upload captures and files to a folder in your Nextcloud and copy a public share 
 
 Nextcloud lists the generated app password under **Personal settings → Security → Devices & sessions** as `put.gd` with your computer's name.
 
-**Sign out** revokes that app password on your Nextcloud and forgets it in put.gd. Always click **Sign out** *before* changing the **Server** address, because an app password only works for the server it was issued for.
+**Sign out** tries to revoke that app password on your Nextcloud and always clears it locally in put.gd. If the server can't be reached, the old app password may stay active on Nextcloud—remove its `put.gd` entry under **Personal settings → Security → Devices & sessions**. Always click **Sign out** *before* changing the **Server** address, because an app password only works for the server it was issued for.
 
 ### Option 2: Use an app password instead
 
@@ -48,7 +48,9 @@ Use this if your Nextcloud-compatible server doesn't support browser sign-in:
     | **Username** from **Devices & sessions** | **Login name** (under **Credentials**) |
     | Generated **Password** from **Devices & sessions** | **App password** (under **Credentials**) |
 
-7. Choose **System keychain** or **This session only**, click **Save to keychain** (or **Use for this session**), and click **Test upload and link**.
+7. Choose **System keychain** or **This session only** and click **Save to keychain** (or **Use for this session**).
+8. Under **Where files go**, keep the default **Folder** (`put.gd`) or enter another folder path.
+9. Click **Test upload and link**, then click **Make default** once the test passes.
 
 ### Nextcloud links
 
@@ -58,7 +60,7 @@ Every upload receives a view-only public share link such as `https://cloud.examp
 - **Admin-enforced link passwords or disabled public sharing:** put.gd cannot create a share link; the test reports this immediately.
 - **Unfinished or revoked links:** If an upload succeeds but the share link couldn't be made, the file stays in your Nextcloud and History offers **Finish share link** to retry only the link step. Use **Inspect link** to check a link or **Revoke link…** to disable it while keeping the file.
 
-Files larger than 50 MB upload in chunks; Nextcloud reassembles them on the server, which can take extra time for very large recordings.
+Files larger than 50 MiB upload in chunks; Nextcloud reassembles them on the server, which can take extra time for very large recordings.
 
 ## WebDAV
 
@@ -92,7 +94,7 @@ Use **WebDAV** for any standard WebDAV server (Apache `mod_dav`, Nginx WebDAV, C
 
 ## Good to know
 
-- **Names.** Uploads never overwrite an existing file. Under **Settings → Save & share → File names → When a name exists**, choose **Add a unique suffix** or **Skip duplicate names**.
+- **Names.** put.gd checks whether a name already exists before uploading and asks the server not to overwrite existing files (`If-None-Match`). Under **Settings → Save & share → File names → When a name exists**, choose **Add a unique suffix** or **Skip duplicate names**. On a WebDAV server that ignores conditional writes (which **Test upload and link** warns about), two simultaneous uploads with the same name can still overwrite each other.
 - **Deleting.** **Delete from destination…** in [History](history.md) removes a file only while it is still the one put.gd uploaded. Nextcloud moves deleted files to its trash bin.
 - **Encrypted links.** Not available on Nextcloud (its share pages download `.html` files instead of opening them in the browser). Available on **WebDAV** when your server serves `.html` files as web pages over HTTPS. See [encrypted links](encrypted-links.md).
 - **Keychain unlocking.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).

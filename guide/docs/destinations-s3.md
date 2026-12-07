@@ -11,7 +11,7 @@ Connect your own Amazon S3 bucket—or an S3-compatible storage service—so tha
 
 !!! note "Before you start"
     - You need an [Amazon Web Services (AWS)](https://aws.amazon.com/) account. S3 is billed based on storage and bandwidth used; light personal screenshot usage typically costs a few cents per month.
-    - If you want a **custom domain** (such as `https://i.example.com`), put.gd requires `https://`. Amazon S3 doesn't serve HTTPS on a bare custom-domain CNAME by itself, so plan to front the bucket with **Amazon CloudFront** or a TLS proxy such as **Cloudflare**.
+    - If you want a **custom domain** (such as `https://i.example.com`), put.gd requires `https://`. Amazon S3 doesn't serve HTTPS on a bare custom-domain CNAME by itself, so plan to front the bucket with **Amazon CloudFront** (recommended) or another CDN with a verified HTTPS origin.
     - Using **Cloudflare R2**, **Backblaze B2** or **Google Cloud Storage**? Use their dedicated destinations instead: [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md) (nightly).
 
 ## Step 1: Create an S3 bucket
@@ -19,12 +19,11 @@ Connect your own Amazon S3 bucket—or an S3-compatible storage service—so tha
 1. Sign in to the AWS Management Console and open **Amazon S3**.
 2. Click **Create bucket**.
 3. Choose an **AWS Region** close to you and note its region code (for example `us-east-1` or `eu-central-1`).
-4. Enter a globally unique **Bucket name** (lowercase letters, digits and hyphens).
-    - Avoid dots in the bucket name unless you specifically plan to front the bucket with a Cloudflare CNAME that requires the bucket name to match your hostname (such as `i.example.com`).
+4. Enter a globally unique **Bucket name** (lowercase letters, digits and hyphens; avoid dots so standard virtual-hosted S3 URLs work cleanly).
 5. Under **Object Ownership**, leave **ACLs disabled (recommended)** selected. This matches put.gd's default **Use bucket policy** setting.
 6. Under **Block Public Access settings for this bucket**:
     - For a **private bucket with expiring links** or a **private bucket behind CloudFront**: leave **Block all public access** checked.
-    - For **direct public S3 links** (or a bucket fronted by a Cloudflare CNAME): uncheck **Block all public access** and check the acknowledgement box below it.
+    - For **direct public S3 links**: uncheck **Block all public access** (or leave the two ACL-blocking boxes checked and uncheck only the two bucket-policy boxes) and check the acknowledgement box below it. Account-level or AWS Organizations **Block Public Access** settings override bucket-level settings—if your organization enforces them, keep the bucket private and use expiring links or CloudFront instead.
 7. Leave the remaining defaults as they are and click **Create bucket**.
 
 ## Step 2: Choose how people open your files
@@ -42,7 +41,7 @@ Pick the access setup that matches how you want links to work. put.gd never modi
     Use a **dedicated bucket** for public uploads—never turn on public reads on a bucket that holds private files.
 
     1. Open your bucket in the S3 console and go to the **Permissions** tab.
-    2. Confirm **Block all public access** is **Off** (click **Edit** to change it if needed).
+    2. Under **Block public access (bucket settings)**, make sure bucket policies can grant public access (if **Object Ownership** is **ACLs disabled**, you can keep the two ACL-blocking checkboxes checked and clear only the two bucket-policy checkboxes). Note that account-level or AWS Organizations Block Public Access overrides bucket settings; if AWS refuses the policy below, use private expiring links or CloudFront instead.
     3. Scroll to **Bucket policy** and click **Edit**.
     4. Paste the policy below, replacing `YOUR-BUCKET` with your exact bucket name:
 
@@ -67,26 +66,17 @@ Pick the access setup that matches how you want links to work. put.gd never modi
 
 === "Custom domain (HTTPS)"
 
-    put.gd's **Link domain** must start with `https://`. Choose one of these two setups:
-
-    **Option A — Amazon CloudFront (recommended on AWS)**
+    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Amazon CloudFront** with Origin Access Control is the recommended setup on AWS because it keeps your S3 bucket completely private and uses end-to-end HTTPS:
 
     1. Keep your S3 bucket **private** (**Block all public access** stays checked).
     2. In AWS, open **CloudFront** → **Create distribution**.
     3. Under **Origin domain**, choose your S3 bucket. Under **Origin access**, choose **Origin access control settings (recommended)**, create a new OAC, and apply the bucket policy CloudFront offers after creation.
     4. Under **Alternate domain name (CNAME)**, add your domain (for example `i.example.com`) and attach an **ACM** TLS certificate (issued in `us-east-1`).
     5. Point your DNS record (`CNAME` or `ALIAS`) for `i.example.com` to the CloudFront distribution domain name.
-    6. In put.gd, set **Who can open files** to **Public bucket: links that never expire** and enter `https://i.example.com` in **Link domain**.
+    6. In put.gd, set **Who can open files** to **Public bucket: links that never expire** and enter `https://i.example.com` in **Link domain** (put.gd appends your **Folder in bucket** and file name to this base address).
 
-    **Option B — Cloudflare proxy in front of S3**
-
-    1. Name your S3 bucket to match your custom hostname (for example `i.example.com`), turn off **Block all public access**, and apply the public `s3:GetObject` bucket policy from the **Public bucket** tab above.
-    2. In Cloudflare DNS for `example.com`, add a **proxied** record (orange cloud on):
-        - **Type**: `CNAME`
-        - **Name**: `i`
-        - **Target**: `i.example.com.s3.<region>.amazonaws.com` (replace `<region>` with your bucket's region code, such as `eu-central-1`)
-    3. Under **SSL/TLS → Overview**, make sure Cloudflare serves HTTPS to visitors (note that S3's direct CNAME endpoint accepts HTTP from Cloudflare, so **Flexible** or a Cloudflare Origin Rule / Transform Rule is needed unless you use CloudFront).
-    4. In put.gd, set **Who can open files** to **Public bucket: links that never expire** and enter `https://i.example.com` in **Link domain**.
+    !!! warning "Keep the origin connection encrypted"
+        Don't put Cloudflare in **Flexible** SSL mode in front of an S3 CNAME bucket: Flexible mode leaves traffic between Cloudflare and S3 unencrypted, which weakens link integrity—especially for [encrypted links](encrypted-links.md). If you proxy through another CDN such as Cloudflare, point it at a verified HTTPS origin (for example CloudFront) with **Full (strict)** TLS validation.
 
 ## Step 3: Create a least-privilege IAM user and access key
 
@@ -151,7 +141,7 @@ Create a dedicated IAM user that can access **only this bucket** instead of usin
     | Optional subfolder | **Folder in bucket** | Optional prefix such as `screenshots`; leave empty to upload to the bucket root |
     | Bucket access choice | **Who can open files** | **Public bucket: links that never expire** or **Private bucket: links that expire** |
     | Bucket policy vs. ACL | **Upload access request** | Leave on **Use bucket policy** (public buckets only) |
-    | CloudFront / CDN URL | **Link domain** | Optional `https://` base URL such as `https://i.example.com` (public buckets only) |
+    | CloudFront / CDN URL | **Link domain** | Optional `https://` base URL such as `https://i.example.com`—no user name/password, query string or fragment; put.gd appends your folder and file name (public buckets only) |
     | Expiry window | **Links last** | **1 to 7 days** (private buckets only) |
     | IAM **Access key** | **Access key ID** | Paste from Step 3 (under **Credentials**) |
     | IAM **Secret access key** | **Secret access key** | Paste from Step 3 (under **Credentials**) |
@@ -217,7 +207,7 @@ To connect MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or ano
 - **Access denied when using Request public read:** New AWS S3 buckets disable ACLs by default. Switch **Upload access request** back to **Use bucket policy** and apply the bucket policy from Step 2 (or keep the bucket private with expiring links).
 - **Test fails with public access allowed in Private bucket mode:** Turn on **Block all public access** on the bucket in AWS S3 and remove any public `allUsers` / `"Principal": "*"` bucket policy.
 - **Wrong region:** Make sure **Region** in put.gd matches the exact AWS region code where you created the bucket (for example `eu-central-1`, not `us-east-1`).
-- **Link domain rejected:** **Link domain** must start with `https://` and have no query string. If you don't have HTTPS on your custom domain yet, leave **Link domain** empty until CloudFront or Cloudflare is active.
+- **Link domain rejected:** **Link domain** must be an `https://` base URL with no embedded user name or password, query string or fragment. put.gd appends your **Folder in bucket** (if set) and file name to it. If you don't have HTTPS on your custom domain yet, leave **Link domain** empty until CloudFront is active.
 - **Extra slashes or dots in Folder in bucket:** Enter a plain prefix such as `screenshots` or `2026/shots`—don't include `.` or `..` path segments.
 
 ## Unlocking saved credentials

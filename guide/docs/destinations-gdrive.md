@@ -55,8 +55,9 @@ Official put.gd builds include a built-in Desktop OAuth client so **Sign in with
 8. Under **Credentials**, click **Import JSON file…** and pick the downloaded file (or paste the JSON into **OAuth client JSON**).
 9. Choose **System keychain** or **This session only**, click **Save to keychain** (or **Use for this session**), then click **Sign in with Google…**.
 
-!!! warning "Must be a Desktop app JSON"
-    Google Cloud **Web application** and **Service Account** JSON files are rejected. Always choose **Desktop app** when creating the OAuth client ID.
+!!! warning "Desktop app JSON and Testing-mode token expiry"
+    - Google Cloud **Web application** and **Service Account** JSON files are rejected—always choose **Desktop app** when creating the OAuth client ID.
+    - For an **External** OAuth app left in **Testing** mode, Google expires refresh tokens after **7 days**, so you will need to click **Sign in again…** weekly. To keep sessions long-lived, publish your OAuth app (subject to Google's publishing and verification requirements) or use an **Internal** app on Google Workspace.
 
 ## Links
 

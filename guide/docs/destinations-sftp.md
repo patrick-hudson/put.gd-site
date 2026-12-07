@@ -26,21 +26,22 @@ If you already sign in to your server with an SSH key in your agent or `~/.ssh/c
 
     Enter a strong passphrase when prompted (recommended).
 
-2. Copy the public key to your server's `~/.ssh/authorized_keys`:
+2. Before connecting for the first time, get your server's SSH host key fingerprint from your hosting panel or server administrator (on the server, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`).
+3. Copy the public key to your server's `~/.ssh/authorized_keys` (add `-p 2222` if your server uses a non-default SSH port):
 
     ```bash
     ssh-copy-id -i ~/.ssh/id_putgd.pub alice@files.example.com
     ```
 
-    (Add `-p 2222` if your server uses a non-default SSH port.)
+    When `ssh-copy-id` displays the server's host key fingerprint on first connect, confirm it matches the fingerprint from step 2 before typing `yes`.
 
-3. Confirm the private key is readable only by you (`ssh` refuses keys with open permissions):
+4. Confirm the private key is readable only by you (`ssh` refuses keys with open permissions):
 
     ```bash
     chmod 600 ~/.ssh/id_putgd
     ```
 
-4. Test the login once in your terminal (`ssh -i ~/.ssh/id_putgd alice@files.example.com`). Adding the key to your desktop SSH agent or an entry in `~/.ssh/config` lets put.gd sign in without typing a key path or passphrase in Settings.
+5. Test the login once in your terminal (`ssh -i ~/.ssh/id_putgd alice@files.example.com`, adding `-p 2222` if your server uses a non-default port) and again verify the host key fingerprint if prompted. Adding the key to your desktop SSH agent or an entry in `~/.ssh/config` lets put.gd sign in without typing a key path or passphrase in Settings.
 
 ## Step 2: Prepare the server folder and HTTPS URL (optional)
 
@@ -100,7 +101,7 @@ If **Folder on server** doesn't exist yet, the test offers **Create folder**. Re
 
 Leave **SSH key**, **Key passphrase** and **Password** empty to rely on your SSH agent and `~/.ssh/config`. Otherwise:
 
-- **SSH key** passes that private key to `ssh` exclusively (`IdentitiesOnly=yes`), so `ssh` doesn't offer unrelated agent keys. If you accidentally pick the `.pub` file and the matching private key sits beside it, put.gd selects the private key automatically.
+- **SSH key** passes that private key to `ssh` with `IdentitiesOnly=yes`, limiting authentication to the keys your settings name—this key plus any `IdentityFile` or certificate entries in `~/.ssh/config`—instead of trying unrelated keys from your SSH agent. If you accidentally pick the `.pub` file and the matching private key sits beside it, put.gd selects the private key automatically.
 - **Key passphrase** and **Password** are kept separate so a passphrase never answers a password prompt and a password never answers a passphrase prompt. Click **Clear** beside either field to remove just that stored secret.
 - **FIDO security keys** (`-sk` keys) work as in a terminal: touch the key when it blinks.
 - **One-time codes (OTP / keyboard-interactive)** aren't supported; sign in with an SSH key instead.

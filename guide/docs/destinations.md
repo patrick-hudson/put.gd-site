@@ -21,8 +21,8 @@ put.gd never runs its own hosting service: your files go straight to storage you
 | [**Google Cloud Storage**](destinations-gcs.md) (nightly) | Google Cloud projects & teams | Usage-billed (Always Free allowance in select US regions) | Bucket + service account JSON | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
 | [**Google Drive**](destinations-gdrive.md) (nightly) | Fastest setup with an existing Google account | Uses your Google Drive storage | Browser sign-in | Public share link or private (upload only) | No |
 | [**Nextcloud**](destinations-nextcloud.md) | Self-hosted or hosted Nextcloud users | Uses your Nextcloud server | Browser sign-in or app password | Nextcloud public share page | No |
-| [**Proton Drive**](destinations-proton.md) | End-to-end encrypted cloud drive | Uses your Proton plan (free or paid) | Browser sign-in | Proton share page (optional expiry & password) or private | Built in (Proton end-to-end) |
-| [**SFTP**](destinations-sftp.md) | Your own Linux server or VPS | Uses your server | SSH key, agent, or password | Custom HTTPS URL or upload only (copies path) | Yes (with a **Link address**) |
+| [**Proton Drive**](destinations-proton.md) | End-to-end encrypted cloud drive | Uses your Proton plan (free or paid) | Browser sign-in | Proton share page (optional expiry & password) or private | No (Proton encrypts files end to end) |
+| [**SFTP**](destinations-sftp.md) | Your own Linux server or VPS | Uses your server | SSH key, agent, or password | Custom HTTPS URL or upload only (**Copy path** in History) | Yes (with a **Link address**) |
 | [**WebDAV**](destinations-nextcloud.md#webdav) | Any standard WebDAV server | Uses your server | URL + user & password | WebDAV URL or custom HTTPS **Link address** | Yes (when server serves `.html`) |
 | [**Custom uploader (HTTP)**](destinations-custom.md) | Zipline, Chibisafe, XBackBone, or your own API | Uses your server or host | Import `.sxcu` file or fill form | Whatever URL the server returns | Up to 64 MB (when test passes) |
 
@@ -55,7 +55,7 @@ put.gd never runs its own hosting service: your files go straight to storage you
 
 Valid fields save by themselves. Keys and secrets are the exception: each form has its own **Save to keychain** / **Use for this session** button for them, and secrets never enter your settings file or History. A destination you haven't finished never stops another one from saving.
 
-The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. **Connected** stays across restarts, until you change where or how the destination connects.
+The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. Proton Drive uses its own read-only account check states (**Configured**, **Account and folder checked**, **Check failed**, or **Needs checking**), which verify account and folder access without uploading a test file. **Connected** (and **Account and folder checked**) stay across restarts until you change where or how the destination connects.
 
 ## Choose the default destination
 

@@ -15,7 +15,7 @@ Connect a Google Cloud Storage bucket so that put.gd uploads files there and cop
 ## Before you start
 
 - You need a [Google Cloud](https://console.cloud.google.com/) project with a billing account linked. Google Cloud Storage is usage-billed (Google Cloud's Always Free tier covers modest usage in select US regions; light personal screenshot usage typically costs a few cents per month).
-- If you want a **custom domain** (such as `https://gcs.example.com`), put.gd requires `https://`. Google Cloud Storage doesn't serve HTTPS on a bare CNAME bucket by itself, so plan to front the bucket with **Cloud Load Balancing + Cloud CDN** or a TLS proxy such as **Cloudflare**.
+- If you want a **custom domain** (such as `https://gcs.example.com`), put.gd requires `https://`. Google Cloud Storage doesn't serve HTTPS on a bare CNAME bucket by itself, so plan to front the bucket with **Cloud Load Balancing + Cloud CDN** (recommended for end-to-end HTTPS).
 
 ## Step 1: Create a project and bucket
 
@@ -61,26 +61,23 @@ put.gd never changes your bucket's IAM permissions. Set up access in Google Clou
 
 === "Custom domain (HTTPS)"
 
-    put.gd's **Link domain** must start with `https://`. Choose one of these two setups:
+    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Cloud Load Balancing + Cloud CDN** is the recommended setup on Google Cloud because it keeps your bucket private and delivers end-to-end HTTPS:
 
-    **Option A — Cloud Load Balancing + Cloud CDN (recommended on Google Cloud)**
+    1. Keep the bucket private with **Public access prevention** enforced.
+    2. In Google Cloud Console, open **Network Services → Load balancing** and create an **External Application Load Balancer** with a **Backend bucket** pointing to your GCS bucket, attaching a **Google-managed SSL certificate** for your domain (for example `gcs.example.com`).
+    3. Grant **Cloud Storage → Storage Object Viewer** on your bucket to your project's load-balancer / Cloud CDN service account (following Google Cloud's [private backend bucket guide](https://cloud.google.com/cdn/docs/configure-private-bucket-access)) so the load balancer can read objects privately without exposing the bucket publicly.
+    4. Point your DNS `A` record for `gcs.example.com` to the load balancer's IP address.
+    5. In put.gd, choose **Public bucket: links that never expire** and enter `https://gcs.example.com` in **Link domain** (put.gd appends your **Folder in bucket** and file name to this base address).
 
-    1. Keep the bucket private with **Public access prevention** enforced (or grant the backend bucket read access as Google Cloud's load-balancer guide describes).
-    2. In Google Cloud, create an **External Application Load Balancer** with a **Backend bucket** pointing to your GCS bucket, attach a **Google-managed SSL certificate** for your domain (for example `gcs.example.com`), and point your DNS `A` record to the load balancer's IP address.
-    3. In put.gd, choose **Public bucket: links that never expire** and enter `https://gcs.example.com` in **Link domain**.
-
-    **Option B — Cloudflare proxy in front of a public bucket**
-
-    1. Verify ownership of your domain in Google Search Console, name your bucket after your hostname (for example `i.example.com`), and grant `allUsers` **Storage Object Viewer** as shown in the **Public bucket** tab.
-    2. In Cloudflare DNS for `example.com`, add a **proxied** record (orange cloud on):
-        - **Type**: `CNAME`
-        - **Name**: `i`
-        - **Target**: `c.storage.googleapis.com`
-    3. Make sure Cloudflare serves HTTPS to visitors, then enter `https://i.example.com` in put.gd's **Link domain**.
+    !!! warning "Keep the origin connection encrypted"
+        Google Cloud Storage's `c.storage.googleapis.com` CNAME endpoint does not serve HTTPS with a custom certificate. Don't put Cloudflare in **Flexible** SSL mode in front of `c.storage.googleapis.com`, because Flexible mode leaves the origin hop unencrypted and weakens link integrity—especially for [encrypted links](encrypted-links.md). Use Cloud Load Balancing + Cloud CDN for end-to-end HTTPS (or proxy Cloudflare to a verified HTTPS origin such as Cloud Load Balancing with **Full (strict)** TLS).
 
 ## Step 3: Create a least-privilege service account and JSON key
 
 Grant object-level access **only on this one bucket**, not across the entire project.
+
+!!! note "Organization policies on service account keys"
+    Newer Google Cloud organizations disable service-account key creation by default (`iam.disableServiceAccountKeyCreation`). If **Create new key** is blocked in your organization, ask your Google Cloud administrator about your organization's policy or choose another destination such as [Google Drive](destinations-gdrive.md) or [Cloudflare R2](destinations-r2.md).
 
 1. In the Google Cloud Console, open **IAM & Admin → Service Accounts**.
 2. Click **Create service account**.
@@ -106,7 +103,7 @@ Grant object-level access **only on this one bucket**, not across the entire pro
     | Bucket name | **Bucket** | Exact bucket name (under **Where files go**) |
     | Optional subfolder | **Folder in bucket** | Optional prefix such as `screenshots`; leave empty for the bucket root |
     | Access choice from Step 2 | **Who can open files** | **Public bucket: links that never expire** (default) or **Private bucket: links that expire** |
-    | CDN / custom domain URL | **Link domain** | Optional `https://` address such as `https://gcs.example.com` (public mode only) |
+    | CDN / custom domain URL | **Link domain** | Optional `https://` base URL such as `https://gcs.example.com`—no user name/password, query string or fragment; put.gd appends your folder and file name (public mode only) |
     | Expiry window | **Links last** | **1 to 7 days**, default 7 (private mode only) |
     | Downloaded `.json` key | **Service account key** | Click **Import key file…** or paste the JSON text (under **Credentials**) |
 
@@ -132,11 +129,11 @@ Expiring links don't delete files when they expire; [renew them from History](hi
 
 - **Organization policy blocks public access:** Google Workspace or company organizations often enforce `iam.allowedPolicyMemberDomains` or Public Access Prevention. Keep the bucket private and use **Private bucket: links that expire** or a **Cloud Load Balancer + Cloud CDN** custom domain instead.
 - **Importing the wrong JSON file:** Google Cloud Storage requires a **Service Account** JSON key (`"type": "service_account"`), not an OAuth Desktop client JSON.
-- **Entering `http://` in Link domain:** put.gd requires `https://` for **Link domain**. Use Cloud Load Balancing, Cloud CDN, or Cloudflare to serve HTTPS on your custom domain.
+- **Invalid Link domain:** **Link domain** must be an `https://` base URL with no embedded user name or password, query string or fragment. put.gd appends your **Folder in bucket** (if set) and file name to it. Use Cloud Load Balancing + Cloud CDN to serve HTTPS on your custom domain.
 - **Granting permissions at the project level:** You don't need project-wide IAM roles. Grant **Storage Object User** directly on the bucket's **Permissions** tab so the key can only touch that one bucket.
 
 ## Good to know
 
 - **Encrypted links and albums.** Both modes support [encrypted links](encrypted-links.md) (up to 2 GB public, up to 64 MB expiring) and albums once **Test upload and link** passes its HTML viewer check.
 - **Deleting.** **Delete from destination…** in [History](history.md) verifies the file hasn't changed and deletes only put.gd's uploaded version, without making it noncurrent on versioned buckets (earlier versions stay). Soft-delete, retention policies, object holds and caches can still affect purge or visibility.
-- **Limits and privacy.** Files up to 5 TB. Service account JSON keys never enter your settings file, History, logs or diagnostics.
+- **Limits and privacy.** Files up to 5 TiB. Service account JSON keys never enter your settings file, History, logs or diagnostics.

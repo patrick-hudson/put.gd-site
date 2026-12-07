@@ -23,10 +23,12 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 - **Steps.** One action per step. Bold UI labels exactly as the app shows them, with arrows for
   paths: **Settings → Capture**. Keys as `++ctrl+shift+4++`. Put a result sentence after a step
   only when the reader needs to know what to expect.
-- **Words to avoid.** No internal error codes, JSON paths, CLI commands or MCP outside the
-  Command line and Troubleshooting pages. No issue numbers. No "resident", "helper process",
-  "receipt", "artifact", "publication", "acceptance", "witness", "adapter". Say the app, the
-  tray, the link, the upload, the file.
+- **Words to avoid.** No internal error codes, internal JSON configuration paths, put.gd CLI commands
+  or MCP outside the Command line and Troubleshooting pages (external setup commands such as
+  `ssh-keygen` and user-facing custom-uploader response templates such as `{json:url}` are fine in
+  destination walkthroughs). No issue numbers. No "resident", "helper process", "receipt",
+  "artifact", "publication", "acceptance", "witness", "adapter". Say the app, the tray, the link,
+  the upload, the file.
 - **Truth.** The desktop app ships from its `nightly` branch. Its docs and source at
   `/home/patrick/work/put.gd-nightly` (a checkout of that branch) are the source of record; the
   `main` checkout at `/home/patrick/work/put.gd` is stale and must not be used. Where a doc and
