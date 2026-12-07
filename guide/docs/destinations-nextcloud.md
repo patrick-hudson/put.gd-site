@@ -95,6 +95,6 @@ Use **WebDAV** for any standard WebDAV server (Apache `mod_dav`, Nginx WebDAV, C
 ## Good to know
 
 - **Names.** put.gd checks whether a name already exists before uploading and asks the server not to overwrite existing files (`If-None-Match`). Under **Settings → Save & share → File names → When a name exists**, choose **Add a unique suffix** or **Skip duplicate names**. On a WebDAV server that ignores conditional writes (which **Test upload and link** warns about), two simultaneous uploads with the same name can still overwrite each other.
-- **Deleting.** **Delete from destination…** in [History](history.md) removes a file only while it is still the one put.gd uploaded. Nextcloud moves deleted files to its trash bin.
+- **Deleting.** **Delete from destination…** in [History](history.md) sends the file's recorded ETag (`If-Match`) so a file changed on the server is refused and left alone. On a WebDAV server that ignores `If-Match` (which **Test upload and link** warns about), a file replaced on the server since its upload can still be deleted; on a WebDAV server that provides no usable ETag, deletion from History isn't available. Nextcloud moves deleted files to its trash bin.
 - **Encrypted links.** Not available on Nextcloud (its share pages download `.html` files instead of opening them in the browser). Available on **WebDAV** when your server serves `.html` files as web pages over HTTPS. See [encrypted links](encrypted-links.md).
 - **Keychain unlocking.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).

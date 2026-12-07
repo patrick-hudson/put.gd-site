@@ -66,7 +66,7 @@ Use these in **Request URL** (path only), **Headers**, **URL parameters** and **
 | --- | --- | --- |
 | `{filename}` | The file's name (for example `shot.png`) | `https://files.example.com/up/{filename}` |
 | `{input}` | The text being uploaded (up to 16 MB; empty for non-text uploads when a file is also sent) | Form field `content` = `{input}` |
-| `{random:a\|b\|c}` | One randomly chosen item from the list | `https://files.example.com/{random:a\|b}/upload` |
+| <code>{random:a&#124;b&#124;c}</code> | One randomly chosen item from the list | <code>https://files.example.com/{random:a&#124;b}/upload</code> |
 | `{base64:text}` | Base64-encoded text | Header `Authorization` = `Basic {base64:user:pass}` |
 | `{secret:key}` | A stored secret of this destination: `headers/<name>`, `parameters/<name>`, `arguments/<name>`, `secrets/<name>` or `data` | `https://up.example.com/{secret:secrets/key}/{filename}` |
 
@@ -76,9 +76,9 @@ Use these in **URL**, **Thumbnail URL**, **Deletion URL** and **Error message** 
 
 | Placeholder | Reads from the server reply | Example |
 | --- | --- | --- |
-| `{json:path}` | Value at a JSON path (optional leading `$`, `.name`, `['name']`, `["name"]`, `[index]`). Use `{json:text\|path}` to parse another expression. | `{json:files[0].url}`, `{json:data.link}` |
-| `{xml:xpath}` | Value at a simple XPath (`/a/b`, `//a`, `*`, `a[2]`, `a[last()]`, `a[@k='v']`, `@attr`, `text()`). Use `{xml:text\|xpath}` to parse another expression. | `{xml:/response/url}` |
-| `{regex:pattern\|group}` | Regex match and capture group (index or name). Escape `{`, `}`, `|` and `\` with `\`, so regex backslashes are doubled. | `{regex:id=(\\d+)\|1}` |
+| `{json:path}` | Value at a JSON path (optional leading `$`, `.name`, `['name']`, `["name"]`, `[index]`). Use <code>{json:text&#124;path}</code> to parse another expression. | `{json:files[0].url}`, `{json:data.link}` |
+| `{xml:xpath}` | Value at a simple XPath (`/a/b`, `//a`, `*`, `a[2]`, `a[last()]`, `a[@k='v']`, `@attr`, `text()`). Use <code>{xml:text&#124;xpath}</code> to parse another expression. | `{xml:/response/url}` |
+| <code>{regex:pattern&#124;group}</code> | Regex match and capture group (index or name). Escape `{`, `}`, <code>&#124;</code> and `\` with `\`, so regex backslashes are doubled. | <code>{regex:id=(&#92;&#92;d+)&#124;1}</code> |
 | `{header:name}` | Value of a response HTTP header | `{header:location}` |
 | `{response}` | The entire response body | `https://i.example.com/{response}` |
 | `{responseurl}` | Final URL after an HTTP redirect (empty if no redirect occurred) | `{responseurl}` |

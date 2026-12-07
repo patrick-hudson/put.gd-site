@@ -46,7 +46,7 @@ Create an application key scoped **only to this bucket** instead of using your a
 For a **Public** bucket, you can optionally serve links from your own HTTPS domain (for example `https://i.example.com`) instead of `https://fNNN.backblazeb2.com/file/<bucket>/…`:
 
 - Backblaze partners with **Cloudflare** (Bandwidth Alliance) for zero egress fees on traffic proxied through Cloudflare.
-- Upload one test file (or inspect any file in your bucket) to see your bucket's friendly download hostname (`fNNN.backblazeb2.com`), point a proxied Cloudflare **CNAME** record to `fNNN.backblazeb2.com`, and configure a Cloudflare Transform Rule / URL Rewrite to prepend `/file/<bucket>` to incoming paths so visitors see clean URLs like `https://i.example.com/shot.png`.
+- Upload one test file (or inspect any file in your bucket) to see your bucket's friendly download hostname (`fNNN.backblazeb2.com`), point a proxied Cloudflare **CNAME** record to `fNNN.backblazeb2.com`, set Cloudflare's **SSL/TLS** encryption mode to **Full (strict)** (Backblaze does not serve files over plain HTTP, so Flexible mode fails), and configure a Cloudflare Transform Rule / URL Rewrite to prepend `/file/<bucket>` to incoming paths so visitors see clean URLs like `https://i.example.com/shot.png`.
 - Enter `https://i.example.com` in put.gd's **Link domain** field below.
 
 ## Step 4: Configure put.gd
