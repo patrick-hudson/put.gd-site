@@ -184,6 +184,16 @@ def changes(body: str | None) -> str:
     return text.strip()
 
 
+def _shift_headings(tokens, *, min_heading: int, base_heading: int | None) -> None:
+    """Normalize heading levels inside one parsed slice before merging or rendering."""
+    shift = (min_heading - base_heading) if base_heading is not None else 0
+    for token in tokens:
+        if token.type in {"heading_open", "heading_close"}:
+            raw_level = int(token.tag[1:])
+            level = min(6, max(raw_level + shift if base_heading is not None else raw_level, min_heading))
+            token.tag = f"h{level}"
+
+
 def sanitize_tokens(tokens, *, min_heading: int = 5, base_heading: int | None = None) -> str:
     """Render markdown-it tokens with raw HTML disabled, then sanitize with the strict allowlist.
 
@@ -192,12 +202,8 @@ def sanitize_tokens(tokens, *, min_heading: int = 5, base_heading: int | None = 
     """
     if not tokens:
         return ""
-    shift = (min_heading - base_heading) if base_heading is not None else 0
+    _shift_headings(tokens, min_heading=min_heading, base_heading=base_heading)
     for token in tokens:
-        if token.type in {"heading_open", "heading_close"}:
-            raw_level = int(token.tag[1:])
-            level = min(6, max(raw_level + shift if base_heading is not None else raw_level, min_heading))
-            token.tag = f"h{level}"
         for child in token.children or []:
             if child.type == "link_open":
                 child.attrSet("href", urljoin(f"https://github.com/{REPO}/", child.attrGet("href") or ""))
@@ -272,8 +278,8 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                         raw_sections.append((current_title, current_level, current_tokens))
                     current_title = h_title
                     current_level = h_level
-                    if h_level == top_level:
-                        active_boundary_level = top_level
+                    if h_level < active_boundary_level:
+                        active_boundary_level = h_level
                     elif is_critical and h_level > active_boundary_level:
                         active_boundary_level = h_level
                     current_tokens = []
@@ -296,8 +302,10 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         nonlocal dev_first_index
         if dev_first_index is None:
             dev_first_index = idx
+        base_h = (sub_level + 1) if sub_level is not None else None
+        _shift_headings(sub_tokens, min_heading=6, base_heading=base_h)
         if sub_key not in dev_subs:
-            dev_subs[sub_key] = {"title": sub_title, "tokens": list(sub_tokens), "level": sub_level}
+            dev_subs[sub_key] = {"title": sub_title, "tokens": list(sub_tokens)}
             dev_order.append(sub_key)
         else:
             dev_subs[sub_key]["tokens"].extend(sub_tokens)
@@ -306,12 +314,12 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         if title is None:
             if not sec_tokens:
                 continue
+            _shift_headings(sec_tokens, min_heading=4, base_heading=None)
             merged["intro"] = {
                 "order": 0,
                 "index": idx,
                 "title": "",
                 "kind": "intro",
-                "level": None,
                 "tokens": sec_tokens,
             }
             continue
@@ -319,14 +327,17 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         norm = _normalize_heading(title)
         classified = CATEGORY_MAP.get(norm)
         if classified is not None and classified[2] == "development":
-            _add_dev_sub(norm, title, sec_tokens, sec_level, idx)
+            _add_dev_sub(norm, title, list(sec_tokens), sec_level, idx)
             continue
 
         main_tokens, dev_tail = _split_dev_summary(list(sec_tokens))
         if dev_tail:
-            _add_dev_sub("development", "Development", dev_tail, sec_level, idx)
+            _add_dev_sub("development", "Development", list(dev_tail), sec_level, idx)
         if not main_tokens:
             continue
+
+        base_h = (sec_level + 1) if sec_level is not None else None
+        _shift_headings(main_tokens, min_heading=5, base_heading=base_h)
 
         if classified is None:
             key = f"unknown:{idx}"
@@ -335,7 +346,6 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                 "index": idx,
                 "title": title,
                 "kind": "product",
-                "level": sec_level,
                 "tokens": main_tokens,
             }
         else:
@@ -346,7 +356,6 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                     "index": idx,
                     "title": title,
                     "kind": kind,
-                    "level": sec_level,
                     "tokens": main_tokens,
                 }
             else:
@@ -356,8 +365,7 @@ def parse_notes(body: str | None) -> ReleaseNotes:
 
     for item in merged.values():
         min_h = 4 if item["kind"] == "intro" else 5
-        base_h = (item["level"] + 1) if (min_h == 5 and item["level"] is not None) else None
-        rendered = sanitize_tokens(item["tokens"], min_heading=min_h, base_heading=base_h)
+        rendered = sanitize_tokens(item["tokens"], min_heading=min_h)
         if not rendered:
             continue
         count = _list_item_count(item["tokens"])
@@ -373,8 +381,7 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         rendered_subs: list[tuple[str, str, int | None]] = []
         for sub_key in dev_order:
             sub = dev_subs[sub_key]
-            base_h = (sub["level"] + 1) if sub["level"] is not None else None
-            sub_html = sanitize_tokens(sub["tokens"], min_heading=6, base_heading=base_h)
+            sub_html = sanitize_tokens(sub["tokens"], min_heading=6)
             if not sub_html:
                 continue
             sub_count = _list_item_count(sub["tokens"])

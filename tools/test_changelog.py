@@ -279,6 +279,23 @@ class Changelog(unittest.TestCase):
         self.assertEqual(dev.kind, "development")
         self.assertIn("Internal documentation.", dev.html)
 
+        # Unwinding intermediate promoted critical depths keeps deeper non-critical headings nested,
+        # and merging categories from different depths preserves equivalent child heading levels.
+        deep_unwind = (
+            "## Features\n\n- Feature.\n\n"
+            "### Security\n\n- Sec fix.\n\n"
+            "#### Breaking changes\n\n- Break.\n\n"
+            "### Fixes\n\n#### Nested detail\n\n- Detail under h3 Fixes.\n\n"
+            "## Fixes\n\n### Top detail\n\n- Detail under h2 Fixes."
+        )
+        parsed_deep = changelog.parse_notes(deep_unwind)
+        self.assertEqual([g.title for g in parsed_deep.groups], ["Security", "Breaking changes", "Features", "Fixes"])
+        merged_fixes = next(g for g in parsed_deep.groups if g.title == "Fixes")
+        self.assertIn("<h5>Nested detail</h5>", merged_fixes.html)
+        self.assertIn("<h5>Top detail</h5>", merged_fixes.html)
+        self.assertNotIn("<h6>Nested detail</h6>", merged_fixes.html)
+        self.assertNotIn("<h6>Top detail</h6>", merged_fixes.html)
+
         mixed_body = f"### Changed\n\nFor anyone moving from nightly:\n\n{bullets(12)}"
         parsed = changelog.parse_notes(mixed_body)
         self.assertIsNone(parsed.groups[0].count)
@@ -568,7 +585,7 @@ class Changelog(unittest.TestCase):
         nightly_ids = [i for i in ids if i.endswith("-nightly")]
         self.assertGreaterEqual(len(stable_ids), 3)
         self.assertGreaterEqual(len(nightly_ids), 5)
-        self.assertIn(f"put.gd {stable_ids[0][1:]}", committed)
+        self.assertIn(f"<!--r:version-->put.gd {stable_ids[0][1:]}<!--/r:version-->", committed)
         for attrs in articles:
             self.assertNotIn("pkg", attrs.get("class", "").split())
         self.assertFalse(parsed.nested_details)
@@ -708,15 +725,31 @@ class ChangelogBrowser(unittest.TestCase):
                     self.assertLess(after["panelTop"], after["vh"])
                     page.emulate_media(reduced_motion="no-preference")
 
-                    # Print media shows both panels and hides the channel switcher.
-                    page.goto(both_path.as_uri(), wait_until="load")
-                    page.emulate_media(media="print")
-                    pr = page.evaluate("""() => ({
-                      stable: getComputedStyle(document.querySelector('.stable-panel')).display !== 'none',
-                      nightly: getComputedStyle(document.querySelector('.nightly-panel')).display !== 'none',
-                      navHidden: getComputedStyle(document.querySelector('.channel-switch')).display === 'none',
-                    })""")
-                    self.assertEqual(pr, {"stable": True, "nightly": True, "navHidden": True})
+                    # Print media shows both panels and keeps consistent channel separation regardless of active fragment.
+                    for print_frag in ("", "#stable", "#all"):
+                        with self.subTest(print_fragment=print_frag):
+                            page.emulate_media(media="screen")
+                            page.goto(both_path.as_uri() + print_frag, wait_until="load")
+                            page.emulate_media(media="print")
+                            pr = page.evaluate("""() => {
+                              const n = getComputedStyle(document.querySelector('.nightly-panel'));
+                              return {
+                                stable: getComputedStyle(document.querySelector('.stable-panel')).display !== 'none',
+                                nightly: n.display !== 'none',
+                                navHidden: getComputedStyle(document.querySelector('.channel-switch')).display === 'none',
+                                marginTop: n.marginTop,
+                                paddingTop: n.paddingTop,
+                                borderTopWidth: n.borderTopWidth,
+                              };
+                            }""")
+                            self.assertEqual(pr, {
+                                "stable": True,
+                                "nightly": True,
+                                "navHidden": True,
+                                "marginTop": "32px",
+                                "paddingTop": "24px",
+                                "borderTopWidth": "1px",
+                            })
                     page.emulate_media(media="screen")
 
                     # Nightly-only fallback (data-default="nightly").
