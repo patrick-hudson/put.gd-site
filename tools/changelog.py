@@ -9,12 +9,15 @@ app.put.gd default behavior already serves that key without a routing change.
 """
 import argparse
 import base64
+from dataclasses import dataclass
 import datetime as dt
+import html
 import json
 import os
 import pathlib
 import re
 from string import Template
+from typing import Literal
 from urllib.parse import urljoin
 
 from markdown_it import MarkdownIt
@@ -27,9 +30,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
 CALVER = re.compile(r"v\d{2}\.\d{3,4}\.\d+")
 NIGHTLY = re.compile(r"v\d{2}\.\d{3,4}\.\d+-nightly")
-NIGHTLY_LIMIT = 5
+TAG_RE = r"v\d{2}\.\d{3,4}\.\d+(?:-nightly)?"
+NIGHTLY_LIMIT = 10
+DISCLOSURE_THRESHOLD = 9
+NO_PR_MARKER = "No pull requests were merged since then."
 RELEASES_URL = f"https://github.com/{REPO}/releases"
+WHATS_NEW_URL = "https://app.put.gd/userguide/whats-new.html"
 MARKDOWN = MarkdownIt("js-default").enable(["table", "strikethrough"])
+ALLOWED_TAGS = {
+    "p", "a", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong",
+    "em", "s", "blockquote", "pre", "code", "hr", "br", "table",
+    "thead", "tbody", "tr", "th", "td",
+}
+ALLOWED_ATTRIBUTES = {"a": {"href", "title"}, "ol": {"start"}}
+ALLOWED_URL_SCHEMES = {"https", "http", "mailto"}
+LIST_CONTAINER_TYPES = {
+    "bullet_list_open", "bullet_list_close",
+    "ordered_list_open", "ordered_list_close",
+}
 BOILERPLATE = re.compile(
     r"^(?:Downloads:|Full comparison:|This is the first release of its kind|"
     r"AppImage (?:bundles|dynamically)|DEB/RPM use distro Qt|"
@@ -37,16 +55,112 @@ BOILERPLATE = re.compile(
     r"Individual DEBs|Automated coverage:|Built(?:, tested)? and packaged by|"
     r"Channel/source and automated producer evidence:)", re.I,
 )
+LEGACY_SINCE_RE = re.compile(rf"^##\s+Changes since ({TAG_RE})\s*$", re.M)
+WHATS_NEW_HEADING_RE = re.compile(r"^#\s+What['’]s new in (\d{2}\.\d{3,4})\s*$")
+DEV_SUMMARY_RE = re.compile(
+    r"^Also \d+ (?:documentation|lab|test)(?:,\s*(?:documentation|lab|test))*"
+    r"(?:\s+and\s+(?:documentation|lab|test))? changes?:",
+    re.I,
+)
+
+# Canonical heading classification: normalized heading -> (key, sort_order, kind).
+CATEGORY_MAP: dict[str, tuple[str, int, Literal["critical", "product", "development"]]] = {
+    "known limitations": ("known_limitations", 1, "critical"),
+    "known limits": ("known_limitations", 1, "critical"),
+    "limitations": ("known_limitations", 1, "critical"),
+    "security": ("security", 2, "critical"),
+    "security fixes": ("security", 2, "critical"),
+    "security advisories": ("security", 2, "critical"),
+    "breaking changes": ("breaking", 3, "critical"),
+    "breaking": ("breaking", 3, "critical"),
+    "features": ("features", 4, "product"),
+    "added": ("features", 4, "product"),
+    "new features": ("features", 4, "product"),
+    "recording": ("recording", 5, "product"),
+    "uploads": ("uploads", 6, "product"),
+    "destinations": ("uploads", 6, "product"),
+    "storage": ("uploads", 6, "product"),
+    "changed": ("changed", 7, "product"),
+    "changes": ("changed", 7, "product"),
+    "improvements": ("changed", 7, "product"),
+    "fixes": ("fixes", 8, "product"),
+    "fixed": ("fixes", 8, "product"),
+    "bug fixes": ("fixes", 8, "product"),
+    "bugfixes": ("fixes", 8, "product"),
+    "packaging and releases": ("packaging", 9, "product"),
+    "packaging": ("packaging", 9, "product"),
+    "releases": ("packaging", 9, "product"),
+    "other changes": ("other", 10, "product"),
+    "other": ("other", 10, "product"),
+    "documentation": ("development", 12, "development"),
+    "docs": ("development", 12, "development"),
+    "lab": ("development", 12, "development"),
+    "tests and ci": ("development", 12, "development"),
+    "testing": ("development", 12, "development"),
+    "ci": ("development", 12, "development"),
+    "maintenance": ("development", 12, "development"),
+    "development": ("development", 12, "development"),
+    "internal": ("development", 12, "development"),
+    "chore": ("development", 12, "development"),
+    "chores": ("development", 12, "development"),
+}
 
 
-def changes(body):
+@dataclass(frozen=True)
+class NoteGroup:
+    title: str
+    html: str
+    count: int | None
+    kind: Literal["intro", "critical", "product", "development"] = "product"
+
+
+@dataclass(frozen=True)
+class ReleaseNotes:
+    state: Literal["listed", "no_pr", "missing", "empty"]
+    groups: tuple[NoteGroup, ...]
+    count: int | None
+
+
+def _published_dt(release: dict) -> dt.datetime:
+    return dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
+
+
+def _normalize_heading(title: str) -> str:
+    return re.sub(r"\s+", " ", title.strip().lower().replace("&", " and "))
+
+
+def _inline_text(token) -> str:
+    """Extract plain visible text from a markdown-it inline token."""
+    if not token.children:
+        return token.content.strip()
+    parts = []
+    for child in token.children:
+        if child.type in {"text", "code_inline"}:
+            parts.append(child.content)
+        elif child.type == "image":
+            parts.append(child.content or "Image")
+        elif child.type in {"softbreak", "hardbreak"}:
+            parts.append(" ")
+    return "".join(parts).strip() or token.content.strip()
+
+
+def _apply_codename_guard(text: str) -> str:
+    # Historical PR titles can contain a design codename forbidden by the site's
+    # existing deploy guard. Keep the entry, using the public-facing term instead.
+    guarded = os.environ.get("CODENAME", "")
+    if guarded:
+        return re.sub(re.escape(guarded), "app theme", text, flags=re.I)
+    return text
+
+
+def changes(body: str | None) -> str:
     """Read the explicit changes section, falling back to old boilerplate boundaries.
 
     Markdown block positions keep headings and paragraphs inside fenced code or
     nested lists from accidentally cutting off genuine release changes.
     """
-    if not body:
-        return "No release notes were provided."
+    if not body or not body.strip():
+        return ""
     lines = body.splitlines(keepends=True)
     tokens = MARKDOWN.parse(body)
     start = 0
@@ -70,94 +184,614 @@ def changes(body):
     return text.strip()
 
 
-def notes(body):
-    """Disable raw HTML, then sanitize to a small prose-only HTML allowlist.
+def sanitize_tokens(tokens, *, min_heading: int = 5, base_heading: int | None = None) -> str:
+    """Render markdown-it tokens with raw HTML disabled, then sanitize with the strict allowlist.
 
     Images become their alt text; release notes cannot embed remote resources,
     scripts, styles, event handlers, arbitrary IDs, or executable URL schemes.
     """
-    text = changes(body) or "No changes were listed."
-    # Historical PR titles can contain a design codename forbidden by the site's
-    # existing deploy guard. Keep the entry, using the public-facing term instead.
-    guarded = os.environ.get("CODENAME", "")
-    if guarded:
-        text = re.sub(re.escape(guarded), "app theme", text, flags=re.I)
-    tokens = MARKDOWN.parse(text)
+    if not tokens:
+        return ""
+    shift = (min_heading - base_heading) if base_heading is not None else 0
     for token in tokens:
         if token.type in {"heading_open", "heading_close"}:
-            # The page owns h1/h2; release-note headings start at h3.
-            token.tag = f"h{max(int(token.tag[1:]), 3)}"
+            raw_level = int(token.tag[1:])
+            level = min(6, max(raw_level + shift if base_heading is not None else raw_level, min_heading))
+            token.tag = f"h{level}"
         for child in token.children or []:
             if child.type == "link_open":
-                child.attrSet("href", urljoin(f"https://github.com/{REPO}/", child.attrGet("href")))
+                child.attrSet("href", urljoin(f"https://github.com/{REPO}/", child.attrGet("href") or ""))
             if child.type == "image":
                 child.type = "text"
                 child.content = child.content or "Image"
     rendered = MARKDOWN.renderer.render(tokens, MARKDOWN.options, {})
     return nh3.clean(
         rendered,
-        tags={"p", "a", "h3", "h4", "h5", "h6", "ul", "ol", "li", "strong",
-              "em", "s", "blockquote", "pre", "code", "hr", "br", "table",
-              "thead", "tbody", "tr", "th", "td"},
-        attributes={"a": {"href", "title"}, "ol": {"start"}},
-        url_schemes={"https", "http", "mailto"},
+        tags=ALLOWED_TAGS,
+        attributes=ALLOWED_ATTRIBUTES,
+        url_schemes=ALLOWED_URL_SCHEMES,
+    ).strip()
+
+
+def _list_item_count(tokens) -> int | None:
+    """Return top-level list item count when tokens are exclusively list blocks, else None."""
+    if not tokens:
+        return 0
+    for token in tokens:
+        if token.level == 0 and token.type not in LIST_CONTAINER_TYPES:
+            return None
+    return sum(1 for token in tokens if token.type == "list_item_open" and token.level == 1)
+
+
+def _split_dev_summary(sec_tokens: list) -> tuple[list, list]:
+    """Detach trailing producer 'Also N documentation/lab/test changes:' summary paragraphs."""
+    if len(sec_tokens) >= 3 and sec_tokens[-3].type == "paragraph_open" and sec_tokens[-3].level == 0:
+        inline = sec_tokens[-2]
+        if inline.type == "inline" and DEV_SUMMARY_RE.match(_inline_text(inline)):
+            return sec_tokens[:-3], sec_tokens[-3:]
+    return sec_tokens, []
+
+
+def parse_notes(body: str | None) -> ReleaseNotes:
+    """Partition extracted release notes into canonical NoteGroups before sanitization."""
+    if body is None or not body.strip():
+        return ReleaseNotes(state="missing", groups=(), count=None)
+    extracted = changes(body)
+    if not extracted:
+        return ReleaseNotes(state="empty", groups=(), count=None)
+    if extracted.strip() == NO_PR_MARKER:
+        return ReleaseNotes(state="no_pr", groups=(), count=None)
+
+    text = _apply_codename_guard(extracted)
+    tokens = MARKDOWN.parse(text)
+    top_level = min(
+        (int(t.tag[1:]) for t in tokens if t.type == "heading_open" and t.level == 0),
+        default=None,
     )
 
+    raw_sections: list[tuple[str | None, list]] = []
+    if top_level is None:
+        raw_sections.append((None, list(tokens)))
+    else:
+        current_title: str | None = None
+        current_tokens: list = []
+        i = 0
+        while i < len(tokens):
+            tok = tokens[i]
+            if tok.type == "heading_open" and tok.level == 0 and int(tok.tag[1:]) == top_level:
+                if current_title is not None or current_tokens:
+                    raw_sections.append((current_title, current_tokens))
+                inline = tokens[i + 1] if i + 1 < len(tokens) else None
+                current_title = _inline_text(inline) if inline else ""
+                current_tokens = []
+                i += 1
+                while i < len(tokens) and not (tokens[i].type == "heading_close" and tokens[i].level == 0):
+                    i += 1
+                i += 1
+                continue
+            current_tokens.append(tok)
+            i += 1
+        if current_title is not None or current_tokens:
+            raw_sections.append((current_title, current_tokens))
 
-def select(listing):
+    merged: dict[str, dict] = {}
+    dev_subs: dict[str, dict] = {}
+    dev_order: list[str] = []
+    dev_first_index: int | None = None
+
+    for idx, (title, sec_tokens) in enumerate(raw_sections):
+        if title is None:
+            if not sec_tokens:
+                continue
+            merged["intro"] = {
+                "order": 0,
+                "index": idx,
+                "title": "",
+                "kind": "intro",
+                "tokens": sec_tokens,
+            }
+            continue
+
+        norm = _normalize_heading(title)
+        classified = CATEGORY_MAP.get(norm)
+        if classified is None:
+            key = f"unknown:{idx}"
+            merged[key] = {
+                "order": 11,
+                "index": idx,
+                "title": title,
+                "kind": "product",
+                "tokens": list(sec_tokens),
+            }
+            continue
+
+        key, order, kind = classified
+        if kind == "development":
+            if dev_first_index is None:
+                dev_first_index = idx
+            sub_key = norm
+            if sub_key not in dev_subs:
+                dev_subs[sub_key] = {"title": title, "tokens": list(sec_tokens)}
+                dev_order.append(sub_key)
+            else:
+                dev_subs[sub_key]["tokens"].extend(sec_tokens)
+        else:
+            main_tokens, dev_tail = _split_dev_summary(list(sec_tokens))
+            if dev_tail:
+                if dev_first_index is None:
+                    dev_first_index = idx
+                sub_key = "development"
+                if sub_key not in dev_subs:
+                    dev_subs[sub_key] = {"title": "Development", "tokens": list(dev_tail)}
+                    dev_order.append(sub_key)
+                else:
+                    dev_subs[sub_key]["tokens"].extend(dev_tail)
+            if not main_tokens:
+                continue
+            if key not in merged:
+                merged[key] = {
+                    "order": order,
+                    "index": idx,
+                    "title": title,
+                    "kind": kind,
+                    "tokens": main_tokens,
+                }
+            else:
+                merged[key]["tokens"].extend(main_tokens)
+
+    groups_with_sort: list[tuple[int, int, NoteGroup]] = []
+    child_base = (top_level + 1) if top_level is not None else None
+
+    for item in merged.values():
+        min_h = 4 if item["kind"] == "intro" else 5
+        rendered = sanitize_tokens(item["tokens"], min_heading=min_h, base_heading=child_base if min_h == 5 else None)
+        if not rendered:
+            continue
+        count = _list_item_count(item["tokens"])
+        if count == 0:
+            continue
+        groups_with_sort.append((
+            item["order"],
+            item["index"],
+            NoteGroup(title=item["title"], html=rendered, count=count, kind=item["kind"]),
+        ))
+
+    if dev_order:
+        rendered_subs: list[tuple[str, str, int | None]] = []
+        for sub_key in dev_order:
+            sub = dev_subs[sub_key]
+            sub_html = sanitize_tokens(sub["tokens"], min_heading=6, base_heading=child_base)
+            if not sub_html:
+                continue
+            sub_count = _list_item_count(sub["tokens"])
+            if sub_count == 0:
+                continue
+            rendered_subs.append((sub["title"], sub_html, sub_count))
+        if rendered_subs:
+            if len(rendered_subs) == 1 and _normalize_heading(rendered_subs[0][0]) == "development":
+                dev_html = rendered_subs[0][1]
+            else:
+                dev_html = "\n".join(
+                    f"<h5>{html.escape(sub_title)}</h5>\n{sub_html}"
+                    for sub_title, sub_html, _ in rendered_subs
+                )
+            dev_count = (
+                sum(c for _, _, c in rendered_subs)
+                if all(c is not None for _, _, c in rendered_subs)
+                else None
+            )
+            groups_with_sort.append((
+                12,
+                dev_first_index if dev_first_index is not None else len(raw_sections),
+                NoteGroup(title="Development", html=dev_html, count=dev_count, kind="development"),
+            ))
+
+    groups_with_sort.sort(key=lambda item: (item[0], item[1]))
+    groups = tuple(group for _, _, group in groups_with_sort)
+    if not groups:
+        return ReleaseNotes(state="empty", groups=(), count=None)
+    non_dev = [g for g in groups if g.kind != "development"]
+    if all(g.count is not None for g in groups):
+        total = sum(g.count for g in groups)
+    elif non_dev and all(g.count is not None for g in non_dev):
+        total = sum(g.count for g in non_dev)
+    else:
+        total = None
+    return ReleaseNotes(state="listed", groups=groups, count=total)
+
+
+def render_groups(groups: tuple[NoteGroup, ...]) -> str:
+    """Render NoteGroups with trusted structural wrappers around sanitized HTML."""
+    parts = []
+    for group in groups:
+        if group.kind == "intro":
+            parts.append(f'<section class="changelog-group changelog-group-intro">\n{group.html}\n</section>')
+            continue
+        title = html.escape(group.title)
+        if group.kind == "critical":
+            parts.append(
+                f'<section class="changelog-group changelog-group-critical">\n'
+                f'<h4>{title}</h4>\n{group.html}\n</section>'
+            )
+        elif group.kind == "development":
+            label = f"{title} ({group.count})" if group.count is not None else title
+            parts.append(
+                f'<details class="changelog-disclosure changelog-disclosure-dev">\n'
+                f'<summary>{label}</summary>\n'
+                f'<div class="changelog-disclosure-body">\n{group.html}\n</div>\n</details>'
+            )
+        elif group.count is not None and group.count >= DISCLOSURE_THRESHOLD:
+            parts.append(
+                f'<details class="changelog-disclosure">\n'
+                f'<summary>{title} ({group.count})</summary>\n'
+                f'<div class="changelog-disclosure-body">\n{group.html}\n</div>\n</details>'
+            )
+        else:
+            parts.append(
+                f'<section class="changelog-group">\n'
+                f'<h4>{title}</h4>\n{group.html}\n</section>'
+            )
+    return "\n".join(parts)
+
+
+def notes(body: str | None) -> str:
+    """Parse and render release notes to sanitized HTML."""
+    parsed = parse_notes(body)
+    if parsed.state == "listed":
+        return render_groups(parsed.groups)
+    if parsed.state == "no_pr":
+        return '<p class="changelog-empty-note">No pull requests merged.</p>'
+    if parsed.state == "missing":
+        return '<p class="changelog-empty-note">No release notes provided.</p>'
+    return '<p class="changelog-empty-note">No changes listed.</p>'
+
+
+def published_channels(listing) -> tuple[list[dict], list[dict]]:
+    """Return full (stable, nightly) lists of valid published releases, newest first."""
     published = sorted(
         (r for r in listing if not r.get("draft") and r.get("published_at")),
-        key=lambda r: r["published_at"], reverse=True,
+        key=lambda r: (_published_dt(r), r.get("tag_name", "")),
+        reverse=True,
     )
     stable = [r for r in published if CALVER.fullmatch(r["tag_name"]) and not r["prerelease"]]
     nightly = [r for r in published if NIGHTLY.fullmatch(r["tag_name"]) and r["prerelease"]]
+    return stable, nightly
+
+
+def select(listing) -> tuple[list[dict], list[dict]]:
+    """Return (all stable releases, newest NIGHTLY_LIMIT nightly releases)."""
+    stable, nightly = published_channels(listing)
     return stable, nightly[:NIGHTLY_LIMIT]
 
 
-def release_url(release):
+def release_url(release: dict) -> str:
     # Construct from the validated tag, rather than interpolating an API URL.
     return f"{RELEASES_URL}/tag/{release['tag_name']}"
 
 
-def date(release):
-    value = dt.datetime.fromisoformat(release["published_at"].replace("Z", "+00:00")).date()
+def compare_url(base_tag: str, head_tag: str) -> str:
+    return f"https://github.com/{REPO}/compare/{base_tag}...{head_tag}"
+
+
+def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
+    """Find the validated comparison base tag from release notes or the previous channel tag."""
+    tag = release["tag_name"]
+    body = release.get("body") or ""
+    explicit = re.search(
+        rf"Full comparison:\s*https://github\.com/{re.escape(REPO)}/compare/({TAG_RE})\.\.\.{re.escape(tag)}(?:\s|$)",
+        body,
+    )
+    candidate = explicit.group(1) if explicit else None
+    if not candidate:
+        legacy = LEGACY_SINCE_RE.search(body)
+        if legacy:
+            candidate = legacy.group(1)
+    if candidate and candidate != tag and (CALVER.fullmatch(candidate) or NIGHTLY.fullmatch(candidate)):
+        return candidate
+    if fallback_tag and fallback_tag != tag and (CALVER.fullmatch(fallback_tag) or NIGHTLY.fullmatch(fallback_tag)):
+        return fallback_tag
+    return None
+
+
+def date(release: dict) -> str:
+    value = _published_dt(release).date()
     return f'<time datetime="{value.isoformat()}">{value.day} {value:%b %Y}</time>'
 
 
-def release_entry(release, latest):
+def whats_new_version(path: pathlib.Path | None = None) -> str | None:
+    """Read the version family documented on guide/docs/whats-new.md, if unambiguous."""
+    target = path or (ROOT / "guide/docs/whats-new.md")
+    if not target.exists():
+        return None
+    for line in target.read_text().splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        match = WHATS_NEW_HEADING_RE.match(stripped)
+        return match.group(1) if match else None
+    return None
+
+
+def _matches_guide_version(tag: str, guide_ver: str | None) -> bool:
+    if not guide_ver:
+        return False
+    ver = tag[1:]
+    return ver == guide_ver or ver.rsplit(".", 1)[0] == guide_ver
+
+
+def channel_summary(
+    name: Literal["stable", "nightly"],
+    releases: list[dict],
+    *,
+    latest_stable: dict | None = None,
+    total_since_stable: int | None = None,
+    total_in_channel: int | None = None,
+    other_available: bool = False,
+    latest_substantive_tag: str | None = None,
+    guide_version: str | None = None,
+) -> str:
+    """Render the channel summary banner for Stable or Nightly."""
+    if name == "stable":
+        if not releases:
+            action = (
+                '\n  <p class="channel-banner-actions"><a class="btn-quiet" href="#nightly">View Nightly builds →</a></p>'
+                if other_available else ""
+            )
+            return (
+                '<div class="channel-banner channel-banner-stable channel-banner-empty">\n'
+                '  <div class="channel-banner-head">\n'
+                '    <h2 id="stable-title">Stable releases</h2>\n'
+                '  </div>\n'
+                '  <p class="channel-empty">No Stable releases published yet.</p>'
+                f'{action}\n'
+                '</div>'
+            )
+        latest = releases[0]
+        tag = latest["tag_name"]
+        ver = html.escape(tag[1:])
+        guide_link = ""
+        if _matches_guide_version(tag, guide_version):
+            gv = html.escape(guide_version)
+            guide_link = f'\n    <a class="btn-quiet" href="{WHATS_NEW_URL}">What’s new in {gv} →</a>'
+        return (
+            '<div class="channel-banner channel-banner-stable">\n'
+            '  <div class="channel-banner-head">\n'
+            '    <h2 id="stable-title">Stable releases</h2>\n'
+            '    <span class="channel-badge channel-badge-stable">Recommended for daily use</span>\n'
+            '  </div>\n'
+            f'  <p class="channel-banner-meta">Latest Stable: <span class="channel-ver">{ver}</span> · {date(latest)}</p>\n'
+            '  <p class="channel-banner-actions">\n'
+            '    <a class="btn btn-primary" href="https://app.put.gd/dl/stable/appimage">Download Stable AppImage</a>\n'
+            '    <a class="btn-quiet" href="https://app.put.gd/#install">DEB, RPM &amp; Arch →</a>'
+            f'{guide_link}\n'
+            '  </p>\n'
+            '</div>'
+        )
+
+    if not releases:
+        action = (
+            '\n  <p class="channel-banner-actions"><a class="btn-quiet" href="#stable">View Stable releases →</a></p>'
+            if other_available else ""
+        )
+        return (
+            '<div class="channel-banner channel-banner-nightly channel-banner-empty">\n'
+            '  <div class="channel-banner-head">\n'
+            '    <h2 id="nightly-title">Nightly builds</h2>\n'
+            '  </div>\n'
+            '  <p class="channel-empty">No Nightly builds published yet.</p>'
+            f'{action}\n'
+            '</div>'
+        )
+
+    latest = releases[0]
+    tag = latest["tag_name"]
+    ver = html.escape(tag[1:])
+    shown = len(releases)
+    truncated = total_in_channel is not None and total_in_channel > shown
+
+    delta_line = ""
+    if latest_stable is not None and total_since_stable is not None:
+        stable_ver = html.escape(latest_stable["tag_name"][1:])
+        if total_since_stable == 0:
+            delta_text = f"No Nightly builds published since Stable {stable_ver}."
+        elif total_since_stable == 1:
+            delta_text = f"1 Nightly build published since Stable {stable_ver}."
+        else:
+            delta_text = f"{total_since_stable} Nightly builds published since Stable {stable_ver}."
+        if truncated:
+            delta_text += f" Showing the {shown} most recent."
+        delta_line = f'\n  <p class="channel-banner-delta">{delta_text}</p>'
+    elif truncated:
+        delta_line = f'\n  <p class="channel-banner-delta">Showing the {shown} most recent Nightly builds.</p>'
+
+    actions = [
+        '    <a class="btn" href="https://app.put.gd/dl/nightly/appimage">Download Nightly AppImage</a>',
+    ]
+    if latest_stable is not None:
+        actions.append(
+            f'    <a class="btn-quiet" href="{compare_url(latest_stable["tag_name"], tag)}">'
+            'Compare Stable and Nightly on GitHub →</a>'
+        )
+    if latest_substantive_tag:
+        actions.append(
+            f'    <a class="btn-quiet" href="#{latest_substantive_tag}">Latest build with listed changes →</a>'
+        )
+
+    return (
+        '<div class="channel-banner channel-banner-nightly">\n'
+        '  <div class="channel-banner-head">\n'
+        '    <h2 id="nightly-title">Nightly builds</h2>\n'
+        '    <span class="channel-badge channel-badge-nightly">Early access · may have rough edges</span>\n'
+        '  </div>\n'
+        f'  <p class="channel-banner-meta">Latest Nightly: <span class="channel-ver">{ver}</span> · {date(latest)}</p>'
+        f'{delta_line}\n'
+        '  <p class="channel-banner-actions">\n'
+        + "\n".join(actions) + "\n"
+        '  </p>\n'
+        '</div>'
+    )
+
+
+def release_entry(
+    release: dict,
+    latest: bool,
+    parsed: ReleaseNotes | None = None,
+    *,
+    base_tag: str | None = None,
+) -> str:
+    """Render one release row (full editorial 2-column layout or compact no-PR rebuild row)."""
     tag = release["tag_name"]
-    label = "Nightly" if tag.endswith("-nightly") else "Stable"
-    return f'''<article class="pkg changelog-release" id="{tag}" aria-labelledby="title-{tag}">
-  <h2 id="title-{tag}"><a href="/changelog#{tag}" aria-label="Permalink to {tag}">{tag[1:]}</a></h2>
-  <p class="status">{date(release)} · {label}{' · Latest' if latest else ''}</p>
-  <div class="changelog-notes">{notes(release.get('body'))}</div>
-  <p class="get"><a class="btn btn-primary" href="{release_url(release)}">Downloads, checksums and sources →</a></p>
-</article>'''
+    ver = html.escape(tag[1:])
+    is_nightly = tag.endswith("-nightly")
+    label = "Nightly" if is_nightly else "Stable"
+    channel_cls = "nightly" if is_nightly else "stable"
+    if parsed is None:
+        parsed = parse_notes(release.get("body"))
+    resolved_base = compare_base(release, fallback_tag=base_tag)
+
+    if is_nightly and parsed.state == "no_pr":
+        latest_suffix = ' · <span class="release-latest-inline">Latest</span>' if latest else ""
+        compare_inline = ""
+        if resolved_base:
+            compare_inline = (
+                f' <a href="{compare_url(resolved_base, tag)}" '
+                f'aria-label="Compare {html.escape(resolved_base[1:])} and {ver} on GitHub">Compare →</a>'
+            )
+        return (
+            f'<article class="changelog-release changelog-release-rebuild" id="{tag}" aria-labelledby="title-{tag}">\n'
+            f'  <header class="release-meta">\n'
+            f'    <h3 id="title-{tag}"><a href="/changelog#{tag}" aria-label="Permalink to {tag}">{ver}</a></h3>\n'
+            f'    <p class="release-date">{date(release)}{latest_suffix}</p>\n'
+            f'  </header>\n'
+            f'  <div class="changelog-notes changelog-rebuild-note">\n'
+            f'    <p>No pull requests merged. <a href="{release_url(release)}">View build →</a>{compare_inline}</p>\n'
+            f'  </div>\n'
+            f'</article>'
+        )
+
+    latest_badge = ' <span class="channel-badge channel-badge-latest">Latest</span>' if latest else ""
+    count_suffix = ""
+    if parsed.count is not None and parsed.count > 0:
+        noun = "entry" if parsed.count == 1 else "entries"
+        count_suffix = f" · {parsed.count} {noun}"
+
+    links = [f'      <a href="{release_url(release)}">Downloads &amp; checksums →</a>']
+    if resolved_base:
+        links.append(
+            f'      <a href="{compare_url(resolved_base, tag)}" '
+            f'aria-label="Compare {html.escape(resolved_base[1:])} and {ver} on GitHub">Compare →</a>'
+        )
+
+    if parsed.state == "listed":
+        body_html = render_groups(parsed.groups)
+    elif parsed.state == "no_pr":
+        body_html = '<p class="changelog-empty-note">No pull requests merged.</p>'
+    elif parsed.state == "missing":
+        body_html = '<p class="changelog-empty-note">No release notes provided.</p>'
+    else:
+        body_html = '<p class="changelog-empty-note">No changes listed.</p>'
+
+    return (
+        f'<article class="changelog-release" id="{tag}" aria-labelledby="title-{tag}">\n'
+        f'  <header class="release-meta">\n'
+        f'    <h3 id="title-{tag}"><a href="/changelog#{tag}" aria-label="Permalink to {tag}">{ver}</a></h3>\n'
+        f'    <p class="release-badges"><span class="channel-badge channel-badge-{channel_cls}">{label}</span>{latest_badge}</p>\n'
+        f'    <p class="release-date">{date(release)}{count_suffix}</p>\n'
+        f'    <p class="release-links">\n' + "\n".join(links) + '\n    </p>\n'
+        f'  </header>\n'
+        f'  <div class="changelog-notes">\n{body_html}\n  </div>\n'
+        f'</article>'
+    )
 
 
-def build(listing):
-    stable, nightly = select(listing)
-    entries = "\n".join(release_entry(r, i == 0) for i, r in enumerate(stable))
-    if not stable:
-        entries = '''<div class="pkg"><h2>Stable releases</h2>
-<p class="install-line">The first stable release is on its way. Its release notes will appear here when it is published.</p></div>'''
-    nightlies = ("\n".join(release_entry(r, i == 0) for i, r in enumerate(nightly))
-                 if nightly else '<p class="install-line">No nightly builds are published yet.</p>')
+def build(listing) -> str:
+    all_stable, all_nightly = published_channels(listing)
+    stable = all_stable
+    nightly = all_nightly[:NIGHTLY_LIMIT]
+    default_channel = "stable" if stable else "nightly"
+    latest_stable = stable[0] if stable else None
+
+    total_since_stable = None
+    if latest_stable is not None:
+        stable_dt = _published_dt(latest_stable)
+        total_since_stable = sum(1 for r in all_nightly if _published_dt(r) > stable_dt)
+
+    parsed_stable = [parse_notes(r.get("body")) for r in stable]
+    parsed_nightly = [parse_notes(r.get("body")) for r in nightly]
+
+    latest_substantive_tag = None
+    if nightly and parsed_nightly[0].state == "no_pr":
+        latest_substantive_tag = next(
+            (r["tag_name"] for r, p in zip(nightly[1:], parsed_nightly[1:]) if p.state == "listed"),
+            None,
+        )
+
+    stable_summary = channel_summary(
+        "stable",
+        stable,
+        other_available=bool(nightly),
+        guide_version=whats_new_version(),
+    )
+    nightly_summary = channel_summary(
+        "nightly",
+        nightly,
+        latest_stable=latest_stable,
+        total_since_stable=total_since_stable,
+        total_in_channel=len(all_nightly),
+        other_available=bool(stable),
+        latest_substantive_tag=latest_substantive_tag,
+    )
+
+    stable_entries = "\n".join(
+        release_entry(
+            r,
+            i == 0,
+            parsed_stable[i],
+            base_tag=stable[i + 1]["tag_name"] if i + 1 < len(stable) else None,
+        )
+        for i, r in enumerate(stable)
+    )
+    nightly_parts = [
+        release_entry(
+            r,
+            i == 0,
+            parsed_nightly[i],
+            base_tag=all_nightly[i + 1]["tag_name"] if i + 1 < len(all_nightly) else None,
+        )
+        for i, r in enumerate(nightly)
+    ]
+    if len(all_nightly) > len(nightly):
+        nightly_parts.append(
+            f'<p class="changelog-archive"><a href="{RELEASES_URL}">Browse older releases on GitHub →</a></p>'
+        )
+    nightly_entries = "\n".join(nightly_parts)
+
     # Share the homepage chrome itself, so future navigation/footer edits carry over.
     home = (PUBLIC / "index.html").read_text()
     header = re.search(r'<header class="top">.*?</header>', home, re.S)[0]
     header = header.replace('href="#install"', 'href="https://app.put.gd/#install"')
+    header = header.replace(
+        '<a href="https://app.put.gd/changelog">Changelog</a>',
+        '<a href="https://app.put.gd/changelog" aria-current="page">Changelog</a>',
+    )
     footer = re.search(r'<footer class="foot">.*?</footer>', home, re.S)[0]
     stable_release, nightly_release = pick(listing)
     shots = json.loads((PUBLIC / "_site/shots/shots.json").read_text())
     name, values = render.values({"stable": channel(stable_release), "nightly": channel(nightly_release)}, shots)
     footer = render.render(footer, name, values)
     template = Template((ROOT / "tools/changelog.html").read_text())
-    return template.substitute(header=header, footer=footer, stable=entries, nightly=nightlies,
-                               download_channel=name or "nightly")
+    return template.substitute(
+        header=header,
+        footer=footer,
+        default_channel=default_channel,
+        stable_summary=stable_summary,
+        stable=stable_entries,
+        nightly_summary=nightly_summary,
+        nightly=nightly_entries,
+    )
 
 
-def standalone(page):
+def standalone(page: str) -> str:
     """Inline only our trusted local stylesheet, fonts and logo for file:// review."""
     def font(match):
         data = base64.b64encode((PUBLIC / match[1].lstrip("/")).read_bytes()).decode("ascii")
