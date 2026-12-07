@@ -20,274 +20,784 @@
     <a class="brand" href="/" aria-label="put.gd home"><img src="/_site/logo.svg" alt="" width="24" height="24"><span>put.gd</span></a>
     <nav aria-label="Primary">
       <a href="https://app.put.gd/#install">Install</a>
-      <a href="https://app.put.gd/changelog">Changelog</a>
+      <a href="https://app.put.gd/changelog" aria-current="page">Changelog</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
       <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
     </nav>
   </div>
 </header>
-<main id="main" class="changelog">
+<main id="main" class="changelog" data-default="stable">
 <section class="hero wrap" aria-labelledby="changelog-title">
   <h1 id="changelog-title">Changelog. <span>What’s changed.</span></h1>
-  <p class="lede">What’s new, improved and fixed in put.gd.</p>
-  <p class="actions"><a class="btn btn-primary" href="https://app.put.gd/dl/nightly/appimage">Download for Linux</a><a class="btn-quiet" href="#nightly-builds">Nightly builds ↓</a></p>
+  <p class="lede">Release notes for put.gd on Linux.</p>
 </section>
-<section class="install wrap" aria-label="Stable release notes">
-<div class="pkg"><h2>Stable releases</h2>
-<p class="install-line">The first stable release is on its way. Its release notes will appear here when it is published.</p></div>
+<div class="wrap changelog-feed">
+  <span id="all" class="channel-anchor" aria-hidden="true"></span>
+  <span id="stable" class="channel-anchor" aria-hidden="true"></span>
+  <nav class="channel-switch" aria-label="Release channel">
+    <div class="picker channel-pill">
+      <a href="#stable">Stable<span class="channel-state visually-hidden"> (current view)</span></a>
+      <a href="#nightly">Nightly<span class="channel-state visually-hidden"> (current view)</span></a>
+    </div>
+    <a class="channel-both" href="#all">Show both<span class="channel-state visually-hidden"> (current view)</span></a>
+  </nav>
+  <section class="channel-panel stable-panel" id="stable-notes" aria-labelledby="stable-title">
+<div class="channel-banner channel-banner-stable">
+  <div class="channel-banner-head">
+    <h2 id="stable-title">Stable releases</h2>
+    <span class="channel-badge channel-badge-stable">Recommended for daily use</span>
+  </div>
+  <p class="channel-banner-meta">Latest Stable: <span class="channel-ver">26.1201.7501</span> · <time datetime="2026-12-01">1 Dec 2026</time></p>
+  <p class="channel-banner-actions">
+    <a class="btn btn-primary" href="https://app.put.gd/dl/stable/appimage">Download Stable AppImage</a>
+    <a class="btn-quiet" href="https://app.put.gd/#install">DEB, RPM &amp; Arch →</a>
+    <a class="btn-quiet" href="https://app.put.gd/userguide/whats-new.html">What’s new in 26.1201 →</a>
+  </p>
+</div>
+<article class="changelog-release" id="v26.1201.7501" aria-labelledby="title-v26.1201.7501">
+  <header class="release-meta">
+    <h3 id="title-v26.1201.7501"><a href="/changelog#v26.1201.7501" aria-label="Permalink to v26.1201.7501">26.1201.7501</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-stable">Stable</span> <span class="channel-badge channel-badge-latest">Latest</span></p>
+    <p class="release-date"><time datetime="2026-12-01">1 Dec 2026</time> · 67 non-development entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1201.7501">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1124.6926...v26.1201.7501" aria-label="Compare 26.1124.6926 and 26.1201.7501 on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Features</h4>
+<ul>
+<li>Add Upload encrypted with put.gd beside Upload with put.gd (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2122" rel="noopener noreferrer">#2122</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2119" rel="noopener noreferrer">#2119</a></li>
+<li>Not sensitive saves a false-alarm report for diagnostics (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2140" rel="noopener noreferrer">#2140</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2134" rel="noopener noreferrer">#2134</a></li>
+<li>Split Settings → Capture into Capture, Save &amp; share, and Text &amp; redaction (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2172" rel="noopener noreferrer">#2172</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2151" rel="noopener noreferrer">#2151</a></li>
+</ul>
 </section>
-<section class="install wrap" id="nightly-builds" aria-labelledby="nightly-title">
-  <h2 id="nightly-title">Nightly builds</h2>
-  <p class="install-line">What’s changed in the five most recent nightly builds.</p>
-<article class="pkg changelog-release" id="v26.1031.3384-nightly" aria-labelledby="title-v26.1031.3384-nightly">
-  <h2 id="title-v26.1031.3384-nightly"><a href="/changelog#v26.1031.3384-nightly" aria-label="Permalink to v26.1031.3384-nightly">26.1031.3384-nightly</a></h2>
-  <p class="status"><time datetime="2026-10-31">31 Oct 2026</time> · Nightly · Latest</p>
-  <div class="changelog-notes"><h3>Other changes</h3>
+<section class="changelog-group">
+<h4>Recording</h4>
 <ul>
-<li>perf: fluid region selectors and a threaded 60 fps recorder (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/981" rel="noopener noreferrer">#981</a>)</li>
+<li>Count the recording bar's time smoothly in milliseconds (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2159" rel="noopener noreferrer">#2159</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2158" rel="noopener noreferrer">#2158</a></li>
 </ul>
-<h3>Documentation</h3>
-<ul>
-<li>Fluid selectors and recorder (#6, PR #981) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/982" rel="noopener noreferrer">#982</a>)</li>
-</ul>
-</div>
-  <p class="get"><a class="btn btn-primary" href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1031.3384-nightly">Downloads, checksums and sources →</a></p>
-</article>
-<article class="pkg changelog-release" id="v26.1031.3343-nightly" aria-labelledby="title-v26.1031.3343-nightly">
-  <h2 id="title-v26.1031.3343-nightly"><a href="/changelog#v26.1031.3343-nightly" aria-label="Permalink to v26.1031.3343-nightly">26.1031.3343-nightly</a></h2>
-  <p class="status"><time datetime="2026-10-31">31 Oct 2026</time> · Nightly</p>
-  <div class="changelog-notes"><h3>Features</h3>
-<ul>
-<li>Surface driver Tier 1 outcomes into nightly (real uploads, captures, recording on 4 desktops) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/971" rel="noopener noreferrer">#971</a>)</li>
-</ul>
-<h3>Fixes</h3>
-<ul>
-<li>Correct core input guards and native witnesses (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/933" rel="noopener noreferrer">#933</a>)</li>
-<li>Cache secret spellings so receipt redaction doesn't stall (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/946" rel="noopener noreferrer">#946</a>)</li>
-<li>Stop treating verified local History clipboard metadata as secrets (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/948" rel="noopener noreferrer">#948</a>)</li>
-<li>Restore native Wayland recording acquisition (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/960" rel="noopener noreferrer">#960</a>)</li>
-<li>Map region overlays and unblock local Tier 1 fixtures (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/962" rel="noopener noreferrer">#962</a>)</li>
-<li>Witness captionless KDE recording controls (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/964" rel="noopener noreferrer">#964</a>)</li>
-<li>Unblock Aurora AppImage capture and Cinnamon editor drags (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/965" rel="noopener noreferrer">#965</a>)</li>
-</ul>
-<h3>Other changes</h3>
-<ul>
-<li>Exercise fixture-backed History and shell composites on three desktops (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/895" rel="noopener noreferrer">#895</a>)</li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Retain the local Tier 1 tooling repair and four-desktop evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/963" rel="noopener noreferrer">#963</a>)</li>
-<li>Record Aurora and Cinnamon Tier 1 blocker verification (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/966" rel="noopener noreferrer">#966</a>)</li>
-</ul>
-<h3>Tests and CI</h3>
-<ul>
-<li>Exercise region and recording selectors on published nightly (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/940" rel="noopener noreferrer">#940</a>)</li>
-<li>Replay synthetic destinations and credentials on three desktops (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/947" rel="noopener noreferrer">#947</a>)</li>
-<li>Add Tier 1 capture, upload and deletion outcome recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/953" rel="noopener noreferrer">#953</a>)</li>
-<li>Monitor-exit test tolerates a reaped child between /proc reads (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/957" rel="noopener noreferrer">#957</a>)</li>
-<li>Record consolidated Tier 1 Phase A local results (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/970" rel="noopener noreferrer">#970</a>)</li>
-</ul>
-</div>
-  <p class="get"><a class="btn btn-primary" href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1031.3343-nightly">Downloads, checksums and sources →</a></p>
-</article>
-<article class="pkg changelog-release" id="v26.1030.3203-nightly" aria-labelledby="title-v26.1030.3203-nightly">
-  <h2 id="title-v26.1030.3203-nightly"><a href="/changelog#v26.1030.3203-nightly" aria-label="Permalink to v26.1030.3203-nightly">26.1030.3203-nightly</a></h2>
-  <p class="status"><time datetime="2026-10-30">30 Oct 2026</time> · Nightly</p>
-  <div class="changelog-notes"><h3>Features</h3>
-<ul>
-<li>Secret-safe surface driver evidence and audit (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/726" rel="noopener noreferrer">#726</a>)</li>
-<li>Add round-3 fixture lifecycles and native observations (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/855" rel="noopener noreferrer">#855</a>)</li>
-<li>Raise editor recipe coverage on Cinnamon and KDE (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/893" rel="noopener noreferrer">#893</a>)</li>
-<li>Surface driver round 4 into nightly (156/396 interactions passing on boat) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/937" rel="noopener noreferrer">#937</a>)</li>
-</ul>
-<h3>Fixes</h3>
-<ul>
-<li>Guarded ScreenCast consent, private recording media retention, gtksink preflight (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/817" rel="noopener noreferrer">#817</a>)</li>
-<li>Bound fresh AT-SPI walks; read Qt 6.10 object ids (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/841" rel="noopener noreferrer">#841</a>)</li>
-<li>Refuse shell covers and verify native input witnesses (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/859" rel="noopener noreferrer">#859</a>)</li>
-<li>Stop idle Settings from consuming a CPU core (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/877" rel="noopener noreferrer">#877</a>)</li>
-<li>Make the clipboard keeper event-driven and run-bound (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/882" rel="noopener noreferrer">#882</a>)</li>
-<li>Drop the idle whole-monitor outline in region selection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/888" rel="noopener noreferrer">#888</a>)</li>
-<li>Avoid opaque observation secrets and preflight host OCR (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/922" rel="noopener noreferrer">#922</a>)</li>
-<li>Enable guarded KDE Plasma Wayland surfaces (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/932" rel="noopener noreferrer">#932</a>)</li>
-</ul>
-<h3>Other changes</h3>
-<ul>
-<li>Adopt Settings fixtures, guarded scrolling and audited three-desktop coverage (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/894" rel="noopener noreferrer">#894</a>)</li>
-<li>Exercise tray scenarios on Cinnamon, Plasma and GNOME (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/897" rel="noopener noreferrer">#897</a>)</li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Retain secret-safe surface driver evidence and cleanup (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/740" rel="noopener noreferrer">#740</a>)</li>
-<li>Recording fixture consent, retained media and GTK sink (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/821" rel="noopener noreferrer">#821</a>)</li>
-<li>Bounded fresh AT-SPI walks and Qt 6.10 object ids (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/845" rel="noopener noreferrer">#845</a>)</li>
-<li>Surface core R3 input proof, contracts and blocked gates (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/867" rel="noopener noreferrer">#867</a>)</li>
-<li>Retain surface core round 3 fixture evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/870" rel="noopener noreferrer">#870</a>)</li>
-<li>Record clipboard lifecycle proof and GNOME persistence limit (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/886" rel="noopener noreferrer">#886</a>)</li>
-<li>Pictures for the idle region outline removal (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/892" rel="noopener noreferrer">#892</a>)</li>
-<li>Record Settings idle CPU fix and evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/900" rel="noopener noreferrer">#900</a>)</li>
-<li>Record editor R4 guest replay evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/906" rel="noopener noreferrer">#906</a>)</li>
-</ul>
-<h3>Tests and CI</h3>
-<ul>
-<li>Surface contract step limit 1 → 3 minutes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/930" rel="noopener noreferrer">#930</a>)</li>
-</ul>
-</div>
-  <p class="get"><a class="btn btn-primary" href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1030.3203-nightly">Downloads, checksums and sources →</a></p>
-</article>
-<article class="pkg changelog-release" id="v26.1030.2990-nightly" aria-labelledby="title-v26.1030.2990-nightly">
-  <h2 id="title-v26.1030.2990-nightly"><a href="/changelog#v26.1030.2990-nightly" aria-label="Permalink to v26.1030.2990-nightly">26.1030.2990-nightly</a></h2>
-  <p class="status"><time datetime="2026-10-30">30 Oct 2026</time> · Nightly</p>
-  <div class="changelog-notes"><h3>Features</h3>
-<ul>
-<li>Owned surface fixture families and failure cleanup (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/730" rel="noopener noreferrer">#730</a>)</li>
-<li>Surface driver core round 2 + recipe lanes into nightly (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/876" rel="noopener noreferrer">#876</a>)</li>
-</ul>
-<h3>Fixes</h3>
-<ul>
-<li>Map live surface geometry and restore run state (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/736" rel="noopener noreferrer">#736</a>)</li>
-<li>Desktop observation, runtime menus, occlusion and Wayland placement for the surface driver (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/767" rel="noopener noreferrer">#767</a>)</li>
-<li>Retry QMP connect on full Unix listener backlog (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/785" rel="noopener noreferrer">#785</a>)</li>
-<li>Keep cgroup-tracked staging watchdogs alive across logout (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/798" rel="noopener noreferrer">#798</a>)</li>
-<li>Identify and bound slow overlay backing-chain inspection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/846" rel="noopener noreferrer">#846</a>)</li>
-</ul>
-<h3>Other changes</h3>
-<ul>
-<li>Harden surface driver lease, QMP peer and boat CLI checks (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/749" rel="noopener noreferrer">#749</a>)</li>
-<li>chore(lab): merge nightly into the surface-driver core (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/869" rel="noopener noreferrer">#869</a>)</li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Retain provisioning and native Cinnamon evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/737" rel="noopener noreferrer">#737</a>)</li>
-<li>Surface driver 2a desktop acceptance evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/768" rel="noopener noreferrer">#768</a>)</li>
-<li>Record system-scope recovery and logout evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/801" rel="noopener noreferrer">#801</a>)</li>
-<li>Raw D-Bus AT-SPI probes and shell crash detection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/858" rel="noopener noreferrer">#858</a>)</li>
-<li>Signal-safe surface cleanup and its evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/872" rel="noopener noreferrer">#872</a>)</li>
-<li>Record GNOME Diagnostics Escape proof (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/878" rel="noopener noreferrer">#878</a>)</li>
-</ul>
-<h3>Lab</h3>
-<ul>
-<li>Verify portal and fallback dialog recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/673" rel="noopener noreferrer">#673</a>)</li>
-<li>Recording review surface recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/676" rel="noopener noreferrer">#676</a>)</li>
-<li>Update editor surface recipes for round-two core (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/677" rel="noopener noreferrer">#677</a>)</li>
-<li>Real-input selector and recording bar recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/678" rel="noopener noreferrer">#678</a>)</li>
-<li>Destinations interaction recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/679" rel="noopener noreferrer">#679</a>)</li>
-<li>Verify link entry points in isolated real Firefox (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/680" rel="noopener noreferrer">#680</a>)</li>
-<li>Events surface recipes and real OS-event gates (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/684" rel="noopener noreferrer">#684</a>)</li>
-<li>Add real-input tray surface recipes and explicit fixture gates (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/692" rel="noopener noreferrer">#692</a>)</li>
-<li>Add history and shell surface recipes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/694" rel="noopener noreferrer">#694</a>)</li>
-<li>Raw D-Bus AT-SPI probes and shell crash detector (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/857" rel="noopener noreferrer">#857</a>)</li>
-<li>Signal-safe surface cleanup sections (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/871" rel="noopener noreferrer">#871</a>)</li>
-</ul>
-<h3>Tests and CI</h3>
-<ul>
-<li>Settings surface recipes with honest blocked coverage (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/695" rel="noopener noreferrer">#695</a>)</li>
-<li>Prepare diagnostics chooser start folder (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/864" rel="noopener noreferrer">#864</a>)</li>
-</ul>
-</div>
-  <p class="get"><a class="btn btn-primary" href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1030.2990-nightly">Downloads, checksums and sources →</a></p>
-</article>
-<article class="pkg changelog-release" id="v26.1030.2582-nightly" aria-labelledby="title-v26.1030.2582-nightly">
-  <h2 id="title-v26.1030.2582-nightly"><a href="/changelog#v26.1030.2582-nightly" aria-label="Permalink to v26.1030.2582-nightly">26.1030.2582-nightly</a></h2>
-  <p class="status"><time datetime="2026-10-30">30 Oct 2026</time> · Nightly</p>
-  <div class="changelog-notes"><h3>Features</h3>
-<ul>
-<li>Surface map of every interaction, published to map.put.gd each nightly (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/656" rel="noopener noreferrer">#656</a>)</li>
-<li>Show results per builder and desktop (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/667" rel="noopener noreferrer">#667</a>)</li>
-<li>Portable surface driver, catalog verdicts and coverage receipts (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/683" rel="noopener noreferrer">#683</a>)</li>
-<li>Build exact candidates in parallel Boat sandboxes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/685" rel="noopener noreferrer">#685</a>)</li>
-<li>Guard surface input and expose desktop observations (2a) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/733" rel="noopener noreferrer">#733</a>)</li>
-<li>Provision versioned Boat caches with package targets and fast scratch (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/782" rel="noopener noreferrer">#782</a>)</li>
-</ul>
-<h3>Fixes</h3>
-<ul>
-<li>Keep a partial updates preference from blocking every action (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/633" rel="noopener noreferrer">#633</a>)</li>
-<li>Stop the History gallery repainting itself and re-laying out captions (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/636" rel="noopener noreferrer">#636</a>)</li>
-<li>Keep editor marks on the image (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/637" rel="noopener noreferrer">#637</a>)</li>
-<li>Readable tooltips in dark mode (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/639" rel="noopener noreferrer">#639</a>)</li>
-<li>Bring the lab drivers up to date with the current UI (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/651" rel="noopener noreferrer">#651</a>)</li>
-<li>Map the editor fit receipt to editorFitsWholeImage (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/690" rel="noopener noreferrer">#690</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/661" rel="noopener noreferrer">#661</a></li>
-<li>Name editor and review surface controls (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/704" rel="noopener noreferrer">#704</a>)</li>
-<li>Reconcile apt timeouts and reject unsafe run roots (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/727" rel="noopener noreferrer">#727</a>)</li>
-<li>Re-tint the tray when the Cinnamon desktop theme changes alone (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/728" rel="noopener noreferrer">#728</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/702" rel="noopener noreferrer">#702</a></li>
-<li>Guard real desktop targets and await editor closure (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/734" rel="noopener noreferrer">#734</a>)</li>
-<li>Explain staging locks and retain failure logs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/741" rel="noopener noreferrer">#741</a>)</li>
-<li>Cancel shortcut recording on a second keycap click (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/743" rel="noopener noreferrer">#743</a>)</li>
-<li>Close package adoption race and release interrupted staging locks (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/747" rel="noopener noreferrer">#747</a>)</li>
-<li>Isolate concurrent boat candidates and scale collection budgets (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/753" rel="noopener noreferrer">#753</a>)</li>
-<li>Reconcile guest staging lifetime before releasing install lock (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/755" rel="noopener noreferrer">#755</a>)</li>
-<li>Handle staging reconciliation edge cases (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/763" rel="noopener noreferrer">#763</a>)</li>
-<li>Qualify cleanup without a returned sandbox ID (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/766" rel="noopener noreferrer">#766</a>)</li>
-<li>Drain pending damage before compositor settle (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/773" rel="noopener noreferrer">#773</a>)</li>
-<li>Guard shortcut recording during held keycap row switches (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/783" rel="noopener noreferrer">#783</a>)</li>
-<li>Support complete boat overlay process inventory (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/787" rel="noopener noreferrer">#787</a>)</li>
-<li>Closing the portal chooser is a cancel, not a fallback (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/803" rel="noopener noreferrer">#803</a>)</li>
-<li>Staging recovery flakes that failed the 10-30 nightly contracts (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/823" rel="noopener noreferrer">#823</a>)</li>
-<li>Keep zoom shortcuts working after menus close (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/825" rel="noopener noreferrer">#825</a>)</li>
-</ul>
-<h3>Other changes</h3>
-<ul>
-<li>Region capture: no dim, fading hint pill, and Live / Screenshot first selection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/631" rel="noopener noreferrer">#631</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/629" rel="noopener noreferrer">#629</a></li>
-<li>visual(fix): inset Add an exception with the preference rows (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/634" rel="noopener noreferrer">#634</a>)</li>
-<li>refactor(ui): one Ui namespace, retire the redesign/app theme/preview names (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/644" rel="noopener noreferrer">#644</a>)</li>
-<li>Fix Settings layout waits and stale tray retry failures (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/725" rel="noopener noreferrer">#725</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/707" rel="noopener noreferrer">#707</a></li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li>Region selection mode, no-dim selectors and the hint pill (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/632" rel="noopener noreferrer">#632</a>)</li>
-<li>Note that pointer edits stay on the image (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/638" rel="noopener noreferrer">#638</a>)</li>
-<li>Tooltip ink before/after evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/642" rel="noopener noreferrer">#642</a>)</li>
-<li>Putgd::Ui and putgd-ui-catalog replace the redesign/app theme names (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/645" rel="noopener noreferrer">#645</a>)</li>
-<li>Tray replay latch, visible tray menu path and optional display wall (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/652" rel="noopener noreferrer">#652</a>)</li>
-<li>Add Aurora to the shared builder inventory (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/655" rel="noopener noreferrer">#655</a>)</li>
-<li>Per-builder surface map acceptance evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/668" rel="noopener noreferrer">#668</a>)</li>
-<li>Document Boat candidate builds and snapshots (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/686" rel="noopener noreferrer">#686</a>)</li>
-<li>Proton session lending on every builder (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/698" rel="noopener noreferrer">#698</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/527" rel="noopener noreferrer">#527</a></li>
-<li>Document install recovery and canonical run paths (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/729" rel="noopener noreferrer">#729</a>)</li>
-<li>Cinnamon desktop theme re-tints the tray through dconf (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/732" rel="noopener noreferrer">#732</a>)</li>
-<li>Record verified EC2 Aurora golden and Boat snapshot (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/739" rel="noopener noreferrer">#739</a>)</li>
-<li>Describe staging failure diagnostics and retain live evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/742" rel="noopener noreferrer">#742</a>)</li>
-<li>Record tray and confirmation catalog acceptance (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/746" rel="noopener noreferrer">#746</a>)</li>
-<li>Document boat candidate follow-ups and validation (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/754" rel="noopener noreferrer">#754</a>)</li>
-<li>Document held staging recovery and cancellation proof (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/758" rel="noopener noreferrer">#758</a>)</li>
-<li>Record shortcut second-click fix evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/760" rel="noopener noreferrer">#760</a>)</li>
-<li>Explain guarded abandoned staging recovery (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/764" rel="noopener noreferrer">#764</a>)</li>
-<li>Retain real concurrency, recovery and F1 evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/786" rel="noopener noreferrer">#786</a>)</li>
-<li>Document boat overlay inventory fallback (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/788" rel="noopener noreferrer">#788</a>)</li>
-<li>Record shortcut row-switch and accessibility acceptance (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/794" rel="noopener noreferrer">#794</a>)</li>
-<li>UI catalog reference images and how to update them (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/799" rel="noopener noreferrer">#799</a>)</li>
-<li>Escape on the portal chooser cancels (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/804" rel="noopener noreferrer">#804</a>)</li>
-<li>Publish snapshot targets, recipes and fresh-fork evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/813" rel="noopener noreferrer">#813</a>)</li>
-<li>Failing contract suites print their output in the job log (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/824" rel="noopener noreferrer">#824</a>)</li>
-<li>Record editor zoom shortcut regression evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/829" rel="noopener noreferrer">#829</a>)</li>
-</ul>
-<h3>Lab</h3>
-<ul>
-<li>Register Aurora AMD as a shared builder (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/654" rel="noopener noreferrer">#654</a>)</li>
-<li>Record and prove Proton session lending on every builder (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/660" rel="noopener noreferrer">#660</a>)</li>
-</ul>
-<h3>Tests and CI</h3>
-<ul>
-<li>Compare every UI catalog state with reference images (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/708" rel="noopener noreferrer">#708</a>)</li>
-<li>Catalog the real tray menu and output submenu (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/711" rel="noopener noreferrer">#711</a>)</li>
-<li>Complete tray and confirmation surface mappings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/738" rel="noopener noreferrer">#738</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/688" rel="noopener noreferrer">#688</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/722" rel="noopener noreferrer">#722</a></li>
-<li>Cancel after the helper receives the request (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/745" rel="noopener noreferrer">#745</a>)</li>
-<li>Synchronize progress observation with the loopback reply (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/759" rel="noopener noreferrer">#759</a>)</li>
-</ul>
-</div>
-  <p class="get"><a class="btn btn-primary" href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1030.2582-nightly">Downloads, checksums and sources →</a></p>
-</article>
 </section>
+<section class="changelog-group">
+<h4>Uploads</h4>
+<ul>
+<li>Say what failed and how to fix it in upload destination errors (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2035" rel="noopener noreferrer">#2035</a>)</li>
+<li>Retry an S3 request whose connection was never set up, so History delete stops leaving files behind (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2052" rel="noopener noreferrer">#2052</a>)</li>
+<li>Proton Drive page shows a loading strip while the helper works (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2153" rel="noopener noreferrer">#2153</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2149" rel="noopener noreferrer">#2149</a></li>
+</ul>
+</section>
+<details class="changelog-disclosure">
+<summary>Fixes (33)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>A putgd-signer run on d69 no longer blocks a desktop lock release (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2018" rel="noopener noreferrer">#2018</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2015" rel="noopener noreferrer">#2015</a></li>
+<li>Auto-scroll measures its step size again after a first step that missed it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2020" rel="noopener noreferrer">#2020</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2000" rel="noopener noreferrer">#2000</a></li>
+<li>Keep a flaky-test issue closed when the run predates its fix (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2027" rel="noopener noreferrer">#2027</a>)</li>
+<li>Say what happened in tray, status and notification text (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2033" rel="noopener noreferrer">#2033</a>)</li>
+<li>Say what failed and how to fix it in app and CLI error messages (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2034" rel="noopener noreferrer">#2034</a>)</li>
+<li>Say what failed and how to fix it in desktop and recording errors (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2036" rel="noopener noreferrer">#2036</a>)</li>
+<li>Say what failed and how to fix it in window error messages (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2037" rel="noopener noreferrer">#2037</a>)</li>
+<li>Keep Settings descriptions to what matters at the control (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2040" rel="noopener noreferrer">#2040</a>)</li>
+<li>Show sizes as KB, never raw bytes or Qt's kB (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2041" rel="noopener noreferrer">#2041</a>)</li>
+<li>Reword titles, tooltips, hints, dialogs and editor text to say less, plainly (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2042" rel="noopener noreferrer">#2042</a>)</li>
+<li>Recording review's blur warning matches the image editor; "cancelled" default and History row hint reworded (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2045" rel="noopener noreferrer">#2045</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2044" rel="noopener noreferrer">#2044</a></li>
+<li>Live S3 cells name the delete's settled status and the pass and step that failed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2053" rel="noopener noreferrer">#2053</a>)</li>
+<li>A restored window ends saved after a rename and turning daily checks off and on (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2058" rel="noopener noreferrer">#2058</a>)</li>
+<li>Upload an edit whose editor is slow to close after handing it off (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2060" rel="noopener noreferrer">#2060</a>)</li>
+<li>Stop reading freed memory when a pen stroke ends (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2068" rel="noopener noreferrer">#2068</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2067" rel="noopener noreferrer">#2067</a></li>
+<li>Capture X11 scrolling at 60 frames a second, falling back to 30 when it can't keep up (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2071" rel="noopener noreferrer">#2071</a>)</li>
+<li>Stop flagging dates with their times as phone numbers or cards (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2078" rel="noopener noreferrer">#2078</a>)</li>
+<li>Stop warning on misread UPS tracking numbers as card numbers (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2082" rel="noopener noreferrer">#2082</a>)</li>
+<li>Stop reading process IDs, setting counts, versions and file sizes as phone numbers (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2083" rel="noopener noreferrer">#2083</a>)</li>
+<li>Keep the closing tray menu out of captures started from it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2086" rel="noopener noreferrer">#2086</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2081" rel="noopener noreferrer">#2081</a></li>
+<li>Keep misread sha256sum and git log hashes from being flagged as keys (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2090" rel="noopener noreferrer">#2090</a>)</li>
+<li>Group and alphabetize the Add destination and Storage service menus (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2092" rel="noopener noreferrer">#2092</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2088" rel="noopener noreferrer">#2088</a></li>
+<li>Retry a refused guest keychain import and keep the Proton cell's second attempt (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2106" rel="noopener noreferrer">#2106</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2105" rel="noopener noreferrer">#2105</a></li>
+<li>Ui.encryptedLinks answers a mode change only once it is saved (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2108" rel="noopener noreferrer">#2108</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2103" rel="noopener noreferrer">#2103</a></li>
+<li>Make a failed Proton guest collect once more instead of stopping the lend (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2113" rel="noopener noreferrer">#2113</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2111" rel="noopener noreferrer">#2111</a></li>
+<li>Stop Quick redact's key search rereading a long line for each run (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2116" rel="noopener noreferrer">#2116</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2112" rel="noopener noreferrer">#2112</a></li>
+<li>The wheel over a closed dropdown or number field scrolls the page instead of changing it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2120" rel="noopener noreferrer">#2120</a>)</li>
+<li>X11 scrolling-capture test accepts a fallback to 30 fps only when the host was busy (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2124" rel="noopener noreferrer">#2124</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1535" rel="noopener noreferrer">#1535</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2099" rel="noopener noreferrer">#2099</a></li>
+<li>Copy one request's several links once, as one list (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2133" rel="noopener noreferrer">#2133</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2127" rel="noopener noreferrer">#2127</a></li>
+<li>The installed package moves aside the AppImage's old menu entries that hide its own (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2137" rel="noopener noreferrer">#2137</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2132" rel="noopener noreferrer">#2132</a></li>
+<li>Hyprland right-click check finds Upload with put.gd again (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2146" rel="noopener noreferrer">#2146</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2144" rel="noopener noreferrer">#2144</a></li>
+<li>Hide Encrypted links where the destination can't encrypt (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2147" rel="noopener noreferrer">#2147</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2145" rel="noopener noreferrer">#2145</a></li>
+<li>Draw rounded box outlines at one even weight, crisp at fractional scales (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2154" rel="noopener noreferrer">#2154</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2150" rel="noopener noreferrer">#2150</a></li>
+</ul>
+</div>
+</details>
+<section class="changelog-group">
+<h4>Packaging and releases</h4>
+<ul>
+<li>Promote.py --open opens the promotion pull request even when the change list is over GitHub's body limit (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2013" rel="noopener noreferrer">#2013</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2010" rel="noopener noreferrer">#2010</a></li>
+<li>The stable draft audit no longer fails on runners without libva, because its AppImage probes use AppRun's bundled libva fallback (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2014" rel="noopener noreferrer">#2014</a>)</li>
+<li>Compile the Proton helper with Bun 1.4.5 and stop it inheriting Bun switches (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2021" rel="noopener noreferrer">#2021</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2005" rel="noopener noreferrer">#2005</a></li>
+<li>deps(appimage): build the bundled FFmpeg from 9.1 to clear its critical and high CVEs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2049" rel="noopener noreferrer">#2049</a>)</li>
+<li>Build the Arch package with GCC 16 again (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2075" rel="noopener noreferrer">#2075</a>)</li>
+<li>Promote nightly 26.1130.7495 to stable exactly as shipped (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2195" rel="noopener noreferrer">#2195</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure">
+<summary>Other changes (21)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>deps: update the AWS SDK for C++ to 1.11.937 with its CRT submodules re-pinned (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1549" rel="noopener noreferrer">#1549</a>)</li>
+<li>deps: update the SBOM scanners to syft 1.57.2 and grype 0.122.1 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1550" rel="noopener noreferrer">#1550</a>)</li>
+<li>deps: update the AppImage's qtkeychain to 0.18.0, layer-shell-qt to 6.8.3 and extra-cmake-modules to 6.32.0 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1552" rel="noopener noreferrer">#1552</a>)</li>
+<li>deps: bump renovatebot/github-action from 46.3.12 to 46.3.15 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1553" rel="noopener noreferrer">#1553</a>)</li>
+<li>changelog: v26.1124.6926 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2016" rel="noopener noreferrer">#2016</a>)</li>
+<li>A nightly guest's retirement retried after an interrupted cleanup finishes from its own evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2055" rel="noopener noreferrer">#2055</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1681" rel="noopener noreferrer">#1681</a></li>
+<li>The lab docs say a retried nightly guest retirement writes no new evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2056" rel="noopener noreferrer">#2056</a>)</li>
+<li>perf(tray): stop waiting 184 ms for a Cinnamon tray menu that's already gone (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2094" rel="noopener noreferrer">#2094</a>)</li>
+<li>Encrypted links that only the people holding the link can open (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2097" rel="noopener noreferrer">#2097</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2079" rel="noopener noreferrer">#2079</a></li>
+<li>Encrypted links in the user guide, design and automation docs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2098" rel="noopener noreferrer">#2098</a>)</li>
+<li>XBackBone deletions that redirect after confirming count as removed once the link is gone (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2101" rel="noopener noreferrer">#2101</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2100" rel="noopener noreferrer">#2100</a></li>
+<li>The custom uploader guide says when a redirected deletion counts as removed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2102" rel="noopener noreferrer">#2102</a>)</li>
+<li>Encrypted links says it needs one passed Test upload and link, and offers the test where it's asked for (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2125" rel="noopener noreferrer">#2125</a>)</li>
+<li>User guide leads Encrypted links with its one-test requirement (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2128" rel="noopener noreferrer">#2128</a>)</li>
+<li>Offline S3 fixture returns an object's Content-Type, as S3 does (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2130" rel="noopener noreferrer">#2130</a>)</li>
+<li>Upload encrypted with put.gd hides where the destination can't encrypt (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2139" rel="noopener noreferrer">#2139</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2136" rel="noopener noreferrer">#2136</a></li>
+<li>deps: Update aws/aws-sdk-cpp to v1.11.940 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2167" rel="noopener noreferrer">#2167</a>)</li>
+<li>deps: Update Qt (AppImage) to v6.12.1 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2168" rel="noopener noreferrer">#2168</a>)</li>
+<li>deps: Update tesseract-ocr/tesseract to v5.5.5 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2169" rel="noopener noreferrer">#2169</a>)</li>
+<li>deps: bump the github-actions group with 2 updates (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2170" rel="noopener noreferrer">#2170</a>)</li>
+<li>A file manager removal watch stops itself once its launcher is gone (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2174" rel="noopener noreferrer">#2174</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2173" rel="noopener noreferrer">#2173</a></li>
+</ul>
+</div>
+</details>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development</summary>
+<div class="changelog-disclosure-body">
+<p>Also 51 documentation and test changes: <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2012" rel="noopener noreferrer">#2012</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2019" rel="noopener noreferrer">#2019</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2022" rel="noopener noreferrer">#2022</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2023" rel="noopener noreferrer">#2023</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2026" rel="noopener noreferrer">#2026</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2030" rel="noopener noreferrer">#2030</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2031" rel="noopener noreferrer">#2031</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2032" rel="noopener noreferrer">#2032</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2038" rel="noopener noreferrer">#2038</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2039" rel="noopener noreferrer">#2039</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2043" rel="noopener noreferrer">#2043</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2046" rel="noopener noreferrer">#2046</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2048" rel="noopener noreferrer">#2048</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2050" rel="noopener noreferrer">#2050</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2054" rel="noopener noreferrer">#2054</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2057" rel="noopener noreferrer">#2057</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2059" rel="noopener noreferrer">#2059</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2070" rel="noopener noreferrer">#2070</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2072" rel="noopener noreferrer">#2072</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2073" rel="noopener noreferrer">#2073</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2074" rel="noopener noreferrer">#2074</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2080" rel="noopener noreferrer">#2080</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2087" rel="noopener noreferrer">#2087</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2089" rel="noopener noreferrer">#2089</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2091" rel="noopener noreferrer">#2091</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2093" rel="noopener noreferrer">#2093</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2095" rel="noopener noreferrer">#2095</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2096" rel="noopener noreferrer">#2096</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2107" rel="noopener noreferrer">#2107</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2109" rel="noopener noreferrer">#2109</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2110" rel="noopener noreferrer">#2110</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2114" rel="noopener noreferrer">#2114</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2115" rel="noopener noreferrer">#2115</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2121" rel="noopener noreferrer">#2121</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2123" rel="noopener noreferrer">#2123</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2126" rel="noopener noreferrer">#2126</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2135" rel="noopener noreferrer">#2135</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2141" rel="noopener noreferrer">#2141</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2142" rel="noopener noreferrer">#2142</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2143" rel="noopener noreferrer">#2143</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2148" rel="noopener noreferrer">#2148</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2152" rel="noopener noreferrer">#2152</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2155" rel="noopener noreferrer">#2155</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2156" rel="noopener noreferrer">#2156</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2157" rel="noopener noreferrer">#2157</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2160" rel="noopener noreferrer">#2160</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2163" rel="noopener noreferrer">#2163</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2164" rel="noopener noreferrer">#2164</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2165" rel="noopener noreferrer">#2165</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2166" rel="noopener noreferrer">#2166</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2171" rel="noopener noreferrer">#2171</a>.</p>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1124.6926" aria-labelledby="title-v26.1124.6926">
+  <header class="release-meta">
+    <h3 id="title-v26.1124.6926"><a href="/changelog#v26.1124.6926" aria-label="Permalink to v26.1124.6926">26.1124.6926</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-stable">Stable</span></p>
+    <p class="release-date"><time datetime="2026-11-24">24 Nov 2026</time> · 286 non-development entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1124.6926">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1105.3906...v26.1124.6926" aria-label="Compare 26.1105.3906 and 26.1124.6926 on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<details class="changelog-disclosure">
+<summary>Features (37)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>Publish evidence to put.gd-evidence (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1224" rel="noopener noreferrer">#1224</a>)</li>
+<li>Highlight tints only the background and snaps to text (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1238" rel="noopener noreferrer">#1238</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1237" rel="noopener noreferrer">#1237</a></li>
+<li>Native Budgie Wayland support with a shared Wayland layer (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1283" rel="noopener noreferrer">#1283</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1294" rel="noopener noreferrer">#1294</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1295" rel="noopener noreferrer">#1295</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1296" rel="noopener noreferrer">#1296</a></li>
+<li>Omarchy Hyprland guest profile (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1284" rel="noopener noreferrer">#1284</a>)</li>
+<li>Provision Budgie VM profiles and session validation (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1287" rel="noopener noreferrer">#1287</a>)</li>
+<li>Native Hyprland adapter, accepted on Omarchy 4.5 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1293" rel="noopener noreferrer">#1293</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1299" rel="noopener noreferrer">#1299</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1300" rel="noopener noreferrer">#1300</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1301" rel="noopener noreferrer">#1301</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1308" rel="noopener noreferrer">#1308</a></li>
+<li>One logout finishes GNOME 50 setup (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1315" rel="noopener noreferrer">#1315</a>)</li>
+<li>Nightly idle-memory cell enforcing gate C (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1354" rel="noopener noreferrer">#1354</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1162" rel="noopener noreferrer">#1162</a></li>
+<li>Capture monitor, delayed capture and repeat last region (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1368" rel="noopener noreferrer">#1368</a>)</li>
+<li>Refine the History page (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1396" rel="noopener noreferrer">#1396</a>)</li>
+<li>Rolling screenshot, auto-scroll capture on every desktop (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1398" rel="noopener noreferrer">#1398</a>)</li>
+<li>Finish an unconfirmed share link in one click (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1512" rel="noopener noreferrer">#1512</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1496" rel="noopener noreferrer">#1496</a></li>
+<li>A tracker that follows the picture, with pinned parts as blocks (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1527" rel="noopener noreferrer">#1527</a>)</li>
+<li>The capture follows the page, whoever scrolls it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1528" rel="noopener noreferrer">#1528</a>)</li>
+<li>Tracker takes an excluded rectangle; the cookie box anchored on its own (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1529" rel="noopener noreferrer">#1529</a>)</li>
+<li>The agreed tray menu and action bar layout (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1532" rel="noopener noreferrer">#1532</a>)</li>
+<li>The capture follows the page, whoever scrolls it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1536" rel="noopener noreferrer">#1536</a>)</li>
+<li>Quick redact finds your name, your redaction list and your patterns (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1623" rel="noopener noreferrer">#1623</a>)</li>
+<li>Save a Quick redact word list and patterns, and edit suggested marks one by one (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1624" rel="noopener noreferrer">#1624</a>)</li>
+<li>Quick redact covers your username, your name and words or patterns you list (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1631" rel="noopener noreferrer">#1631</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1618" rel="noopener noreferrer">#1618</a></li>
+<li>Add Cloudflare R2 as its own destination type (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1699" rel="noopener noreferrer">#1699</a>)</li>
+<li>Random names can be a short string of random characters (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1731" rel="noopener noreferrer">#1731</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1729" rel="noopener noreferrer">#1729</a></li>
+<li>Keep errors in a Settings error log instead of History's status line (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1756" rel="noopener noreferrer">#1756</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1753" rel="noopener noreferrer">#1753</a></li>
+<li>Update the AppImage with put.gd's own zsync client (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1774" rel="noopener noreferrer">#1774</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1766" rel="noopener noreferrer">#1766</a></li>
+<li>Send a large B2 file's parts on idle upload slots, up to four at once (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1798" rel="noopener noreferrer">#1798</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1792" rel="noopener noreferrer">#1792</a></li>
+<li>Ask before uploading a capture that shows a card number, key or other sensitive text (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1806" rel="noopener noreferrer">#1806</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1804" rel="noopener noreferrer">#1804</a></li>
+<li>Cover chosen kinds of sensitive text automatically on upload (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1826" rel="noopener noreferrer">#1826</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1820" rel="noopener noreferrer">#1820</a></li>
+<li>Refuse lab builds, replays and benchmarks while another session holds the host's quiet lease (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1832" rel="noopener noreferrer">#1832</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1827" rel="noopener noreferrer">#1827</a></li>
+<li>Lab work starts on a builder only when the caller holds its lock (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1866" rel="noopener noreferrer">#1866</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1865" rel="noopener noreferrer">#1865</a></li>
+<li>SFTP destinations can sign in with a key file chosen in Settings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1896" rel="noopener noreferrer">#1896</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1892" rel="noopener noreferrer">#1892</a></li>
+<li>Style still captures with padding, a backdrop, rounded corners and a shadow (off by default) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1899" rel="noopener noreferrer">#1899</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1893" rel="noopener noreferrer">#1893</a></li>
+<li>Quick redact covers connection-string passwords, secret-named values, webhooks and more providers' keys (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1903" rel="noopener noreferrer">#1903</a>)</li>
+<li>The sensitive text prompt redacts and uploads in one step, with its own Open in editor button (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1907" rel="noopener noreferrer">#1907</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1898" rel="noopener noreferrer">#1898</a></li>
+<li>Read uncertain token-shaped lines a second time so Quick redact covers more keys (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1920" rel="noopener noreferrer">#1920</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1911" rel="noopener noreferrer">#1911</a></li>
+<li>Seeded scene fuzzer for the sensitive-text check, run through the real recognition helper and matcher (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1943" rel="noopener noreferrer">#1943</a>)</li>
+<li>Add Unhinged mode so text recognition and other heavy work use every CPU core (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1948" rel="noopener noreferrer">#1948</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1937" rel="noopener noreferrer">#1937</a></li>
+<li>Read Chinese, Russian and other non-Latin pages in their own language when no language is set (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1986" rel="noopener noreferrer">#1986</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1981" rel="noopener noreferrer">#1981</a></li>
+</ul>
+</div>
+</details>
+<section class="changelog-group">
+<h4>Recording</h4>
+<ul>
+<li>Skip videorate's repeats at the encoder after an adaptive step (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1356" rel="noopener noreferrer">#1356</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1045" rel="noopener noreferrer">#1045</a></li>
+<li>Close the Wayland share when capture stops (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1359" rel="noopener noreferrer">#1359</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1346" rel="noopener noreferrer">#1346</a></li>
+<li>Microphone audio and click highlights in recordings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1372" rel="noopener noreferrer">#1372</a>)</li>
+<li>Keep a timed-out recording helper; one supervisor for recording and scroll (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1468" rel="noopener noreferrer">#1468</a>)</li>
+<li>refactor(recording): one lifecycle table for the resident and the helper (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1474" rel="noopener noreferrer">#1474</a>)</li>
+<li>Cut out the middle of a recording and find moments on a filmstrip in review (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1635" rel="noopener noreferrer">#1635</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1613" rel="noopener noreferrer">#1613</a></li>
+<li>Make the review window's timeline, covers and keys forgiving under real mouse use (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1791" rel="noopener noreferrer">#1791</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1786" rel="noopener noreferrer">#1786</a></li>
+<li>A change refused while pressing Upload stops the upload (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1811" rel="noopener noreferrer">#1811</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure">
+<summary>Uploads (22)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>Custom HTTP uploader destination with ShareX .sxcu import (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1371" rel="noopener noreferrer">#1371</a>)</li>
+<li>A reply is whole by its own length, not by what Qt reported; no upload is sent twice (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1394" rel="noopener noreferrer">#1394</a>)</li>
+<li>perf(proton): upload with a share link in about 2 seconds instead of 16 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1400" rel="noopener noreferrer">#1400</a>)</li>
+<li>perf(proton): upload with a share link in 1.7 s instead of 2.7 s, on a chosen connection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1414" rel="noopener noreferrer">#1414</a>)</li>
+<li>Recover when KDE's keyring fails a new helper's read (about 1 start in 100) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1419" rel="noopener noreferrer">#1419</a>)</li>
+<li>Read saved stages and journal phases into enums (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1472" rel="noopener noreferrer">#1472</a>)</li>
+<li>Read a just-uploaded file again before calling its link changed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1484" rel="noopener noreferrer">#1484</a>)</li>
+<li>Delete a file from History on Garage instead of reporting it replaced (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1589" rel="noopener noreferrer">#1589</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1581" rel="noopener noreferrer">#1581</a></li>
+<li>Store and link the same key when the folder in bucket has // or a leading / (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1604" rel="noopener noreferrer">#1604</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1582" rel="noopener noreferrer">#1582</a></li>
+<li>Mention unsupported characters in permission errors for names with $ &amp; , : = @ (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1610" rel="noopener noreferrer">#1610</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1601" rel="noopener noreferrer">#1601</a></li>
+<li>Say why the S3 worker could not start and to try again, instead of asking for a restart after an update (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1619" rel="noopener noreferrer">#1619</a>)</li>
+<li>Settle an unclear multipart completion by checking the key instead of resending it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1630" rel="noopener noreferrer">#1630</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1627" rel="noopener noreferrer">#1627</a></li>
+<li>Keep a finished upload's answer when the helper gets a late lane request (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1661" rel="noopener noreferrer">#1661</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1642" rel="noopener noreferrer">#1642</a></li>
+<li>Test cleanup, History deletion and expiring links work on R2 with a bucket-scoped token (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1682" rel="noopener noreferrer">#1682</a>)</li>
+<li>Test upload and link no longer keeps its signed link in the local test journal (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1686" rel="noopener noreferrer">#1686</a>)</li>
+<li>Refuse a Region the AWS SDK can't use, and name Region instead of the network (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1688" rel="noopener noreferrer">#1688</a>)</li>
+<li>Refuse an Endpoint with a path so uploads don't land under /bucket/bucket/ (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1689" rel="noopener noreferrer">#1689</a>)</li>
+<li>Let Retry deletion finish once the kept version is removed in the bucket (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1779" rel="noopener noreferrer">#1779</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1771" rel="noopener noreferrer">#1771</a></li>
+<li>Let a slow upload finish instead of timing out three times and ending unknown (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1783" rel="noopener noreferrer">#1783</a>)</li>
+<li>Upload to Nextcloud and WebDAV and copy a share link (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1879" rel="noopener noreferrer">#1879</a>)</li>
+<li>Upload to your own server over SFTP (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1881" rel="noopener noreferrer">#1881</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1887" rel="noopener noreferrer">#1887</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1888" rel="noopener noreferrer">#1888</a></li>
+<li>Storing one SFTP secret keeps the other when the keychain entry is locked (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1891" rel="noopener noreferrer">#1891</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1890" rel="noopener noreferrer">#1890</a></li>
+</ul>
+</div>
+</details>
+<details class="changelog-disclosure">
+<summary>Fixes (139)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>Let a stable draft pass its runner audit and desktop check (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1213" rel="noopener noreferrer">#1213</a>)</li>
+<li>Tell rpmsign which gpg to run when signing stable (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1220" rel="noopener noreferrer">#1220</a>)</li>
+<li>Dialogs on GNOME move on their own instead of dragging their window (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1241" rel="noopener noreferrer">#1241</a>)</li>
+<li>The input agent outlives clients that vanish (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1243" rel="noopener noreferrer">#1243</a>)</li>
+<li>Explicit window requests end startup recovery; startup unlock refreshes the key hint (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1260" rel="noopener noreferrer">#1260</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/600" rel="noopener noreferrer">#600</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1252" rel="noopener noreferrer">#1252</a></li>
+<li>Arm idle heap reclamation after every journal worker (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1262" rel="noopener noreferrer">#1262</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1184" rel="noopener noreferrer">#1184</a></li>
+<li>Event-driven helper discovery; release what a retry maps again (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1269" rel="noopener noreferrer">#1269</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1187" rel="noopener noreferrer">#1187</a></li>
+<li>No first-run menu notice for DEB and RPM (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1276" rel="noopener noreferrer">#1276</a>)</li>
+<li>Failure notices are transient, so persisting servers never restore them (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1304" rel="noopener noreferrer">#1304</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1298" rel="noopener noreferrer">#1298</a></li>
+<li>Honor Omarchy updates and readable pacman config (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1310" rel="noopener noreferrer">#1310</a>)</li>
+<li>Use signed repository downloads for Arch (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1311" rel="noopener noreferrer">#1311</a>)</li>
+<li>Retry tool downloads through GitHub 5xx outages (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1312" rel="noopener noreferrer">#1312</a>)</li>
+<li>Keep the last result after put.gd quits on Budgie and Hyprland (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1317" rel="noopener noreferrer">#1317</a>)</li>
+<li>Report a failed extension update and tighten staging cleanup (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1320" rel="noopener noreferrer">#1320</a>)</li>
+<li>Act on review-body findings from the Budgie and Hyprland PRs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1321" rel="noopener noreferrer">#1321</a>)</li>
+<li>Collect Proton sessions after Quit with a clipboard keeper (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1323" rel="noopener noreferrer">#1323</a>)</li>
+<li>Wait for output names before offering output capture (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1345" rel="noopener noreferrer">#1345</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1332" rel="noopener noreferrer">#1332</a></li>
+<li>Resolve Shift on Latin-1 symbol shortcuts (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1347" rel="noopener noreferrer">#1347</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/514" rel="noopener noreferrer">#514</a></li>
+<li>Stop a row on a lost guest session, retry unresolved deletes, accept KWin hidden bar (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1352" rel="noopener noreferrer">#1352</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1214" rel="noopener noreferrer">#1214</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1246" rel="noopener noreferrer">#1246</a></li>
+<li>Open one row menu for a real Menu key (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1353" rel="noopener noreferrer">#1353</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/835" rel="noopener noreferrer">#835</a></li>
+<li>Search keeps the keyboard with rows selected; lab recipes drive the refined page (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1403" rel="noopener noreferrer">#1403</a>)</li>
+<li>A detail line drops the kind rather than cut it to a stub (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1404" rel="noopener noreferrer">#1404</a>)</li>
+<li>Extension setup no longer waits 3 s when the Shell does not know the extension (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1424" rel="noopener noreferrer">#1424</a>)</li>
+<li>Address text recognition and QR integration review (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1459" rel="noopener noreferrer">#1459</a>)</li>
+<li>Tighten wrapped redaction and enable generic X11 text capture (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1461" rel="noopener noreferrer">#1461</a>)</li>
+<li>Wait for a starting guest session to show one desktop shell (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1466" rel="noopener noreferrer">#1466</a>)</li>
+<li>Check every operation state step against one table; refuse cancel on finished operations (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1470" rel="noopener noreferrer">#1470</a>)</li>
+<li>An uploaded file whose link did not finish is not a failed upload; one Retry finishes its link (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1494" rel="noopener noreferrer">#1494</a>)</li>
+<li>Initialise HistoryWindow's widget pointers; no glibc allocator policy under a sanitizer (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1497" rel="noopener noreferrer">#1497</a>)</li>
+<li>Drag could leave the button down on a deadline alarm (Python 3.12-3.14); make AimedRelease deterministic (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1499" rel="noopener noreferrer">#1499</a>)</li>
+<li>Stop the frame tap's sink before its source (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1502" rel="noopener noreferrer">#1502</a>)</li>
+<li>Fedora 45 installer and credential button labels (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1506" rel="noopener noreferrer">#1506</a>)</li>
+<li>Use the AppImage on Fedora 45 until it has its own RPM (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1508" rel="noopener noreferrer">#1508</a>)</li>
+<li>Give the pointer back the moment the user moves the mouse (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1520" rel="noopener noreferrer">#1520</a>)</li>
+<li>Pacman asks for a tessdata provider and adds Afrikaans data with put.gd (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1524" rel="noopener noreferrer">#1524</a>)</li>
+<li>No banner in the page from live Chrome frames; lost frames bounded (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1534" rel="noopener noreferrer">#1534</a>)</li>
+<li>A forgotten capture saves nothing; the top proved only where the wheel moves the page (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1540" rel="noopener noreferrer">#1540</a>)</li>
+<li>Failed uploads lists and counts unknown-outcome uploads (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1541" rel="noopener noreferrer">#1541</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1539" rel="noopener noreferrer">#1539</a></li>
+<li>The tracker's hint, small frames and orderings after review (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1543" rel="noopener noreferrer">#1543</a>)</li>
+<li>Hints counted once; a blank stretch under a header; a page's last lines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1544" rel="noopener noreferrer">#1544</a>)</li>
+<li>CodeRabbit on #1536: off and on back to back, Done on the way up, a full disk, spaced paths (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1545" rel="noopener noreferrer">#1545</a>)</li>
+<li>A step whose last frame was skipped keeps its hints with the tracker (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1546" rel="noopener noreferrer">#1546</a>)</li>
+<li>What acceptance on five desktops found in the capture's wiring (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1548" rel="noopener noreferrer">#1548</a>)</li>
+<li>No join at a look-alike, no place found again among look-alikes (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1555" rel="noopener noreferrer">#1555</a>)</li>
+<li>No place found again that a repeat explains, and the result says when the page was found again (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1556" rel="noopener noreferrer">#1556</a>)</li>
+<li>UiControl rescan, legacy empty minisign message, journal size cast (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1568" rel="noopener noreferrer">#1568</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1560" rel="noopener noreferrer">#1560</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1561" rel="noopener noreferrer">#1561</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1564" rel="noopener noreferrer">#1564</a></li>
+<li>Refuse a capture KWin is known to refuse before the selector opens (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1573" rel="noopener noreferrer">#1573</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1571" rel="noopener noreferrer">#1571</a></li>
+<li>Keep an unknown upload unknown when its resend fails (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1574" rel="noopener noreferrer">#1574</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1572" rel="noopener noreferrer">#1572</a></li>
+<li>Retry startup journal recovery after a disk error and show the real error (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1577" rel="noopener noreferrer">#1577</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1576" rel="noopener noreferrer">#1576</a></li>
+<li>Answer a Retry pressed while a finished upload is still finishing with operation_settling instead of operation_busy (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1580" rel="noopener noreferrer">#1580</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1578" rel="noopener noreferrer">#1578</a></li>
+<li>Read the log retention under the lock when rotating files (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1590" rel="noopener noreferrer">#1590</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1587" rel="noopener noreferrer">#1587</a></li>
+<li>Verify a Minisign signature file with CRLF line endings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1592" rel="noopener noreferrer">#1592</a>)</li>
+<li>Say why an installed helper could not start instead of telling the user to reinstall (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1598" rel="noopener noreferrer">#1598</a>)</li>
+<li>Stop waiting deletions when put.gd quits instead of waiting for the server (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1603" rel="noopener noreferrer">#1603</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1602" rel="noopener noreferrer">#1602</a></li>
+<li>Keep a token taken out of a .sxcu address out of the thumbnail URL and error message (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1614" rel="noopener noreferrer">#1614</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1570" rel="noopener noreferrer">#1570</a></li>
+<li>Keep the expanded preview usable when the screen reports no work area (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1626" rel="noopener noreferrer">#1626</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1625" rel="noopener noreferrer">#1625</a></li>
+<li>Quick redact applies after drags, drops stale results and checks terms by the editor's rules (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1633" rel="noopener noreferrer">#1633</a>)</li>
+<li>Quick redact patterns stop within their budget, and name and list terms match only what they say (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1634" rel="noopener noreferrer">#1634</a>)</li>
+<li>A deleted Quick redact suggestion stays skipped when the next run's box moves a little (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1637" rel="noopener noreferrer">#1637</a>)</li>
+<li>Tell the user once when History couldn't save an upload's result, and refuse its Retry until a restart (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1638" rel="noopener noreferrer">#1638</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1579" rel="noopener noreferrer">#1579</a></li>
+<li>Fault harness stops passing runs it should fail (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1640" rel="noopener noreferrer">#1640</a>)</li>
+<li>Refuse the Arch package where its OpenSSL is missing and install the AppImage (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1641" rel="noopener noreferrer">#1641</a>)</li>
+<li>End the drag gesture on a tool switch, refuse Remove suggestions mid-drag, and apply the editor's word and pattern rules in MCP (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1643" rel="noopener noreferrer">#1643</a>)</li>
+<li>Quick redact runs your patterns exactly as typed, and refuses ones that can run for a very long time (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1644" rel="noopener noreferrer">#1644</a>)</li>
+<li>End the drag gesture on every path, answer editor_busy to agent edits mid-drag, and trim as Qt does in MCP (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1646" rel="noopener noreferrer">#1646</a>)</li>
+<li>Quick redact stops a slow pattern by killing its matcher at the deadline, and patterns see each line and each pair of lines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1647" rel="noopener noreferrer">#1647</a>)</li>
+<li>Selection views answer editor_busy during a drag, and a pen drag reads its own stroke (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1648" rel="noopener noreferrer">#1648</a>)</li>
+<li>Quick redact keeps a \C pattern's hits, checks every matcher outcome, and counts only crossing pair hits (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1649" rel="noopener noreferrer">#1649</a>)</li>
+<li>Quick redact no longer skips a pattern over an empty match inside an emoji or after \K (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1650" rel="noopener noreferrer">#1650</a>)</li>
+<li>Let the AppImage job install its packages from the snapshot when mirrors fail (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1653" rel="noopener noreferrer">#1653</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1652" rel="noopener noreferrer">#1652</a></li>
+<li>Retire a lost nightly guest session even when its notification monitor kill failed too (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1655" rel="noopener noreferrer">#1655</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1654" rel="noopener noreferrer">#1654</a></li>
+<li>Quick redact marks each row separately, runs patterns on the text as shown, and never waits long on the account (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1656" rel="noopener noreferrer">#1656</a>)</li>
+<li>Bound the Quick redact drag wait, keep keys out of a drag, and count pattern length as written (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1657" rel="noopener noreferrer">#1657</a>)</li>
+<li>Restore live recording review checks (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1659" rel="noopener noreferrer">#1659</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1651" rel="noopener noreferrer">#1651</a></li>
+<li>Keep the AppImage package install working on the first run after a package script change (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1670" rel="noopener noreferrer">#1670</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1668" rel="noopener noreferrer">#1668</a></li>
+<li>Draw pinned side columns once instead of in every screen (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1672" rel="noopener noreferrer">#1672</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1538" rel="noopener noreferrer">#1538</a></li>
+<li>Let a person release a nightly guest kept for live cleanup once the object is confirmed gone (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1673" rel="noopener noreferrer">#1673</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1660" rel="noopener noreferrer">#1660</a></li>
+<li>Wrap long hover tooltips and keep them at the pointer (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1694" rel="noopener noreferrer">#1694</a>)</li>
+<li>Keep a destination's passed test after Settings closes or it is renamed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1695" rel="noopener noreferrer">#1695</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1692" rel="noopener noreferrer">#1692</a></li>
+<li>Test upload and link records everything it may leave in the bucket and never reports an unclear step as done (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1697" rel="noopener noreferrer">#1697</a>)</li>
+<li>Keep package installs from failing on the dpkg lock after a timed-out attempt (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1703" rel="noopener noreferrer">#1703</a>)</li>
+<li>Keep package installs inside one time budget and check the dpkg locks exactly (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1708" rel="noopener noreferrer">#1708</a>)</li>
+<li>Save Settings through one queue of operations, one request at a time (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1710" rel="noopener noreferrer">#1710</a>)</li>
+<li>Keep long unbroken file names inside the History details pane (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1722" rel="noopener noreferrer">#1722</a>)</li>
+<li>Retire a nightly guest whose fixture cleanup only lost the guest connection (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1723" rel="noopener noreferrer">#1723</a>)</li>
+<li>The update status row grows back to fit its text after Check now (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1726" rel="noopener noreferrer">#1726</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1721" rel="noopener noreferrer">#1721</a></li>
+<li>Stop an older configuration from blocking every action after a save (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1732" rel="noopener noreferrer">#1732</a>)</li>
+<li>Recover a retained nightly guest with no live publication or an exited QEMU through the operator commands (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1736" rel="noopener noreferrer">#1736</a>)</li>
+<li>The popup click check compares the popup and the click in desktop coordinates on labwc and Hyprland (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1738" rel="noopener noreferrer">#1738</a>)</li>
+<li>Proton recovery restarts a dead guest keyring daemon and retries the lend return once (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1739" rel="noopener noreferrer">#1739</a>)</li>
+<li>Stop guest package updates from restarting sshd during a nightly row (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1741" rel="noopener noreferrer">#1741</a>)</li>
+<li>Keep following when a playing video is in the region (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1747" rel="noopener noreferrer">#1747</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1537" rel="noopener noreferrer">#1537</a></li>
+<li>Copy emoji from a region as emoji, not stray symbols (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1751" rel="noopener noreferrer">#1751</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1748" rel="noopener noreferrer">#1748</a></li>
+<li>Show capture, processing and upload stages and clear the error icon (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1755" rel="noopener noreferrer">#1755</a>)</li>
+<li>Say when a file's destination was removed instead of blaming its credentials (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1760" rel="noopener noreferrer">#1760</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1759" rel="noopener noreferrer">#1759</a></li>
+<li>Download the AppImage update from pkg.put.gd before GitHub (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1767" rel="noopener noreferrer">#1767</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1765" rel="noopener noreferrer">#1765</a></li>
+<li>Keep a deletion's History entry while its saved progress still matters (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1769" rel="noopener noreferrer">#1769</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1763" rel="noopener noreferrer">#1763</a></li>
+<li>Let Retry deletion settle a deletion stopped by a destination added back (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1776" rel="noopener noreferrer">#1776</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1772" rel="noopener noreferrer">#1772</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1778" rel="noopener noreferrer">#1778</a></li>
+<li>Stop showing "Settings changed elsewhere" after removing the default destination (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1781" rel="noopener noreferrer">#1781</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1762" rel="noopener noreferrer">#1762</a></li>
+<li>Let a slow B2 upload finish instead of cutting it at the request timeout (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1788" rel="noopener noreferrer">#1788</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1782" rel="noopener noreferrer">#1782</a></li>
+<li>Open a connection setting's help under its own field (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1789" rel="noopener noreferrer">#1789</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1787" rel="noopener noreferrer">#1787</a></li>
+<li>Open the custom endpoint's help without blank space around it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1794" rel="noopener noreferrer">#1794</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1793" rel="noopener noreferrer">#1793</a></li>
+<li>Stop painting a sticky header over page text after the capture finds the page again (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1801" rel="noopener noreferrer">#1801</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1795" rel="noopener noreferrer">#1795</a></li>
+<li>Run every recognition engine on large screens by raising the helper's memory budget (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1809" rel="noopener noreferrer">#1809</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1808" rel="noopener noreferrer">#1808</a></li>
+<li>Stop drawing the region's bottom-edge line into the page as stray dark lines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1813" rel="noopener noreferrer">#1813</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1796" rel="noopener noreferrer">#1796</a></li>
+<li>Use every core for text recognition, up to eight engines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1817" rel="noopener noreferrer">#1817</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1812" rel="noopener noreferrer">#1812</a></li>
+<li>Stop placing frames a table short when a look-alike lies half a screen back (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1821" rel="noopener noreferrer">#1821</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1797" rel="noopener noreferrer">#1797</a></li>
+<li>Scan for emoji while text recognition runs, not before it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1824" rel="noopener noreferrer">#1824</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1815" rel="noopener noreferrer">#1815</a></li>
+<li>Refuse a GNOME builder's desktop lock while no tray host is serving (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1828" rel="noopener noreferrer">#1828</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1825" rel="noopener noreferrer">#1825</a></li>
+<li>Show a "waiting for your decision" notification on every desktop, so a covered sensitive text prompt can be brought back on Ubuntu GNOME (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1831" rel="noopener noreferrer">#1831</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1829" rel="noopener noreferrer">#1829</a></li>
+<li>Keep Quick redact covers off the words next to a match (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1842" rel="noopener noreferrer">#1842</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1838" rel="noopener noreferrer">#1838</a></li>
+<li>Stop painting white over text below a sticky header after a big scroll step (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1843" rel="noopener noreferrer">#1843</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1837" rel="noopener noreferrer">#1837</a></li>
+<li>Cover the whole email address when recognition splits it in its local part (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1851" rel="noopener noreferrer">#1851</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1840" rel="noopener noreferrer">#1840</a></li>
+<li>Cover a wrapped secret's short letter-only tail that closes its quote (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1853" rel="noopener noreferrer">#1853</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1850" rel="noopener noreferrer">#1850</a></li>
+<li>Leave the ordinary words after a whole token outside its Quick redact cover (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1857" rel="noopener noreferrer">#1857</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1839" rel="noopener noreferrer">#1839</a></li>
+<li>Give each column of a Quick redact match its own mark (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1861" rel="noopener noreferrer">#1861</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1846" rel="noopener noreferrer">#1846</a></li>
+<li>Keep a token that ends its line from taking the cards, addresses and keys below it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1863" rel="noopener noreferrer">#1863</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1856" rel="noopener noreferrer">#1856</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1859" rel="noopener noreferrer">#1859</a></li>
+<li>Cover a word joined to an address by a dot recognition dropped (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1864" rel="noopener noreferrer">#1864</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1854" rel="noopener noreferrer">#1854</a></li>
+<li>Redact an unlabelled JWT that recognition reads with a text caret before it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1883" rel="noopener noreferrer">#1883</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1875" rel="noopener noreferrer">#1875</a></li>
+<li>Lock status shows the real last event when other files sit in its history (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1886" rel="noopener noreferrer">#1886</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1885" rel="noopener noreferrer">#1885</a></li>
+<li>Stop Quick redact covering hashes, dates, versions, ISBNs, ZIP codes, placeholders and label cells (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1901" rel="noopener noreferrer">#1901</a>)</li>
+<li>Read a faint line again when Otsu's threshold drops it, so Quick redact sees it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1904" rel="noopener noreferrer">#1904</a>)</li>
+<li>Quick redact covers IPs with one misread character, ID:AKIA keys, padded tails before comments and passwords in a JSON URL's first query parameter (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1916" rel="noopener noreferrer">#1916</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1913" rel="noopener noreferrer">#1913</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1914" rel="noopener noreferrer">#1914</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1915" rel="noopener noreferrer">#1915</a></li>
+<li>Read a long faint line below a 4K window's text, which Otsu counts as ink over the window (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1924" rel="noopener noreferrer">#1924</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1912" rel="noopener noreferrer">#1912</a></li>
+<li>Lock release refuses while a test cover player or orphaned lab Xvfb runs, and the cover ends with its driver (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1927" rel="noopener noreferrer">#1927</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1925" rel="noopener noreferrer">#1925</a></li>
+<li>Stop flagging chart screenshots as holding an email address (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1932" rel="noopener noreferrer">#1932</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1930" rel="noopener noreferrer">#1930</a></li>
+<li>Host-input test no longer crashes at exit on a leftover accept thread (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1936" rel="noopener noreferrer">#1936</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1935" rel="noopener noreferrer">#1935</a></li>
+<li>Stop the cleanup check from blaming another session's confined putgd-ocr (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1944" rel="noopener noreferrer">#1944</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1938" rel="noopener noreferrer">#1938</a></li>
+<li>Weekly stress lane holds k72's quiet lease for its whole run (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1950" rel="noopener noreferrer">#1950</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1947" rel="noopener noreferrer">#1947</a></li>
+<li>Quick redact covers passwords in flags, labels and diffs, more token formats, 2FA secrets and QR codes holding them (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1952" rel="noopener noreferrer">#1952</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1941" rel="noopener noreferrer">#1941</a></li>
+<li>Stop covering public hashes, IDs, signatures and bar noise as keys (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1954" rel="noopener noreferrer">#1954</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1940" rel="noopener noreferrer">#1940</a></li>
+<li>Find misread and accented email addresses, and stop taking systemd units, image names, git remotes, handles and message IDs as emails (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1956" rel="noopener noreferrer">#1956</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1942" rel="noopener noreferrer">#1942</a></li>
+<li>Quick redact finds cards next to other numbers and stops joining table columns into phone and card numbers (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1957" rel="noopener noreferrer">#1957</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1939" rel="noopener noreferrer">#1939</a></li>
+<li>A file name in another pane no longer makes a hex run a digest (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1958" rel="noopener noreferrer">#1958</a>)</li>
+<li>Quick redact covers passwords in curly quotes and curl's quoted password after the user (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1969" rel="noopener noreferrer">#1969</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1964" rel="noopener noreferrer">#1964</a></li>
+<li>Market tabs, drive models and video titles no longer prompt for a key (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1973" rel="noopener noreferrer">#1973</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1971" rel="noopener noreferrer">#1971</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1972" rel="noopener noreferrer">#1972</a></li>
+<li>Everyday websites raise fewer false prompts (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1976" rel="noopener noreferrer">#1976</a>)</li>
+<li>Lab scratch stays off the builders' RAM-backed /tmp, and the nightly warns when a host keeps a row from running two days running (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1979" rel="noopener noreferrer">#1979</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1978" rel="noopener noreferrer">#1978</a></li>
+<li>Retrying an old batch deletion leaves files a newer deletion took over (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1982" rel="noopener noreferrer">#1982</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1773" rel="noopener noreferrer">#1773</a></li>
+</ul>
+</div>
+</details>
+<section class="changelog-group">
+<h4>Packaging and releases</h4>
+<ul>
+<li>Retry the Ubuntu snapshot download and restore its cache key (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1235" rel="noopener noreferrer">#1235</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1233" rel="noopener noreferrer">#1233</a></li>
+<li>Add Arch pacman packages and signed channel repositories (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1280" rel="noopener noreferrer">#1280</a>)</li>
+<li>Package isolated OCR helper and pinned AppImage engines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1438" rel="noopener noreferrer">#1438</a>)</li>
+<li>Build a Fedora 45 RPM (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1509" rel="noopener noreferrer">#1509</a>)</li>
+<li>Nightly retention fails while Fedora 45 has no stable repository (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1523" rel="noopener noreferrer">#1523</a>)</li>
+<li>Start the promotion changelog at the last stable release instead of the first commit (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2004" rel="noopener noreferrer">#2004</a>)</li>
+<li>Let the stable audit accept one reviewed Bun advisory until it expires, so GHSA-p268-p2w7-qr8x no longer blocks 26.1124 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2006" rel="noopener noreferrer">#2006</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure">
+<summary>Other changes (73)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li>deps: bump renovatebot/github-action from 46.3.10 to 46.3.12 in the github-actions group across 1 directory (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1148" rel="noopener noreferrer">#1148</a>)</li>
+<li>changelog: v26.1105.3906 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1217" rel="noopener noreferrer">#1217</a>)</li>
+<li>refactor(src): fix backwards includes and add a layering check (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1225" rel="noopener noreferrer">#1225</a>)</li>
+<li>chore(docs): check the docs tree in CI and update code references (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1227" rel="noopener noreferrer">#1227</a>)</li>
+<li>refactor(cmake): split the root CMakeLists into included files (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1231" rel="noopener noreferrer">#1231</a>)</li>
+<li>deps: keep the Proton helper's ky and TypeScript on the upstream SDK's majors (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1244" rel="noopener noreferrer">#1244</a>)</li>
+<li>deps: AWS SDK for C++ 1.11.921 and LayerShellQt 6.8.2 (acceptance candidate) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1245" rel="noopener noreferrer">#1245</a>)</li>
+<li>deps: Update aws/aws-sdk-cpp to v1.11.924 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1247" rel="noopener noreferrer">#1247</a>)</li>
+<li>deps: Update SBOM scanners (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1248" rel="noopener noreferrer">#1248</a>)</li>
+<li>deps: Update FFmpeg/FFmpeg to v9 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1249" rel="noopener noreferrer">#1249</a>)</li>
+<li>Linux-only cleanup (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1255" rel="noopener noreferrer">#1255</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1097" rel="noopener noreferrer">#1097</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1141" rel="noopener noreferrer">#1141</a></li>
+<li>Include multipart policy and shared headers in S3 build identity (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1256" rel="noopener noreferrer">#1256</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1232" rel="noopener noreferrer">#1232</a></li>
+<li>Expose current shortcut recording status to accessibility (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1257" rel="noopener noreferrer">#1257</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/862" rel="noopener noreferrer">#862</a></li>
+<li>Pin historical Flatpak manifest link before packaging removal (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1258" rel="noopener noreferrer">#1258</a>)</li>
+<li>Remove retired Flatpak update reason from current docs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1259" rel="noopener noreferrer">#1259</a>)</li>
+<li>refactor(x11): emit escapePressed outside the press condition (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1273" rel="noopener noreferrer">#1273</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1198" rel="noopener noreferrer">#1198</a></li>
+<li>Record a window on KDE and GNOME Wayland without the portal chooser (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1282" rel="noopener noreferrer">#1282</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1278" rel="noopener noreferrer">#1278</a></li>
+<li>Add expiring S3 links and renew S3/B2 links from History (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1366" rel="noopener noreferrer">#1366</a>)</li>
+<li>Document S3 presigned links and S3/B2 History renewal (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1367" rel="noopener noreferrer">#1367</a>)</li>
+<li>Editor: step numbers, pen, ellipse, line, pixelate and Copy image (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1369" rel="noopener noreferrer">#1369</a>)</li>
+<li>Sanitize editor redactions before view scaling (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1378" rel="noopener noreferrer">#1378</a>)</li>
+<li>Keep X11 cursor warm-up from starting accessibility on Qt 6.11 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1380" rel="noopener noreferrer">#1380</a>)</li>
+<li>Refuse Budgie screenshots behind lock surfaces (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1385" rel="noopener noreferrer">#1385</a>)</li>
+<li>Clear selector cursors before Wayland capture teardown (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1386" rel="noopener noreferrer">#1386</a>)</li>
+<li>Capture delay in Settings, optional for shortcuts, and for Capture region &amp; edit (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1410" rel="noopener noreferrer">#1410</a>)</li>
+<li>Call put.gd's global capture keys hotkeys (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1412" rel="noopener noreferrer">#1412</a>)</li>
+<li>Cut the scroll capture tests to what a wrong result would hide (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1420" rel="noopener noreferrer">#1420</a>)</li>
+<li>Cut GUI tests to the guards that catch silent, costly failures (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1421" rel="noopener noreferrer">#1421</a>)</li>
+<li>Cut desktop adapter, capture, tray and Python/JS tests to the keep bar (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1423" rel="noopener noreferrer">#1423</a>)</li>
+<li>Restore eight GUI guards and nightly-only theme contrast checks (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1426" rel="noopener noreferrer">#1426</a>)</li>
+<li>Record that text recognition and QR codes are approved (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1429" rel="noopener noreferrer">#1429</a>)</li>
+<li>putgd-ocr: the text recognition engine, confinement and speed (#1428 item 3) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1431" rel="noopener noreferrer">#1431</a>)</li>
+<li>Text recognition contract: protocol, job class, resident service, session methods (#1428 item 2) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1432" rel="noopener noreferrer">#1432</a>)</li>
+<li>Copy text and read QR codes from a capture (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1439" rel="noopener noreferrer">#1439</a>)</li>
+<li>Copy text from every source, with Cinnamon and KDE region paths (#1428 item 4a, first-light slices of 4b) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1440" rel="noopener noreferrer">#1440</a>)</li>
+<li>Editor Copy text, Quick redact, History's Copy text and Show QR code (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1441" rel="noopener noreferrer">#1441</a>)</li>
+<li>Copy text on every desktop: command band, tray, Settings, GNOME 23, Budgie, Hyprland (#1428 item 4b) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1442" rel="noopener noreferrer">#1442</a>)</li>
+<li>putgd-ocr: review fixes and the method on the real captures (#1428 item 3) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1452" rel="noopener noreferrer">#1452</a>)</li>
+<li>putgd-ocr: whole screens read panel by panel (#1428 item 3) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1458" rel="noopener noreferrer">#1458</a>)</li>
+<li>Fix Landlock checklist launch and force no-gap corpus bands (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1460" rel="noopener noreferrer">#1460</a>)</li>
+<li>putgd-ocr: dense blocks in parallel, LSTM-only model images, code reader findings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1462" rel="noopener noreferrer">#1462</a>)</li>
+<li>Quick redact: find keys and tokens as recognition really returns them (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1463" rel="noopener noreferrer">#1463</a>)</li>
+<li>Quick redact: cover the 14 px GitHub fixture on the final candidate (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1465" rel="noopener noreferrer">#1465</a>)</li>
+<li>Avoid null JSON inserts when reading retained state (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1469" rel="noopener noreferrer">#1469</a>)</li>
+<li>Plasma reads only the outputs a region touches; one capture sequence for Budgie and Hyprland (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1471" rel="noopener noreferrer">#1471</a>)</li>
+<li>X11 region picker: one phase for its lifecycle, one owner for its grabs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1473" rel="noopener noreferrer">#1473</a>)</li>
+<li>Share B2 and HTTP worker exchange and stdio (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1475" rel="noopener noreferrer">#1475</a>)</li>
+<li>refactor(tray): one Activity value for the tooltip, colour and ring (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1476" rel="noopener noreferrer">#1476</a>)</li>
+<li>refactor(ui): one staging-directory check for the editor and image jobs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1477" rel="noopener noreferrer">#1477</a>)</li>
+<li>Assert surviving clipboard content during batch deletion (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1479" rel="noopener noreferrer">#1479</a>)</li>
+<li>Share private Wayland event pumping and blocked-write retries (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1481" rel="noopener noreferrer">#1481</a>)</li>
+<li>Share copied process, labwc, XInput and VA-API helpers (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1482" rel="noopener noreferrer">#1482</a>)</li>
+<li>Follow-up for issue 1455: preserve empty History details (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1483" rel="noopener noreferrer">#1483</a>)</li>
+<li>chore: remove dead code and compile per-call regular expressions once (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1490" rel="noopener noreferrer">#1490</a>)</li>
+<li>chore: iterate const containers in range-for loops (clazy range-loop-detach) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1491" rel="noopener noreferrer">#1491</a>)</li>
+<li>chore: numeric theme colours and lazy resident start-up strings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1493" rel="noopener noreferrer">#1493</a>)</li>
+<li>chore: finish #1456's dead code (review timeline transport) and unused warnings (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1498" rel="noopener noreferrer">#1498</a>)</li>
+<li>Hyprland: an early press at a wrong position starts no drag (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1500" rel="noopener noreferrer">#1500</a>)</li>
+<li>chore: iterate const containers in the remaining range-for loops (clazy range-loop-detach) (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1501" rel="noopener noreferrer">#1501</a>)</li>
+<li>Verify native relink and P6 for Proton helper 34dda9fa (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1503" rel="noopener noreferrer">#1503</a>)</li>
+<li>tools(lab): seeded action-sequence and crash-recovery fuzzer for a sanitizer resident (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1562" rel="noopener noreferrer">#1562</a>)</li>
+<li>Settings never sends aws-global for a non-Amazon S3 endpoint (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1714" rel="noopener noreferrer">#1714</a>)</li>
+<li>A reorder put back after a conflict or refusal goes back to the order already saved (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1715" rel="noopener noreferrer">#1715</a>)</li>
+<li>A destination order kept in a checkpoint is never restored (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1717" rel="noopener noreferrer">#1717</a>)</li>
+<li>Desktop lock release refuses a removed putgd package, and acquire says when none is installed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1873" rel="noopener noreferrer">#1873</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1870" rel="noopener noreferrer">#1870</a></li>
+<li>Lock docs say to leave the putgd package as acquire found it (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1874" rel="noopener noreferrer">#1874</a>)</li>
+<li>perf(editor): keep Quick redact's key matching fast on long and hostile lines (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1902" rel="noopener noreferrer">#1902</a>)</li>
+<li>The desktop_lock run renewal test passes on builders that have put.gd installed (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1923" rel="noopener noreferrer">#1923</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1922" rel="noopener noreferrer">#1922</a></li>
+<li>perf(ocr): finish a dense 4K text check faster than before #1920, with every second read inside one budget (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1933" rel="noopener noreferrer">#1933</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1929" rel="noopener noreferrer">#1929</a></li>
+<li>tools: pushes run the pinned gitleaks over their new commits and refuse a finding (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1960" rel="noopener noreferrer">#1960</a>)</li>
+<li>History's Copy text and the Copy text action withhold a secret QR code when an agent asks for them (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1966" rel="noopener noreferrer">#1966</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1962" rel="noopener noreferrer">#1962</a></li>
+<li>Quick redact covers a connection string's password that holds an @ (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1967" rel="noopener noreferrer">#1967</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1965" rel="noopener noreferrer">#1965</a></li>
+<li>changelog: next stable release (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2008" rel="noopener noreferrer">#2008</a>)</li>
+</ul>
+</div>
+</details>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development</summary>
+<div class="changelog-disclosure-body">
+<p>Also 235 documentation, lab and test changes: <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1215" rel="noopener noreferrer">#1215</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1218" rel="noopener noreferrer">#1218</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1221" rel="noopener noreferrer">#1221</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1223" rel="noopener noreferrer">#1223</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1228" rel="noopener noreferrer">#1228</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1229" rel="noopener noreferrer">#1229</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1234" rel="noopener noreferrer">#1234</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1239" rel="noopener noreferrer">#1239</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1240" rel="noopener noreferrer">#1240</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1242" rel="noopener noreferrer">#1242</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1251" rel="noopener noreferrer">#1251</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1261" rel="noopener noreferrer">#1261</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1265" rel="noopener noreferrer">#1265</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1266" rel="noopener noreferrer">#1266</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1270" rel="noopener noreferrer">#1270</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1271" rel="noopener noreferrer">#1271</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1272" rel="noopener noreferrer">#1272</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1274" rel="noopener noreferrer">#1274</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1277" rel="noopener noreferrer">#1277</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1281" rel="noopener noreferrer">#1281</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1286" rel="noopener noreferrer">#1286</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1288" rel="noopener noreferrer">#1288</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1292" rel="noopener noreferrer">#1292</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1297" rel="noopener noreferrer">#1297</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1302" rel="noopener noreferrer">#1302</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1313" rel="noopener noreferrer">#1313</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1316" rel="noopener noreferrer">#1316</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1319" rel="noopener noreferrer">#1319</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1322" rel="noopener noreferrer">#1322</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1324" rel="noopener noreferrer">#1324</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1325" rel="noopener noreferrer">#1325</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1326" rel="noopener noreferrer">#1326</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1327" rel="noopener noreferrer">#1327</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1328" rel="noopener noreferrer">#1328</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1329" rel="noopener noreferrer">#1329</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1330" rel="noopener noreferrer">#1330</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1331" rel="noopener noreferrer">#1331</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1333" rel="noopener noreferrer">#1333</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1334" rel="noopener noreferrer">#1334</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1335" rel="noopener noreferrer">#1335</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1336" rel="noopener noreferrer">#1336</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1337" rel="noopener noreferrer">#1337</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1338" rel="noopener noreferrer">#1338</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1339" rel="noopener noreferrer">#1339</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1340" rel="noopener noreferrer">#1340</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1341" rel="noopener noreferrer">#1341</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1342" rel="noopener noreferrer">#1342</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1343" rel="noopener noreferrer">#1343</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1344" rel="noopener noreferrer">#1344</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1348" rel="noopener noreferrer">#1348</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1349" rel="noopener noreferrer">#1349</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1350" rel="noopener noreferrer">#1350</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1351" rel="noopener noreferrer">#1351</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1355" rel="noopener noreferrer">#1355</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1357" rel="noopener noreferrer">#1357</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1358" rel="noopener noreferrer">#1358</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1360" rel="noopener noreferrer">#1360</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1370" rel="noopener noreferrer">#1370</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1373" rel="noopener noreferrer">#1373</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1374" rel="noopener noreferrer">#1374</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1375" rel="noopener noreferrer">#1375</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1382" rel="noopener noreferrer">#1382</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1387" rel="noopener noreferrer">#1387</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1388" rel="noopener noreferrer">#1388</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1389" rel="noopener noreferrer">#1389</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1390" rel="noopener noreferrer">#1390</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1391" rel="noopener noreferrer">#1391</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1392" rel="noopener noreferrer">#1392</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1395" rel="noopener noreferrer">#1395</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1397" rel="noopener noreferrer">#1397</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1401" rel="noopener noreferrer">#1401</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1405" rel="noopener noreferrer">#1405</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1408" rel="noopener noreferrer">#1408</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1411" rel="noopener noreferrer">#1411</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1413" rel="noopener noreferrer">#1413</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1415" rel="noopener noreferrer">#1415</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1422" rel="noopener noreferrer">#1422</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1425" rel="noopener noreferrer">#1425</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1427" rel="noopener noreferrer">#1427</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1430" rel="noopener noreferrer">#1430</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1453" rel="noopener noreferrer">#1453</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1454" rel="noopener noreferrer">#1454</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1464" rel="noopener noreferrer">#1464</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1467" rel="noopener noreferrer">#1467</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1478" rel="noopener noreferrer">#1478</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1480" rel="noopener noreferrer">#1480</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1485" rel="noopener noreferrer">#1485</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1486" rel="noopener noreferrer">#1486</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1488" rel="noopener noreferrer">#1488</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1489" rel="noopener noreferrer">#1489</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1492" rel="noopener noreferrer">#1492</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1495" rel="noopener noreferrer">#1495</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1505" rel="noopener noreferrer">#1505</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1507" rel="noopener noreferrer">#1507</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1510" rel="noopener noreferrer">#1510</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1511" rel="noopener noreferrer">#1511</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1513" rel="noopener noreferrer">#1513</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1521" rel="noopener noreferrer">#1521</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1526" rel="noopener noreferrer">#1526</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1530" rel="noopener noreferrer">#1530</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1533" rel="noopener noreferrer">#1533</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1542" rel="noopener noreferrer">#1542</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1563" rel="noopener noreferrer">#1563</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1565" rel="noopener noreferrer">#1565</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1566" rel="noopener noreferrer">#1566</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1567" rel="noopener noreferrer">#1567</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1569" rel="noopener noreferrer">#1569</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1575" rel="noopener noreferrer">#1575</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1585" rel="noopener noreferrer">#1585</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1586" rel="noopener noreferrer">#1586</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1588" rel="noopener noreferrer">#1588</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1593" rel="noopener noreferrer">#1593</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1594" rel="noopener noreferrer">#1594</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1596" rel="noopener noreferrer">#1596</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1597" rel="noopener noreferrer">#1597</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1599" rel="noopener noreferrer">#1599</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1600" rel="noopener noreferrer">#1600</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1605" rel="noopener noreferrer">#1605</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1606" rel="noopener noreferrer">#1606</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1607" rel="noopener noreferrer">#1607</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1608" rel="noopener noreferrer">#1608</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1611" rel="noopener noreferrer">#1611</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1612" rel="noopener noreferrer">#1612</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1615" rel="noopener noreferrer">#1615</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1622" rel="noopener noreferrer">#1622</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1628" rel="noopener noreferrer">#1628</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1629" rel="noopener noreferrer">#1629</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1632" rel="noopener noreferrer">#1632</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1636" rel="noopener noreferrer">#1636</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1639" rel="noopener noreferrer">#1639</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1645" rel="noopener noreferrer">#1645</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1658" rel="noopener noreferrer">#1658</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1664" rel="noopener noreferrer">#1664</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1665" rel="noopener noreferrer">#1665</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1667" rel="noopener noreferrer">#1667</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1669" rel="noopener noreferrer">#1669</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1671" rel="noopener noreferrer">#1671</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1674" rel="noopener noreferrer">#1674</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1683" rel="noopener noreferrer">#1683</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1687" rel="noopener noreferrer">#1687</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1693" rel="noopener noreferrer">#1693</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1696" rel="noopener noreferrer">#1696</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1698" rel="noopener noreferrer">#1698</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1700" rel="noopener noreferrer">#1700</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1705" rel="noopener noreferrer">#1705</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1707" rel="noopener noreferrer">#1707</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1709" rel="noopener noreferrer">#1709</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1711" rel="noopener noreferrer">#1711</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1719" rel="noopener noreferrer">#1719</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1720" rel="noopener noreferrer">#1720</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1724" rel="noopener noreferrer">#1724</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1725" rel="noopener noreferrer">#1725</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1727" rel="noopener noreferrer">#1727</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1728" rel="noopener noreferrer">#1728</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1730" rel="noopener noreferrer">#1730</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1733" rel="noopener noreferrer">#1733</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1734" rel="noopener noreferrer">#1734</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1737" rel="noopener noreferrer">#1737</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1740" rel="noopener noreferrer">#1740</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1742" rel="noopener noreferrer">#1742</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1744" rel="noopener noreferrer">#1744</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1745" rel="noopener noreferrer">#1745</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1746" rel="noopener noreferrer">#1746</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1749" rel="noopener noreferrer">#1749</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1750" rel="noopener noreferrer">#1750</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1752" rel="noopener noreferrer">#1752</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1754" rel="noopener noreferrer">#1754</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1757" rel="noopener noreferrer">#1757</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1761" rel="noopener noreferrer">#1761</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1768" rel="noopener noreferrer">#1768</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1770" rel="noopener noreferrer">#1770</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1775" rel="noopener noreferrer">#1775</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1777" rel="noopener noreferrer">#1777</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1780" rel="noopener noreferrer">#1780</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1784" rel="noopener noreferrer">#1784</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1785" rel="noopener noreferrer">#1785</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1790" rel="noopener noreferrer">#1790</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1799" rel="noopener noreferrer">#1799</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1800" rel="noopener noreferrer">#1800</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1802" rel="noopener noreferrer">#1802</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1803" rel="noopener noreferrer">#1803</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1807" rel="noopener noreferrer">#1807</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1810" rel="noopener noreferrer">#1810</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1814" rel="noopener noreferrer">#1814</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1818" rel="noopener noreferrer">#1818</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1819" rel="noopener noreferrer">#1819</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1822" rel="noopener noreferrer">#1822</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1830" rel="noopener noreferrer">#1830</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1833" rel="noopener noreferrer">#1833</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1834" rel="noopener noreferrer">#1834</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1835" rel="noopener noreferrer">#1835</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1836" rel="noopener noreferrer">#1836</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1841" rel="noopener noreferrer">#1841</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1844" rel="noopener noreferrer">#1844</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1848" rel="noopener noreferrer">#1848</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1852" rel="noopener noreferrer">#1852</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1855" rel="noopener noreferrer">#1855</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1858" rel="noopener noreferrer">#1858</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1860" rel="noopener noreferrer">#1860</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1862" rel="noopener noreferrer">#1862</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1867" rel="noopener noreferrer">#1867</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1868" rel="noopener noreferrer">#1868</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1869" rel="noopener noreferrer">#1869</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1876" rel="noopener noreferrer">#1876</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1877" rel="noopener noreferrer">#1877</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1878" rel="noopener noreferrer">#1878</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1880" rel="noopener noreferrer">#1880</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1882" rel="noopener noreferrer">#1882</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1884" rel="noopener noreferrer">#1884</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1900" rel="noopener noreferrer">#1900</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1905" rel="noopener noreferrer">#1905</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1906" rel="noopener noreferrer">#1906</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1908" rel="noopener noreferrer">#1908</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1910" rel="noopener noreferrer">#1910</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1918" rel="noopener noreferrer">#1918</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1921" rel="noopener noreferrer">#1921</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1926" rel="noopener noreferrer">#1926</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1928" rel="noopener noreferrer">#1928</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1934" rel="noopener noreferrer">#1934</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1945" rel="noopener noreferrer">#1945</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1946" rel="noopener noreferrer">#1946</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1949" rel="noopener noreferrer">#1949</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1951" rel="noopener noreferrer">#1951</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1953" rel="noopener noreferrer">#1953</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1955" rel="noopener noreferrer">#1955</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1961" rel="noopener noreferrer">#1961</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1963" rel="noopener noreferrer">#1963</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1968" rel="noopener noreferrer">#1968</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1970" rel="noopener noreferrer">#1970</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1974" rel="noopener noreferrer">#1974</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1977" rel="noopener noreferrer">#1977</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1980" rel="noopener noreferrer">#1980</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/1983" rel="noopener noreferrer">#1983</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2001" rel="noopener noreferrer">#2001</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2007" rel="noopener noreferrer">#2007</a>.</p>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1105.3906" aria-labelledby="title-v26.1105.3906">
+  <header class="release-meta">
+    <h3 id="title-v26.1105.3906"><a href="/changelog#v26.1105.3906" aria-label="Permalink to v26.1105.3906">26.1105.3906</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-stable">Stable</span></p>
+    <p class="release-date"><time datetime="2026-11-05">5 Nov 2026</time></p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1105.3906">Downloads &amp; checksums →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group changelog-group-intro">
+<p>The first stable release of put.gd for Linux: screenshots and screen recordings that upload to your own storage and leave a shareable link on your clipboard.</p>
+</section>
+<section class="changelog-group changelog-group-critical">
+<h4>Known limitations</h4>
+<ul>
+<li><strong>Monitors:</strong> capture across monitors with different scaling, rotated monitors and unplugging a monitor mid-capture haven't been tested on real hardware.</li>
+<li><strong>KDE Plasma on X11:</strong> tested less than Plasma on Wayland.</li>
+<li><strong>Software stores:</strong> installing through a graphical software store isn't tested. Use the installer, <code>apt</code> or <code>dnf</code>.</li>
+<li><strong>Right-click upload:</strong> in Thunar it's under Send To. With the AppImage, Files and Caja list it under Scripts.</li>
+<li><strong>Cinnamon tray:</strong> the tray icon can show a placeholder image for a few seconds after put.gd starts. It recovers by itself.</li>
+<li><strong>GNOME 50:</strong> needs the put.gd Shell extension. After installing a DEB or RPM, log out and back in, then enable it. The AppImage needs the matching extension installed separately; see the <a href="https://github.com/patrick-hudson/put.gd-desktop/blob/v26.1105.3906/docs/desktops/gnome.md" rel="noopener noreferrer">GNOME desktop notes</a>.</li>
+<li><strong>Fedora recording:</strong> needs extra encoder packages. See the <a href="https://github.com/patrick-hudson/put.gd-desktop/blob/v26.1105.3906/docs/recording.md" rel="noopener noreferrer">recording guide</a>.</li>
+</ul>
+</section>
+<details class="changelog-disclosure">
+<summary>Added (15)</summary>
+<div class="changelog-disclosure-body">
+<ul>
+<li><strong>Capture:</strong> a region, the active window or the whole desktop, from the main window, the tray menu or a keyboard shortcut you can change.</li>
+<li><strong>Region selection:</strong> the desktop stays live while you drag. A setting freezes the screen first if you prefer.</li>
+<li><strong>Image editor:</strong> crop, add arrows and text, and redact private details. Nothing uploads until you choose Upload.</li>
+<li><strong>Screen recording:</strong> record a region, with pause and resume, then trim it and add timed blur or solid covers. Export MP4 or WebM with system audio, or a silent GIF or animated WebP.</li>
+<li><strong>Storage:</strong> Amazon S3, Cloudflare R2 and other S3-compatible services, plus Backblaze B2. Large files upload in parts and several uploads can run at once, with live progress.</li>
+<li><strong>Proton Drive (experimental):</strong> save privately or share through Proton Drive. This is a third-party integration, and its links open a share page rather than the image itself.</li>
+<li><strong>File managers:</strong> right-click files or folders and choose Upload with put.gd.</li>
+<li><strong>History:</strong> search past captures in a list or gallery, copy a link again, or reopen a saved image to edit it.</li>
+<li><strong>Appearance:</strong> System, Dark and Light themes.</li>
+<li><strong>Credentials:</strong> saved in your system keychain. The configuration file only stores references to them.</li>
+<li><strong>Install:</strong> a one-line installer that verifies its download, with DEB packages for Ubuntu 24.04, Linux Mint 22, Ubuntu and Kubuntu 26.04 and Debian 13, an RPM for Fedora 44, and an AppImage for Aurora and other distributions with glibc 2.39 or newer.</li>
+<li><strong>Updates:</strong> a daily check. DEB and RPM installs update from the signed repository at pkg.put.gd, and AppImage updates are offered in the app.</li>
+<li><strong>Desktops:</strong> Cinnamon on X11, GNOME 50 on Wayland, and KDE Plasma on Wayland or X11.</li>
+<li><strong>Scripting and agents:</strong> <code>putgd-cli</code> controls the running app, and an optional MCP helper gives agents capture, editing, recording, uploads and History.</li>
+<li><strong>Troubleshooting:</strong> persistent logs, crash records, and a diagnostics package you can save locally or upload to one of your destinations.</li>
+</ul>
+</div>
+</details>
+<section class="changelog-group">
+<h4>Changed</h4>
+<p>For anyone moving from the nightly builds:</p>
+<ul>
+<li>Versions are now calendar based: <code>YY.MDD.N</code>.</li>
+<li>put.gd now uses less memory while idle, and its region picker opens faster on Cinnamon, GNOME and KDE.</li>
+<li>The AppImage now bundles Qt 6.12.</li>
+</ul>
+</section>
+  </div>
+</article>
+  </section>
+  <span id="nightly" class="channel-anchor channel-anchor-nightly" aria-hidden="true"></span>
+  <section class="channel-panel nightly-panel" id="nightly-builds" aria-labelledby="nightly-title">
+<div class="channel-banner channel-banner-nightly">
+  <div class="channel-banner-head">
+    <h2 id="nightly-title">Nightly builds</h2>
+    <span class="channel-badge channel-badge-nightly">Early access · may have rough edges</span>
+  </div>
+  <p class="channel-banner-meta">Latest Nightly: <span class="channel-ver">26.1206.8135-nightly</span> · <time datetime="2026-12-06">6 Dec 2026</time></p>
+  <p class="channel-banner-delta">5 Nightly builds published since Stable 26.1201.7501.</p>
+  <p class="channel-banner-actions">
+    <a class="btn" href="https://app.put.gd/dl/nightly/appimage">Download Nightly AppImage</a>
+    <a class="btn-quiet" href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1201.7501...v26.1206.8135-nightly">Compare Stable and Nightly on GitHub →</a>
+  </p>
+</div>
+<article class="changelog-release" id="v26.1206.8135-nightly" aria-labelledby="title-v26.1206.8135-nightly">
+  <header class="release-meta">
+    <h3 id="title-v26.1206.8135-nightly"><a href="/changelog#v26.1206.8135-nightly" aria-label="Permalink to v26.1206.8135-nightly">26.1206.8135-nightly</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-nightly">Nightly</span> <span class="channel-badge channel-badge-latest">Latest</span></p>
+    <p class="release-date"><time datetime="2026-12-06">6 Dec 2026</time> · 2 entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1206.8135-nightly">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1206.8133-nightly...v26.1206.8135-nightly" aria-label="Compare 26.1206.8133-nightly and 26.1206.8135-nightly on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Fixes</h4>
+<ul>
+<li>Bind Omarchy live admission to the omarchy-hyprland-20261206 golden (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2354" rel="noopener noreferrer">#2354</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development (1)</summary>
+<div class="changelog-disclosure-body">
+<h5>Documentation</h5>
+<ul>
+<li>Document the omarchy-hyprland-20261206 VM golden (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2355" rel="noopener noreferrer">#2355</a>)</li>
+</ul>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1206.8133-nightly" aria-labelledby="title-v26.1206.8133-nightly">
+  <header class="release-meta">
+    <h3 id="title-v26.1206.8133-nightly"><a href="/changelog#v26.1206.8133-nightly" aria-label="Permalink to v26.1206.8133-nightly">26.1206.8133-nightly</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-nightly">Nightly</span></p>
+    <p class="release-date"><time datetime="2026-12-06">6 Dec 2026</time> · 2 entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1206.8133-nightly">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1206.8131-nightly...v26.1206.8133-nightly" aria-label="Compare 26.1206.8131-nightly and 26.1206.8133-nightly on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Features</h4>
+<ul>
+<li>Wire built-in Google Drive OAuth client into package builds (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2352" rel="noopener noreferrer">#2352</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development (1)</summary>
+<div class="changelog-disclosure-body">
+<h5>Documentation</h5>
+<ul>
+<li>Document built-in Google Drive OAuth env vars and CI secrets (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2353" rel="noopener noreferrer">#2353</a>)</li>
+</ul>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1206.8131-nightly" aria-labelledby="title-v26.1206.8131-nightly">
+  <header class="release-meta">
+    <h3 id="title-v26.1206.8131-nightly"><a href="/changelog#v26.1206.8131-nightly" aria-label="Permalink to v26.1206.8131-nightly">26.1206.8131-nightly</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-nightly">Nightly</span></p>
+    <p class="release-date"><time datetime="2026-12-06">6 Dec 2026</time> · 9 entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1206.8131-nightly">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1205.8122-nightly...v26.1206.8131-nightly" aria-label="Compare 26.1205.8122-nightly and 26.1206.8131-nightly on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Features</h4>
+<ul>
+<li>Consolidate system tray menu into depth-1 submenus (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2343" rel="noopener noreferrer">#2343</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2342" rel="noopener noreferrer">#2342</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Uploads</h4>
+<ul>
+<li>Add Google Cloud Storage destination (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2340" rel="noopener noreferrer">#2340</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2339" rel="noopener noreferrer">#2339</a></li>
+<li>Add Google Drive destination (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2347" rel="noopener noreferrer">#2347</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2346" rel="noopener noreferrer">#2346</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Fixes</h4>
+<ul>
+<li>Harden sign-out/refresh coordination and re-added destination History actions (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2350" rel="noopener noreferrer">#2350</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2349" rel="noopener noreferrer">#2349</a></li>
+</ul>
+</section>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development (5)</summary>
+<div class="changelog-disclosure-body">
+<h5>Documentation</h5>
+<ul>
+<li>Document Google Cloud Storage destination (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2341" rel="noopener noreferrer">#2341</a>)</li>
+<li>Document consolidated depth-1 system tray menu (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2344" rel="noopener noreferrer">#2344</a>)</li>
+<li>Document Google Cloud Storage across README and docs (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2345" rel="noopener noreferrer">#2345</a>)</li>
+<li>Document Google Drive destination (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2348" rel="noopener noreferrer">#2348</a>)</li>
+<li>Document sign-out/refresh coordination and re-added History resolution (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2351" rel="noopener noreferrer">#2351</a>)</li>
+</ul>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1205.8122-nightly" aria-labelledby="title-v26.1205.8122-nightly">
+  <header class="release-meta">
+    <h3 id="title-v26.1205.8122-nightly"><a href="/changelog#v26.1205.8122-nightly" aria-label="Permalink to v26.1205.8122-nightly">26.1205.8122-nightly</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-nightly">Nightly</span></p>
+    <p class="release-date"><time datetime="2026-12-05">5 Dec 2026</time> · 4 entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1205.8122-nightly">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1204.8118-nightly...v26.1205.8122-nightly" aria-label="Compare 26.1204.8118-nightly and 26.1205.8122-nightly on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Fixes</h4>
+<ul>
+<li>Stop Quick redact photo-noise key runs and KPI-metric phone false alarms (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2333" rel="noopener noreferrer">#2333</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2331" rel="noopener noreferrer">#2331</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2332" rel="noopener noreferrer">#2332</a></li>
+<li>Stop requiring restart after external AppImage updates (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2335" rel="noopener noreferrer">#2335</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2334" rel="noopener noreferrer">#2334</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Packaging and releases</h4>
+<ul>
+<li>Keep login startup and file-manager entries when Gear Lever renames to put.gd.appimage (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2338" rel="noopener noreferrer">#2338</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2337" rel="noopener noreferrer">#2337</a></li>
+</ul>
+</section>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development (1)</summary>
+<div class="changelog-disclosure-body">
+<h5>Documentation</h5>
+<ul>
+<li>Document Gear Lever 4.6.2 caveats and external update settlement (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2336" rel="noopener noreferrer">#2336</a>)</li>
+</ul>
+</div>
+</details>
+  </div>
+</article>
+<article class="changelog-release" id="v26.1204.8118-nightly" aria-labelledby="title-v26.1204.8118-nightly">
+  <header class="release-meta">
+    <h3 id="title-v26.1204.8118-nightly"><a href="/changelog#v26.1204.8118-nightly" aria-label="Permalink to v26.1204.8118-nightly">26.1204.8118-nightly</a></h3>
+    <p class="release-badges"><span class="channel-badge channel-badge-nightly">Nightly</span></p>
+    <p class="release-date"><time datetime="2026-12-04">4 Dec 2026</time> · 13 entries</p>
+    <p class="release-links">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases/tag/v26.1204.8118-nightly">Downloads &amp; checksums →</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/compare/v26.1203.8061-nightly...v26.1204.8118-nightly" aria-label="Compare 26.1203.8061-nightly and 26.1204.8118-nightly on GitHub">Compare →</a>
+    </p>
+  </header>
+  <div class="changelog-notes">
+<section class="changelog-group">
+<h4>Features</h4>
+<ul>
+<li>Group hotkeys by task, show desktop changes, and add missing actions (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2327" rel="noopener noreferrer">#2327</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2330" rel="noopener noreferrer">#2330</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Uploads</h4>
+<ul>
+<li>Stop link password saves failing about 1 in 300 times on KDE (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2318" rel="noopener noreferrer">#2318</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2314" rel="noopener noreferrer">#2314</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Fixes</h4>
+<ul>
+<li>Stop the Proton session check failing on KDE's keychain fault with an old lab app (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2315" rel="noopener noreferrer">#2315</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2313" rel="noopener noreferrer">#2313</a></li>
+<li>A large album says "Opening…" while it downloads, not that it didn't load (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2320" rel="noopener noreferrer">#2320</a>)</li>
+<li>Say "log out and back in" when GNOME runs an older put.gd extension than the installed one (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2325" rel="noopener noreferrer">#2325</a>)</li>
+<li>Close the editor cleanly when a capture is decided during a false-alarm report (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2328" rel="noopener noreferrer">#2328</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/1889" rel="noopener noreferrer">#1889</a></li>
+</ul>
+</section>
+<section class="changelog-group">
+<h4>Other changes</h4>
+<ul>
+<li>Nightly publishing retries GitHub reads that fail for a moment (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2312" rel="noopener noreferrer">#2312</a>)</li>
+</ul>
+</section>
+<details class="changelog-disclosure changelog-disclosure-dev">
+<summary>Development (6)</summary>
+<div class="changelog-disclosure-body">
+<h5>Documentation</h5>
+<ul>
+<li>Say which build the Proton lab apps run and the 26.1113 floor (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2316" rel="noopener noreferrer">#2316</a>)</li>
+<li>The album page says Opening while it downloads; viewer c93c6a1d (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2321" rel="noopener noreferrer">#2321</a>)</li>
+<li>Say what the stale put.gd GNOME extension note at acquire and release means (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2326" rel="noopener noreferrer">#2326</a>)</li>
+<li>Document redesigned Hotkeys page, new actions, and hotkey IPC/MCP controls (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2329" rel="noopener noreferrer">#2329</a>)</li>
+</ul>
+<h5>Tests and CI</h5>
+<ul>
+<li>Verify the native relink and desktop acceptance (P6) for helper 6ad0fbc0 (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2322" rel="noopener noreferrer">#2322</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2314" rel="noopener noreferrer">#2314</a>, <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2317" rel="noopener noreferrer">#2317</a></li>
+<li>The browser tests pass in Firefox ESR because their test PNG is no longer corrupt (<a href="https://github.com/patrick-hudson/put.gd-desktop/pull/2324" rel="noopener noreferrer">#2324</a>), closes <a href="https://github.com/patrick-hudson/put.gd-desktop/issues/2323" rel="noopener noreferrer">#2323</a></li>
+</ul>
+</div>
+</details>
+  </div>
+</article>
+  </section>
+</div>
 </main>
 <footer class="foot">
   <div class="wrap foot-row">
-    <p><!--r:version-->put.gd 26.1031.3384 nightly<!--/r:version--> · MIT</p>
+    <p><!--r:version-->put.gd 26.1201.7501<!--/r:version--> · MIT</p>
     <nav aria-label="Footer">
       <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
       <a href="https://github.com/patrick-hudson/put.gd-desktop/releases">Releases</a>
-      <a href="https://github.com/patrick-hudson/put.gd-desktop/blob/main/docs/user-guide.md">User guide</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="https://app.put.gd/privacy">Privacy Policy</a>
+      <a href="https://app.put.gd/terms">Terms of Service</a>
     </nav>
   </div>
-  <p class="wrap credits"><!--r:credits-->Screenshots: put.gd 26.1029.2229 on GNOME 50.6 (Wayland), Fedora Linux 44. Demo media: <a href="https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv">Sintel</a> © copyright Blender Foundation | durian.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; <a href="https://images.nasa.gov/">NASA photos</a> (public domain).<!--/r:credits--></p>
+  <p class="wrap credits"><!--r:credits-->Screenshots: put.gd 26.1201.7501 on GNOME 50.6 (Wayland), Fedora Linux 44. Demo media: <a href="https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv">Sintel</a> © copyright Blender Foundation | durian.blender.org, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>; <a href="https://images.nasa.gov/">NASA photos</a> (public domain).<!--/r:credits--></p>
 </footer>
 </body>
 </html>
