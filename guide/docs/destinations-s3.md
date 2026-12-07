@@ -66,7 +66,7 @@ Pick the access setup that matches how you want links to work. put.gd never modi
 
 === "Custom domain (HTTPS)"
 
-    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Amazon CloudFront** with Origin Access Control is the recommended setup on AWS because it keeps your S3 bucket completely private and uses end-to-end HTTPS:
+    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Amazon CloudFront** with Origin Access Control is the recommended setup on AWS because it keeps direct S3 origin access private while delivering end-to-end HTTPS (still use a dedicated bucket, since anyone with an object's CloudFront URL can open it):
 
     1. Keep your S3 bucket **private** (**Block all public access** stays checked).
     2. In AWS, open **CloudFront** → **Create distribution**.

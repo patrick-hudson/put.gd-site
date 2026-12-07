@@ -74,5 +74,5 @@ Proton already encrypts your files end to end (so put.gd's separate [encrypted l
 
 ## What isn't available
 
-- **Deleting from put.gd.** put.gd can't safely delete files from Proton Drive. Use **Revoke link…** in [History](history.md) to stop access, or delete the file in Proton Drive's web app.
+- **Deleting from put.gd.** put.gd can't safely delete files from Proton Drive. Use **Revoke link…** in [History](history.md) to stop access through the share link; to remove existing folder or member access, or to delete the file itself, manage it in Proton Drive's web app.
 - **Replacing files.** When a file name already exists, put.gd adds a suffix or skips the file—it never overwrites an existing file.

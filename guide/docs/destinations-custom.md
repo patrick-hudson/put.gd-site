@@ -70,6 +70,9 @@ Use these in **Request URL** (path only), **Headers**, **URL parameters** and **
 | `{base64:text}` | Base64-encoded text | Header `Authorization` = `Basic {base64:user:pass}` |
 | `{secret:key}` | A stored secret of this destination: `headers/<name>`, `parameters/<name>`, `arguments/<name>`, `secrets/<name>` or `data` | `https://up.example.com/{secret:secrets/key}/{filename}` |
 
+!!! tip "Prefer headers over URL paths for tokens"
+    Web servers and proxies often log request URL paths and query strings in access logs. Use `{secret:…}` in **Request URL** only when your service requires the token in the path; whenever possible, send credentials in a **Header** (such as `Authorization`) instead.
+
 ### Response placeholders
 
 Use these in **URL**, **Thumbnail URL**, **Deletion URL** and **Error message** (alongside `{filename}`, `{random:…}` and `{base64:…}`):
@@ -133,7 +136,7 @@ To insert a literal `{`, `}`, `|` or `\` inside any template field, precede it w
     | **Request** | **Body** | **Binary (the file itself)** |
     | **Request** | **Headers** | Name: `Authorization` · Value: `Bearer YOUR_API_TOKEN` · **Secret**: checked |
     | **Request** | **Uploads** | **Images**, **Text**, **Files** |
-    | **Response** | **URL** | `https://files.example.com/uploads/{filename}` (or leave empty if the server returns the URL as plain text) |
+    | **Response** | **URL** | Leave empty if the server returns the final URL as plain text (or use `{json:…}` / `{header:location}` if the server assigns a different name); use `https://files.example.com/uploads/{filename}` only when the server always stores uploads under the exact requested name |
 
     Scroll to **Credentials**, click **Save to keychain**, then click **Test upload and link**.
 

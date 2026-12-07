@@ -61,7 +61,10 @@ put.gd never changes your bucket's IAM permissions. Set up access in Google Clou
 
 === "Custom domain (HTTPS)"
 
-    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Cloud Load Balancing + Cloud CDN** is the recommended setup on Google Cloud because it keeps your bucket private and delivers end-to-end HTTPS:
+    put.gd's **Link domain** must be an `https://` base URL with no embedded credentials, query string or fragment. **Cloud Load Balancing + Cloud CDN** is the recommended setup on Google Cloud because it keeps direct GCS origin access private while delivering end-to-end HTTPS:
+
+    !!! warning "Use a dedicated bucket for custom-domain public links"
+        Public access prevention blocks direct `storage.googleapis.com` reads, not reads through your load balancer. Anyone who knows an object's custom-domain URL can open it—use a dedicated bucket with no unrelated private files.
 
     1. Keep the bucket private with **Public access prevention** enforced.
     2. In Google Cloud Console, open **Network Services → Load balancing** and create an **External Application Load Balancer** with a **Backend bucket** pointing to your GCS bucket, attaching a **Google-managed SSL certificate** for your domain (for example `gcs.example.com`).

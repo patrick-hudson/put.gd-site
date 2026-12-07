@@ -26,14 +26,14 @@ If you already sign in to your server with an SSH key in your agent or `~/.ssh/c
 
     Enter a strong passphrase when prompted (recommended).
 
-2. Before connecting for the first time, get your server's SSH host key fingerprint from your hosting panel or server administrator (on the server, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`).
+2. Before connecting for the first time, get your server's SSH host key fingerprints from your hosting panel or server administrator (on the server, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` for an Ed25519 key, or inspect the matching `/etc/ssh/ssh_host_*_key.pub` file for the key type `ssh` presents).
 3. Copy the public key to your server's `~/.ssh/authorized_keys` (add `-p 2222` if your server uses a non-default SSH port):
 
     ```bash
     ssh-copy-id -i ~/.ssh/id_putgd.pub alice@files.example.com
     ```
 
-    When `ssh-copy-id` displays the server's host key fingerprint on first connect, confirm it matches the fingerprint from step 2 before typing `yes`.
+    When `ssh-copy-id` displays the server's host key type and fingerprint on first connect, confirm it matches the fingerprint for that same key type from step 2 before typing `yes`.
 
 4. Confirm the private key is readable only by you (`ssh` refuses keys with open permissions):
 
@@ -45,17 +45,17 @@ If you already sign in to your server with an SSH key in your agent or `~/.ssh/c
 
 ## Step 2: Prepare the server folder and HTTPS URL (optional)
 
-1. On your server, create a directory writable by your SSH user—for example:
+1. On your server, create a directory writable by your SSH user—for example `mkdir -p ~/shots` inside your home directory, or have a server administrator create a web directory (such as `/srv/www/shots`) and grant ownership to your SSH user:
 
     ```bash
-    mkdir -p /srv/www/shots
+    mkdir -p ~/shots
     ```
 
-    (You can also skip creating it now and click **Create folder** when put.gd's test offers it.)
+    (You can also skip creating it now and click **Create folder** when put.gd's test offers it, as long as your SSH user has permission to create the folder in its parent directory.)
 
-2. If you want shareable links, configure your web server (Nginx, Caddy, Apache, etc.) to serve `/srv/www/shots` over **HTTPS**—for example at `https://files.example.com/shots/`.
+2. If you want shareable links, configure your web server (Nginx, Caddy, Apache, etc.) to serve that upload folder over **HTTPS**—for example at `https://files.example.com/shots/`.
     - **Link address** must start with `https://` and have no user name, password, query string or fragment.
-    - Leave directory listing turned off on your web server so visitors can only open exact file links you share.
+    - Leave directory listing turned off on your web server so visitors cannot browse the upload folder. Anyone who knows or guesses a file's exact URL can still open it; for private files, use [encrypted links](encrypted-links.md) or add your own web server access controls.
 
 ## Step 3: Configure put.gd
 
@@ -82,7 +82,7 @@ If you already sign in to your server with an SSH key in your agent or `~/.ssh/c
 
 If your own `known_hosts` doesn't recognize the server yet, the test fetches the server's host key and displays its fingerprint, such as `ED25519 SHA256:lKD1cde7…`:
 
-1. On the server (or from your server's administrator), verify the fingerprint—for example:
+1. On the server (or from your server's administrator), verify the fingerprint for the exact key type put.gd displays—for example, for an `ED25519` key (or replace with the matching `/etc/ssh/ssh_host_*_key.pub` file for RSA or ECDSA):
 
     ```bash
     ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
@@ -93,7 +93,7 @@ If your own `known_hosts` doesn't recognize the server yet, the test fetches the
 put.gd stores keys you trust in its own private file and never modifies your `~/.ssh/known_hosts`. If your own `known_hosts` already lists the server, that file decides, just like in a terminal.
 
 !!! warning "A changed key can mean someone is intercepting the connection"
-    If put.gd reports that the server's key changed, click **Trust new key** (or update your own `known_hosts`) only after confirming with your server's administrator that the host key was legitimately rotated.
+    If put.gd reports that the server's key changed, confirm with your server's administrator that the host key was legitimately rotated. If your own `known_hosts` lists the server, remove or update the old entry there (see [Troubleshooting](troubleshooting.md)); click **Trust new key** only when your own `known_hosts` does not list the server.
 
 If **Folder on server** doesn't exist yet, the test offers **Create folder**. Regular uploads never create missing folders by themselves.
 
