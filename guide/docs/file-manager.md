@@ -26,7 +26,7 @@ There is no confirmation step. The upload starts right away.
 **Upload encrypted with put.gd**, beside **Upload with put.gd**, uploads the same files as [encrypted links](encrypted-links.md): to the same destination, with its passphrase setting. A folder becomes one encrypted `.zip`, or one encrypted link per file with **Upload each file**. Nothing is ever uploaded unencrypted from this entry.
 
 - It needs a destination that has passed **Test upload and link**. If yours hasn't, nothing uploads: the notice says so and opens the destination's **Encrypted links** card, with the test one click away.
-- Google Drive (nightly), Proton Drive, Nextcloud and SFTP without a **Link address** can't make encrypted links. With one of them as your capture destination, most file managers hide the entry, and it comes back when you switch to one that can, with no restart. File managers that keep it show a notice instead of uploading.
+- Dropbox (nightly), Google Drive (nightly), Proton Drive, Nextcloud and SFTP without a **Link address** can't make encrypted links. With one of them as your capture destination, most file managers hide the entry, and it comes back when you switch to one that can, with no restart. File managers that keep it show a notice instead of uploading.
 - A file too large to encrypt is skipped and the rest still upload. [History](history.md) shows which one wasn't uploaded.
 
 ## Which file managers have it

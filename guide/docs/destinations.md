@@ -19,6 +19,7 @@ put.gd never runs its own hosting service: your files go straight to storage you
 | [**Amazon S3 & compatible**](destinations-s3.md) | AWS accounts, teams, or S3-compatible hosts | Usage-billed (AWS) or varies by provider | Bucket + IAM access key | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
 | [**Backblaze B2**](destinations-b2.md) | Simple, low-cost object storage | 10 GB free (public buckets need payment history) | Bucket + application key | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
 | [**Google Cloud Storage**](destinations-gcs.md) (nightly) | Google Cloud projects & teams | Usage-billed (Always Free allowance in select US regions) | Bucket + service account JSON | Public, custom HTTPS domain, or expiring (1–7 days) | Yes (up to 2 GB public / 64 MB expiring) |
+| [**Dropbox**](destinations-dropbox.md) (nightly) | Fastest setup with an existing Dropbox account | Uses your Dropbox storage | Browser sign-in | Public share link or private (upload only) | No |
 | [**Google Drive**](destinations-gdrive.md) (nightly) | Fastest setup with an existing Google account | Uses your Google Drive storage | Browser sign-in | Public share link or private (upload only) | No |
 | [**Nextcloud**](destinations-nextcloud.md) | Self-hosted or hosted Nextcloud users | Uses your Nextcloud server | Browser sign-in or app password | Nextcloud public share page | No |
 | [**Proton Drive**](destinations-proton.md) | End-to-end encrypted cloud drive | Uses your Proton plan (free or paid) | Browser sign-in | Proton share page (optional expiry & password) or private | No (Proton encrypts files end to end) |
@@ -27,7 +28,7 @@ put.gd never runs its own hosting service: your files go straight to storage you
 | [**Custom uploader (HTTP)**](destinations-custom.md) | Zipline, Chibisafe, XBackBone, or your own API | Uses your server or host | Import `.sxcu` file or fill form | Whatever URL the server returns | Up to 64 MB (when test passes) |
 
 !!! tip "Quick recommendations"
-    - **Fastest 1-click sign-in:** [**Google Drive**](destinations-gdrive.md) (nightly), [**Nextcloud**](destinations-nextcloud.md) or [**Proton Drive**](destinations-proton.md) — no buckets or IAM policies required.
+    - **Fastest 1-click sign-in:** [**Dropbox**](destinations-dropbox.md) (nightly), [**Google Drive**](destinations-gdrive.md) (nightly), [**Nextcloud**](destinations-nextcloud.md) or [**Proton Drive**](destinations-proton.md) — no buckets or IAM policies required.
     - **Best for direct image embeds & custom domains:** [**Cloudflare R2**](destinations-r2.md) — zero bandwidth fees, built-in custom domain TLS and single-bucket API tokens.
     - **Best for private expiring links or encrypted links:** [**Cloudflare R2**](destinations-r2.md), [**Amazon S3**](destinations-s3.md), [**Backblaze B2**](destinations-b2.md) or [**Google Cloud Storage**](destinations-gcs.md) (nightly).
     - **Already using a self-hosted uploader?** [**Custom uploader (HTTP)**](destinations-custom.md) imports ShareX `.sxcu` files directly.
@@ -43,6 +44,7 @@ put.gd never runs its own hosting service: your files go straight to storage you
         - [**Cloudflare R2**](destinations-r2.md): an R2 bucket, from its account ID or its S3 API address.
         - [**Google Cloud Storage**](destinations-gcs.md) (nightly): a Google Cloud bucket with public, custom-domain or expiring links.
     - **Cloud drives**:
+        - [**Dropbox**](destinations-dropbox.md) (nightly): put.gd's dedicated App folder in your Dropbox, with optional public share links.
         - [**Google Drive**](destinations-gdrive.md) (nightly): a folder in your Google Drive, with optional public share links.
         - [**Nextcloud**](destinations-nextcloud.md): a folder on your Nextcloud, with a share link for each file.
         - [**Proton Drive**](destinations-proton.md): a folder in your Proton account, shared through Proton's own page.
@@ -50,7 +52,7 @@ put.gd never runs its own hosting service: your files go straight to storage you
         - [**SFTP**](destinations-sftp.md): a folder on your own server, through your own SSH setup.
         - [**WebDAV**](destinations-nextcloud.md#webdav): a folder on any WebDAV server.
     - [**Custom uploader (HTTP)**](destinations-custom.md), at the end: your own server, or any service that gives you a ShareX `.sxcu` file.
-4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address or Google Drive set to **Keep private (upload only)** it is **Test upload**. On destinations that support them, a passed **Test upload and link** also checks whether the destination can make [encrypted links](encrypted-links.md) (private tests skip linking).
+4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address, or Dropbox or Google Drive set to **Keep private (upload only)**, it is **Test upload**. On destinations that support them, a passed **Test upload and link** also checks whether the destination can make [encrypted links](encrypted-links.md) (private tests skip linking).
 5. Click **Make default** (or **Make default…** before testing) to send your captures there.
 
 Valid fields save by themselves (grouped fields, such as Cloudflare R2's **Account ID**, **Jurisdiction** and **Bucket**, save together once all fields in the group are valid). Keys and secrets are the exception: each form has its own **Save to keychain** / **Use for this session** button for them, and secrets never enter your settings file or History. A destination you haven't finished never stops another one from saving.

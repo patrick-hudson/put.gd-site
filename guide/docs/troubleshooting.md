@@ -32,7 +32,7 @@ The desktop may not have given put.gd that key.
 Your storage refused the request, usually because the credentials lack a permission.
 
 1. In **Destinations**, check the bucket or folder and credentials.
-2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). For Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, and if the **Upload folder** is missing, choose **My Drive (root)**, pick another folder or click **New folder…**.
+2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). For Dropbox, click **Sign in with Dropbox…** (or **Sign in again…**) if access expired or was revoked, and if the **Upload folder** is missing, choose **App folder (/Apps/put.gd)**, pick another subfolder or click **New folder…**. For Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, and if the **Upload folder** is missing, choose **My Drive (root)**, pick another folder or click **New folder…**.
 3. In History, click **Retry upload** on the item's row.
 
 ## The public link does not open
@@ -63,6 +63,12 @@ The file is in your Nextcloud, but the share link couldn't be made. Your Nextclo
 
 1. Fix the cause, or ask your Nextcloud's admin.
 2. In History, select the item and click **Finish share link**. Nothing uploads again.
+
+## Dropbox sign-in, folder or sharing fails
+
+- **Missing App key or sign-in rejected:** on builds without a built-in Dropbox App key, enter an **App folder** App key from the Dropbox App Console under **Credentials** (no App secret is used), make sure all four exact loopback redirect URIs (`http://127.0.0.1:45821/callback` through `45824/callback`) and all five required scopes are saved, then click **Sign in with Dropbox…**. If access expired or was revoked, click **Sign in with Dropbox…** (or **Sign in again…**) in **Destinations** and allow access.
+- **Subfolder missing or name already exists:** if your subfolder was deleted or renamed in Dropbox, click **Refresh folders** and pick **App folder (/Apps/put.gd)**, another subfolder or **New folder…**. Because Dropbox uploads never overwrite existing files, choose **Add a unique suffix** or **Skip duplicate names** under [**Settings → Save & share → File names**](settings.md#save-share).
+- **Upload has no link or team policy blocks sharing:** the file is in your Dropbox App folder, but its share link couldn't be made (for example a Dropbox team policy blocks public links). Fix the cause, then select the item in [History](history.md) and click **Finish share link** (nothing uploads again)—or switch **Links** to **Keep private (upload only)**.
 
 ## Google Drive sign-in, folder or sharing fails
 

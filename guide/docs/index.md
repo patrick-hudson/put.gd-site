@@ -40,6 +40,7 @@ A nightly build comes out every day with everything finished since. The pictures
 
 Until the next stable release, you need a nightly for:
 
+- The [Dropbox](destinations-dropbox.md) destination.
 - The [Google Cloud Storage](destinations-gcs.md) destination.
 - The [Google Drive](destinations-gdrive.md) destination.
 
