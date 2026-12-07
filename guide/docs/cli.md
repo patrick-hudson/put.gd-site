@@ -143,7 +143,10 @@ putgd-cli diagnostics.bundle --since 7d
 | Error log | `errors.list`, `errors.inspect`, `errors.act`, `errors.clear` |
 | App | `desktop.setup`, `update.status`, `update.check`, `ui.quit` |
 
-`history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`. `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) model in [nightly builds](index.md#stable-or-nightly).
+`history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`.
+
+!!! note "In nightly builds for now"
+    `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) model and arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 The [full method list](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
 

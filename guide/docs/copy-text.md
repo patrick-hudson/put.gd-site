@@ -31,31 +31,32 @@ Check what you paste, because recognition can make mistakes, especially with unu
 !!! warning "Your clipboard manager may keep the text"
     put.gd doesn't mark the copy as private. If you use a clipboard manager, clear sensitive text there.
 
-## How long it takes
-
-With **Tesseract (built-in)**, reading takes about half a second for a paragraph, several seconds for an area packed with text, and longer for a whole 4K screen. With **PaddleOCR (higher accuracy)**, reading runs a tiled neural pipeline on your CPU, so timing depends on image resolution and detected text boxes rather than character count. If put.gd can't read it all in about 16 seconds, you get what it read so far, and the notification says the text was cut. Select a smaller area to read the rest.
-
 ## Recognition engine
 
 !!! note "In nightly builds for now"
-    The optional PaddleOCR engine arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
+    The **Recognition engine** selector and optional PaddleOCR engine arrive in the next stable release (Stable 26.1201 uses Tesseract). See [stable or nightly](index.md#stable-or-nightly).
 
 In **Settings → Text & redaction → Text recognition**, **Recognition engine** chooses the engine used across **Copy text from region**, the editor's **Copy text** and **Quick redact** tools, the pre-upload [check for private details](sensitive-text.md), and **Copy text** in [History](history.md). QR codes and emoji work the same with either engine.
 
 - **Tesseract (built-in)** is the default. It works out of the box, supports multiple languages and automatic script detection, and needs no download.
 - **PaddleOCR (higher accuracy)** uses the optional **PP-OCRv5 Mobile English** model on your CPU inside the same confined `putgd-ocr` helper (no GPU access and no network access while reading text).
 
-When you choose **PaddleOCR (higher accuracy)**, a **Model** row appears below it, reading **Not downloaded (PP-OCRv5 Mobile English, 12.1 MB)** until you download the pack:
+When you choose **PaddleOCR (higher accuracy)**, a **Model** row appears below it. If you haven't downloaded the pack yet, it reads **Not downloaded (PP-OCRv5 Mobile English, 12.1 MB)**; if the files are already on disk while ONNX Runtime is missing, it reads **Downloaded (PP-OCRv5 Mobile English, 12.1 MB), waiting for ONNX Runtime**:
 
-- **Download model** explicitly downloads the Apache-2.0 **PP-OCRv5 Mobile English** pack (12.1 MB) to `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/` when `XDG_DATA_HOME` is an absolute path) and verifies every file's SHA-256 digest before installing it. put.gd never downloads the model automatically in the background. When ready, the status line reads **Ready (PP-OCRv5 Mobile English, 12.1 MB)**.
+- **Download model** explicitly downloads the Apache-2.0 **PP-OCRv5 Mobile English** pack (12.1 MB) to `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/` when `XDG_DATA_HOME` is an absolute path) and verifies every file's SHA-256 digest before installing it. put.gd never downloads the model automatically in the background. When ready, the status line reads **Ready (PP-OCRv5 Mobile English, 12.1 MB)** based on local file checks; put.gd verifies the files' SHA-256 integrity again when reading text.
 - **Cancel** stops an in-progress download and removes its temporary files. If the files have already been installed (including during final checksum verification), **Cancel** can't undo the installation; check the status line afterwards and choose **Delete model** if you want to remove it.
-- **Delete model** removes the downloaded model files from this computer, and also appears beside **Download model** if existing files are incomplete or damaged so you can clear them first. Deletion is refused while a download, text recognition, the editor, or a sensitive-text check is active; cancel or finish that work first and try again.
-- **ONNX Runtime.** PaddleOCR needs a CPU-compatible ONNX Runtime library (`libonnxruntime`). The Ubuntu 24.04 / Linux Mint 22.3 DEB and the AppImage bundle it automatically; Debian 13 (`libonnxruntime1.21`), Ubuntu 26.04 (`libonnxruntime1.23`) and Fedora 44/45 (`onnxruntime`) recommend it, and Arch lists `onnxruntime-cpu` as an optional dependency. If it isn't installed, Settings disables **Download model** and names the package to install; once installed, reopening **Settings → Text & redaction** detects it without restarting put.gd.
-- **English only.** PaddleOCR ships the English model pack only, and automatic script detection is off while it is selected. **Language** shows **Automatic: English (eng)** when left on Automatic. If you choose non-English languages below — or leave **Language** on Automatic on a non-English desktop locale — Settings shows a note explaining that those languages aren't covered; **Copy text** and the editor skip uncovered languages (or fail if English isn't included), and **Check captures for sensitive text before uploading** pauses and asks instead of silently passing as clean. Switch back to **Tesseract (built-in)** for multi-language recognition.
+- **Delete model** removes the downloaded model files from this computer. It also appears beside **Download model** for recoverable incomplete or damaged installations (**Model files are incomplete or damaged (12.1 MB)**) so you can clear them first, but not when the folder fails safety checks (**Model folder failed safety checks**), which put.gd refuses to delete automatically. Deletion is refused while a download, text recognition, the editor, or a sensitive-text check is active; cancel or finish that work first and try again.
+- **ONNX Runtime.** PaddleOCR needs a CPU-compatible ONNX Runtime library (`libonnxruntime`). The Ubuntu 24.04 / Linux Mint 22.3 DEB and the AppImage bundle it automatically; Debian 13 (`libonnxruntime1.21`), Ubuntu 26.04 (`libonnxruntime1.23`) and Fedora 44/45 (`onnxruntime`) recommend it, and Arch lists `onnxruntime-cpu` as an optional dependency. If it isn't installed, Settings disables **Download model** and shows an installation hint; once installed, reopening **Settings → Text & redaction** detects it without restarting put.gd.
+- **English only.** PaddleOCR ships the English model pack only, and automatic script detection is off while it is selected. **Language** shows **Automatic: English (eng)** when left on Automatic. If you choose non-English languages below — or leave **Language** on Automatic on a non-English desktop locale — Settings shows a note explaining that those languages aren't covered; **Copy text** and the editor skip uncovered languages (or fail if English isn't included), and **Check captures for sensitive text before uploading** pauses and asks instead of silently passing as clean.
+- **No automatic fallback.** If PaddleOCR can't run (because ONNX Runtime is missing, the model isn't downloaded or fails integrity or safety checks, or a selected language isn't supported), put.gd reports the problem instead of silently switching to Tesseract. Switch **Recognition engine** back to **Tesseract (built-in)** yourself to use Tesseract or multi-language recognition.
+
+## How long it takes
+
+With **Tesseract (built-in)** (the engine in Stable 26.1201 and the default in nightly), reading takes about half a second for a paragraph, several seconds for an area packed with text, and longer for a whole 4K screen. With **PaddleOCR (higher accuracy)** (nightly), reading runs a tiled neural pipeline on your CPU, so timing depends on image resolution and detected text boxes rather than character count. If put.gd can't read it all in about 16 seconds, you get what it read so far, and the notification says the text was cut. Select a smaller area to read the rest.
 
 ## Other languages
 
-English comes with put.gd. With **Tesseract (built-in)** selected, put.gd also reads your desktop's language by default, if its data is installed.
+English comes with put.gd. With **Tesseract (built-in)** (the default), put.gd also reads your desktop's language by default, if its data is installed.
 
 1. Install your distribution's Tesseract package for the language. For German that is `tesseract-ocr-deu` on Ubuntu, Mint and Debian, `tesseract-langpack-deu` on Fedora, or `tesseract-data-deu` on Arch.
 2. Open **Settings → Text & redaction → Text recognition**.
@@ -65,7 +66,7 @@ You can also put a language's `.traineddata` file in `~/.local/share/putgd/tessd
 
 ### Text in another script
 
-With **Tesseract (built-in)** selected and the languages left on **Automatic**, put.gd can often tell when lines are in another script, such as Chinese, Japanese, Korean, Russian, Arabic, Hebrew, Hindi, Thai or Greek, and reads them again in that language. It doesn't always manage: a page with only a little such text, or one whose script it can't tell, is read as before.
+With **Tesseract (built-in)** and the languages left on **Automatic**, put.gd can often tell when lines are in another script, such as Chinese, Japanese, Korean, Russian, Arabic, Hebrew, Hindi, Thai or Greek, and reads them again in that language. It doesn't always manage: a page with only a little such text, or one whose script it can't tell, is read as before.
 
 The AppImage carries those languages. The DEB and RPM recommend their packages, so apt and dnf install them unless you turned recommended packages off. If the language is missing, the notification of the copied text names it, for example "(Chinese data is missing)".
 
@@ -86,4 +87,4 @@ Select an image in [History](history.md) and choose **Copy text**. This reads th
 
 ## If it won't run
 
-The button and the tray entry say why. The usual reasons are missing English data (for Tesseract), missing ONNX Runtime or a model that isn't downloaded yet (for PaddleOCR), or an old kernel. See [troubleshooting](troubleshooting.md#copy-text-doesnt-work).
+The button and the tray entry say why. The usual reasons are missing English data (for Tesseract), missing ONNX Runtime or a model that isn't downloaded yet (for PaddleOCR in nightly builds), or an old kernel. See [troubleshooting](troubleshooting.md#copy-text-doesnt-work).

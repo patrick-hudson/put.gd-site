@@ -92,14 +92,18 @@ Dropbox is available in [nightly builds](index.md#stable-or-nightly); see the [D
 The **Copy text** button and the tray entry say why.
 
 - **It needs the Tesseract English data.** Install `tesseract-ocr-eng` on Ubuntu, Mint and Debian, `tesseract-langpack-eng` on Fedora, or `tesseract-data-eng` on Arch. The packages normally bring it.
-- **PaddleOCR needs ONNX Runtime (nightly).** Install `libonnxruntime1.21` on Debian 13, `libonnxruntime1.23` on Ubuntu 26.04, `onnxruntime` on Fedora 44/45, or `onnxruntime-cpu` on Arch — or use the Ubuntu 24.04 / Linux Mint 22.3 DEB or the AppImage, which bundle it. Reopen **Settings → Text & redaction** to detect it without restarting put.gd, or switch **Recognition engine** back to **Tesseract (built-in)**.
-- **PaddleOCR model is not downloaded, incomplete or damaged (nightly).** Open [**Settings → Text & redaction → Text recognition**](copy-text.md#recognition-engine) and click **Download model** (if damaged files remain, click **Delete model** first, then **Download model** again). Deletion is refused while a download, text recognition, the editor or a sensitive-text check is active; cancel or finish that work first.
-- **PaddleOCR model folder failed safety checks (nightly).** put.gd refuses to download into or delete `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/`) if the folder, its parent or lock files contain a symbolic link, unsafe ownership or permissions, or unexpected files. Inspect that folder, remove unexpected files or symlinks and ensure owner-only permissions, or switch back to **Tesseract (built-in)**.
-- **PaddleOCR doesn't support this language (nightly).** **PP-OCRv5 Mobile English** covers English (`eng`) only. Switch **Recognition engine** to **Tesseract (built-in)** for other languages or automatic script detection.
 - **This system cannot confine the recognition helper.** put.gd reads text only in a locked-down helper, which needs Linux 6.2 or newer with Landlock turned on. Update your kernel.
 - **It needs the putgd-ocr helper.** Reinstall put.gd.
 - **The data for a language is not installed.** Install that language's package, or choose another in **Settings → Text & redaction → Text recognition**. See [other languages](copy-text.md#other-languages).
 - **The image is too large.** Select a smaller area.
+
+!!! note "In nightly builds for now"
+    The PaddleOCR troubleshooting items below apply to the optional [PaddleOCR engine](copy-text.md#recognition-engine) in nightly builds. See [stable or nightly](index.md#stable-or-nightly).
+
+- **PaddleOCR needs ONNX Runtime.** Install `libonnxruntime1.21` on Debian 13, `libonnxruntime1.23` on Ubuntu 26.04, `onnxruntime` on Fedora 44/45, or `onnxruntime-cpu` on Arch — or use the Ubuntu 24.04 / Linux Mint 22.3 DEB or the AppImage, which bundle it. Reopen **Settings → Text & redaction** to detect it without restarting put.gd, or switch **Recognition engine** back to **Tesseract (built-in)**.
+- **PaddleOCR model is not downloaded, incomplete or damaged.** Open [**Settings → Text & redaction → Text recognition**](copy-text.md#recognition-engine) and click **Download model** (if recoverable damaged files remain, click **Delete model** first, then **Download model** again). Deletion is refused while a download, text recognition, the editor or a sensitive-text check is active; cancel or finish that work first.
+- **PaddleOCR model folder failed safety checks.** put.gd refuses to download into or delete `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/`) if the folder, its parent or lock files contain a symbolic link, unsafe ownership or permissions, or unexpected files. Inspect that folder, remove unexpected files or symlinks and ensure owner-only permissions, or switch back to **Tesseract (built-in)**.
+- **PaddleOCR doesn't support this language.** **PP-OCRv5 Mobile English** covers English (`eng`) only. Switch **Recognition engine** to **Tesseract (built-in)** for other languages or automatic script detection.
 
 ## Upload with put.gd is missing from the right-click menu
 
