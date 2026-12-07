@@ -31,7 +31,7 @@ For a kind set to **Warn**, nothing uploads yet. A small panel says what it foun
 
 The panel has no title bar: drag it by its body. If another window hides it, click **Show** on put.gd's notification, where your desktop's notifications have buttons.
 
-If put.gd couldn't finish checking, it asks you anyway and says why. It never uploads a capture it couldn't check without asking.
+If put.gd couldn't finish checking — for example if recognition failed or timed out, a chosen language has no data installed, or (in [nightly builds](index.md#stable-or-nightly)) **PaddleOCR (higher accuracy)** is selected without ONNX Runtime, a valid downloaded model, or English coverage for your chosen or desktop language — it asks you anyway with the title **Couldn't finish checking this capture** and the reason. It never uploads a capture it couldn't check without asking.
 
 ## Report a false alarm
 
@@ -39,7 +39,7 @@ If the panel flagged something that isn't sensitive, select **Not sensitive** on
 
 The report stays on this computer, in put.gd's state folder next to its logs (normally `~/.local/state/putgd/false-alarms/`). It holds the capture as it was checked, the capture with the suggested covers, the text put.gd read and which rule matched. It leaves out your destination settings, saved keys and the words on your redaction list. The pictures and text aren't redacted, though: whatever was on your screen is in the report as it was. Reports are removed after 14 days, or sooner when they pass 50 MB, like the logs, and **Clear logs…** in [Settings → Advanced](settings.md#advanced) deletes them. A [diagnostics package](troubleshooting.md#get-help) you create includes them.
 
-A page in a script put.gd isn't reading, such as Chinese, Russian or Hebrew on an English system, can come back as random-looking letters that the check mistakes for a key. Adding that language and choosing it in **Settings → Text & redaction → Text recognition** can help (see [other languages](copy-text.md#other-languages)). A row of menu words run together, such as a news site's trending links, can also be taken for a key now and then. Choose **Upload anyway** when nothing in the capture is secret. IP address checks skip `127.0.0.1` and `0.0.0.0`.
+A page in a script put.gd isn't reading, such as Chinese, Russian or Hebrew on an English system, can come back as random-looking letters that the check mistakes for a key. Adding that language and choosing it in **Settings → Text & redaction → Text recognition** (with **Tesseract (built-in)** selected) can help (see [other languages](copy-text.md#other-languages)). A row of menu words run together, such as a news site's trending links, can also be taken for a key now and then. Choose **Upload anyway** when nothing in the capture is secret. IP address checks skip `127.0.0.1` and `0.0.0.0`.
 
 After an upload it covered, the notification says what, such as "Covered 1 card number." With **Keep a local copy** on, both the covered image and the original, with `-original` in its name, stay on this computer.
 
@@ -49,7 +49,7 @@ Region, window, monitor, desktop and [scrolling](scrolling.md) captures, images 
 
 Not checked: **Capture region & edit**, recordings, other kinds of file, and retries of an earlier upload. A capture that only saves on this computer isn't read either.
 
-The check takes about a quarter to half a second for a region on our test machines. A screen full of small text takes longer.
+The check uses the [recognition engine](copy-text.md#recognition-engine) and languages chosen in **Settings → Text & redaction → Text recognition**. With **Tesseract (built-in)**, it takes about a quarter to half a second for a region on our test machines, and longer for a screen full of small text.
 
 ## Your own words and patterns
 

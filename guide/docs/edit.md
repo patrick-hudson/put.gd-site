@@ -62,7 +62,7 @@ You can also drag a mark with any drawing tool. To draw a new mark on top of one
 - **My redaction list**: the words and patterns you keep in [**Settings → Text & redaction → My redaction list**](sensitive-text.md#your-own-words-and-patterns).
 - **All of these**, and **Remove suggestions**, which takes away every suggestion still there and leaves marks you drew.
 
-The result says how many it added, such as "Added 3 suggested redactions". Move, resize or delete a suggestion with **Select** (++v++). One ++ctrl+z++ undoes the whole run.
+The result says how many it added, such as "Added 3 suggested redactions". Move, resize or delete a suggestion with **Select** (++v++). One ++ctrl+z++ undoes the whole run. Quick redact and the editor's **Copy text** tool use the [recognition engine](copy-text.md#recognition-engine) and languages chosen in **Settings → Text & redaction → Text recognition**.
 
 !!! warning "Quick redact only suggests"
     Recognition can miss text, and a page with no matches can still hold some. Check the image yourself before you upload.

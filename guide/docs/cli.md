@@ -136,14 +136,14 @@ putgd-cli diagnostics.bundle --since 7d
 | Editor | `editor.open`, `editor.inspect`, `editor.apply`, `editor.copy`, `editor.cancel` |
 | Recording | `recording.prepare`, `recording.microphones`, `recording.windows`, `recording.stop`, `recording.upload`, `recording.inspect` |
 | History | `history.detail`, `history.counts`, `history.openLink`, `delete.prepare`, `delete.confirm` |
-| Text and QR codes | `text.recognize`, `text.inspect`, `text.cancel`, `history.copyText`, `history.qr` |
+| Text and QR codes | `text.recognize`, `text.inspect`, `text.cancel`, `text.status`, `text.downloadModel`, `text.cancelModelDownload`, `text.deleteModel`, `history.copyText`, `history.qr` |
 | Scrolling capture | `scroll.prepare`, `scroll.start`, `scroll.autoScroll`, `scroll.stop`, `scroll.cancel`, `scroll.inspect` |
 | Private details | `operation.decide` answers the [sensitive text](sensitive-text.md) panel for a capture |
 | Destinations | `setup.testDestination`, `setup.inspect`, `setup.trustHostKey`, `setup.createFolder`, `setup.connectAccount`, `setup.signOut` |
 | Error log | `errors.list`, `errors.inspect`, `errors.act`, `errors.clear` |
 | App | `desktop.setup`, `update.status`, `update.check`, `ui.quit` |
 
-`history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`.
+`history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`. `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) model in [nightly builds](index.md#stable-or-nightly).
 
 The [full method list](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
 
