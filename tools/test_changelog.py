@@ -252,6 +252,21 @@ class Changelog(unittest.TestCase):
                 self.assertIn(f"<h4>{heading}</h4>", rendered)
                 self.assertNotIn("<details", rendered)
 
+        # Critical heading nested deeper than top-level still promotes to an always-open warning callout,
+        # without swallowing a subsequent sibling heading at the same depth.
+        varied = (
+            "## Features\n\n- Main feature.\n\n"
+            "### Security\n\n- Tightened sanitizer.\n\n"
+            "### Extra notes\n\n- Follow-up note.\n\n"
+            "## Fixes\n\n- Bug fixed."
+        )
+        parsed_varied = changelog.parse_notes(varied)
+        self.assertEqual([g.title for g in parsed_varied.groups], ["Security", "Features", "Fixes", "Extra notes"])
+        sec = parsed_varied.groups[0]
+        self.assertEqual(sec.kind, "critical")
+        self.assertIn("Tightened sanitizer.", sec.html)
+        self.assertNotIn("Follow-up note.", sec.html)
+
         mixed_body = f"### Changed\n\nFor anyone moving from nightly:\n\n{bullets(12)}"
         parsed = changelog.parse_notes(mixed_body)
         self.assertIsNone(parsed.groups[0].count)
@@ -289,6 +304,18 @@ class Changelog(unittest.TestCase):
         self.assertIn("<summary>Other changes (10)</summary>", rendered)
         self.assertIn("<summary>Development</summary>", rendered)
         self.assertIn("Also 51 documentation and test changes:", rendered)
+
+        # Unrecognized list categories also split trailing dev summaries and collapse at >= 9 items.
+        custom = (
+            f"### Custom list\n\n{bullets(9, 'Custom')}\n\n"
+            "Also 4 lab and test changes: [#99](https://github.com/patrick-hudson/put.gd-desktop/pull/99).\n"
+        )
+        parsed_custom = changelog.parse_notes(custom)
+        self.assertEqual([g.title for g in parsed_custom.groups], ["Custom list", "Development"])
+        self.assertEqual(parsed_custom.groups[0].count, 9)
+        rendered_custom = changelog.render_groups(parsed_custom.groups)
+        self.assertIn("<summary>Custom list (9)</summary>", rendered_custom)
+        self.assertIn("<summary>Development</summary>", rendered_custom)
 
     def test_explicit_no_pr_rebuild_distinct_from_missing_and_empty_notes(self):
         rebuild_body = (
@@ -333,6 +360,10 @@ class Changelog(unittest.TestCase):
             guide.write_text("# What's new in 26.1201\n\nDetails.\n")
             self.assertEqual(changelog.whats_new_version(guide), "26.1201")
 
+            ambiguous = pathlib.Path(tmp) / "ambiguous.md"
+            ambiguous.write_text("# What's new in 26.1201\n\n# What's new in 26.1124\n")
+            self.assertIsNone(changelog.whats_new_version(ambiguous))
+
         with patch.object(changelog, "whats_new_version", return_value="26.1201"):
             matching = changelog.build([stable("v26.1201.7501", "2026-12-01T06:23:01Z")])
             self.assertIn(f'href="{changelog.WHATS_NEW_URL}">What’s new in 26.1201 →</a>', matching)
@@ -340,8 +371,29 @@ class Changelog(unittest.TestCase):
             newer = changelog.build([stable("v26.1215.9000", "2026-12-15T06:23:01Z")])
             self.assertNotIn("whats-new.html", newer)
 
+            # Two Stable releases in the same YY.MDD family make a family-only guide title ambiguous.
+            same_family = changelog.build([
+                stable("v26.1201.7600", "2026-12-01T12:00:00Z"),
+                stable("v26.1201.7501", "2026-12-01T06:23:01Z"),
+            ])
+            self.assertNotIn("whats-new.html", same_family)
+
             nightly_only = changelog.build([release("v26.1201.7501-nightly", "2026-12-01T06:23:01Z")])
             self.assertNotIn("whats-new.html", nightly_only)
+
+        # An exact full version in the guide resolves the same-family ambiguity cleanly.
+        with patch.object(changelog, "whats_new_version", return_value="26.1201.7600"):
+            exact = changelog.build([
+                stable("v26.1201.7600", "2026-12-01T12:00:00Z"),
+                stable("v26.1201.7501", "2026-12-01T06:23:01Z"),
+            ])
+            self.assertIn(f'href="{changelog.WHATS_NEW_URL}">What’s new in 26.1201.7600 →</a>', exact)
+
+    def test_unpublished_release_without_published_at_does_not_break_build(self):
+        unpublished = dict(stable("v26.1202.9000", "2026-12-02T00:00:00Z"), published_at=None)
+        page = changelog.build([unpublished, stable("v26.1201.7501", "2026-12-01T06:23:01Z")])
+        self.assertIn('id="v26.1201.7501"', page)
+        self.assertNotIn('id="v26.1202.9000"', page)
 
     def test_markdown_prose_features_and_heading_shifting(self):
         rendered = changelog.notes(
@@ -481,6 +533,125 @@ class Changelog(unittest.TestCase):
         self.assertIn('href="#nightly"', page)
         self.assertIn('href="#all"', page)
         self.assertIn("data:font/woff2;base64,", page)
+
+    def test_css_contract_and_committed_changelog_artifact(self):
+        css = (changelog.PUBLIC / "_site/site.css").read_text()
+        before_seasons = css.split("/* Seasons:")[0]
+        self.assertIn("@supports selector(:has(*))", before_seasons)
+        self.assertIn(".channel-switch .picker.channel-pill", before_seasons)
+        self.assertIn("@media print", before_seasons)
+        # Compact rebuild note overrides must follow general .changelog-notes rules.
+        self.assertLess(
+            before_seasons.index(".changelog-notes p,"),
+            before_seasons.index(".changelog-notes.changelog-rebuild-note p {"),
+        )
+        # Committed public/changelog.html uses the redesigned layout and keeps published history.
+        committed = (changelog.PUBLIC / "changelog.html").read_text()
+        self.assertIn('class="picker channel-pill"', committed)
+        self.assertIn('data-default="stable"', committed)
+        parsed = Elements(committed)
+        articles = [attrs for tag, attrs in parsed.elements if tag == "article"]
+        self.assertGreaterEqual(len(articles), 1)
+        for attrs in articles:
+            self.assertNotIn("pkg", attrs.get("class", "").split())
+        self.assertFalse(parsed.nested_details)
+        self.assertFalse(parsed.article_inside_details)
+
+
+class ChangelogBrowser(unittest.TestCase):
+    def test_fragment_routing_rebuild_typography_and_print_in_chromium(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed")
+
+        rebuild_body = (
+            "## What's changed\n\nNo pull requests were merged since then.\n\n"
+            "## Downloads and sources\n\n"
+            f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1204.8118-nightly...v26.1206.8135-nightly\n"
+        )
+        listing = [
+            stable("v26.1201.7501", "2026-12-01T06:23:01Z", body="## What's changed\n\n### Features\n\n- Feature A."),
+            dict(release("v26.1206.8135-nightly", "2026-12-06T18:55:17Z"), body=rebuild_body),
+            dict(release("v26.1204.8118-nightly", "2026-12-04T07:37:51Z"), body="## What's changed\n\n### Fixes\n\n- Fix B."),
+        ]
+        html_both = changelog.standalone(changelog.build(listing))
+        html_nightly_only = changelog.standalone(changelog.build(listing[1:]))
+
+        state_js = """() => {
+          const s = document.querySelector('.stable-panel');
+          const n = document.querySelector('.nightly-panel');
+          const fw = (sel) => Number(getComputedStyle(document.querySelector(sel)).fontWeight);
+          return {
+            stable: getComputedStyle(s).display !== 'none',
+            nightly: getComputedStyle(n).display !== 'none',
+            tabStable: fw('.channel-switch a[href="#stable"]') >= 600,
+            tabNightly: fw('.channel-switch a[href="#nightly"]') >= 600,
+            tabAll: fw('.channel-switch a[href="#all"]') >= 600,
+          };
+        }"""
+
+        with tempfile.TemporaryDirectory() as tmp:
+            both_path = pathlib.Path(tmp) / "both.html"
+            nightly_path = pathlib.Path(tmp) / "nightly.html"
+            both_path.write_text(html_both)
+            nightly_path.write_text(html_nightly_only)
+
+            with sync_playwright() as p:
+                try:
+                    browser = p.chromium.launch(channel="chrome")
+                except Exception as exc:
+                    self.skipTest(f"chrome unavailable: {exc}")
+                try:
+                    page = browser.new_page(viewport={"width": 1280, "height": 900})
+                    cases = [
+                        ("", True, False, True, False, False),
+                        ("#stable", True, False, True, False, False),
+                        ("#nightly", False, True, False, True, False),
+                        ("#nightly-builds", False, True, False, True, False),
+                        ("#all", True, True, False, False, True),
+                        ("#v26.1201.7501", True, False, True, False, False),
+                        ("#v26.1204.8118-nightly", False, True, False, True, False),
+                        ("#unknown-hash", True, False, True, False, False),
+                    ]
+                    for frag, s_vis, n_vis, t_s, t_n, t_a in cases:
+                        with self.subTest(fragment=frag):
+                            page.goto(both_path.as_uri() + frag, wait_until="load")
+                            st = page.evaluate(state_js)
+                            self.assertEqual(
+                                (st["stable"], st["nightly"], st["tabStable"], st["tabNightly"], st["tabAll"]),
+                                (s_vis, n_vis, t_s, t_n, t_a),
+                            )
+
+                    # Verify compact rebuild note keeps 14px font and 0px paragraph margin (not overridden by .changelog-notes).
+                    page.goto(both_path.as_uri() + "#nightly", wait_until="load")
+                    rebuild_css = page.evaluate("""() => {
+                      const box = document.querySelector('.changelog-rebuild-note');
+                      const p = box.querySelector('p');
+                      return { fontSize: getComputedStyle(box).fontSize, marginTop: getComputedStyle(p).marginTop };
+                    }""")
+                    self.assertEqual(rebuild_css, {"fontSize": "14px", "marginTop": "0px"})
+
+                    # Print media shows both panels and hides the channel switcher.
+                    page.goto(both_path.as_uri(), wait_until="load")
+                    page.emulate_media(media="print")
+                    pr = page.evaluate("""() => ({
+                      stable: getComputedStyle(document.querySelector('.stable-panel')).display !== 'none',
+                      nightly: getComputedStyle(document.querySelector('.nightly-panel')).display !== 'none',
+                      navHidden: getComputedStyle(document.querySelector('.channel-switch')).display === 'none',
+                    })""")
+                    self.assertEqual(pr, {"stable": True, "nightly": True, "navHidden": True})
+                    page.emulate_media(media="screen")
+
+                    # Nightly-only fallback (data-default="nightly").
+                    page.goto(nightly_path.as_uri(), wait_until="load")
+                    st_n = page.evaluate(state_js)
+                    self.assertEqual((st_n["stable"], st_n["nightly"], st_n["tabNightly"]), (False, True, True))
+                    page.goto(nightly_path.as_uri() + "#unknown", wait_until="load")
+                    st_u = page.evaluate(state_js)
+                    self.assertEqual((st_u["stable"], st_u["nightly"], st_u["tabNightly"]), (False, True, True))
+                finally:
+                    browser.close()
 
 
 if __name__ == "__main__":

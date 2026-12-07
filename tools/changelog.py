@@ -23,7 +23,7 @@ from urllib.parse import urljoin
 from markdown_it import MarkdownIt
 import nh3
 
-from releases import REPO, channel, fetch_releases, pick
+from releases import REPO, channel, fetch_releases
 import render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -56,7 +56,7 @@ BOILERPLATE = re.compile(
     r"Channel/source and automated producer evidence:)", re.I,
 )
 LEGACY_SINCE_RE = re.compile(rf"^##\s+Changes since ({TAG_RE})\s*$", re.M)
-WHATS_NEW_HEADING_RE = re.compile(r"^#\s+What['’]s new in (\d{2}\.\d{3,4})\s*$")
+WHATS_NEW_HEADING_RE = re.compile(r"^#\s+What['’]s new in (\d{2}\.\d{3,4}(?:\.\d+)?)\s*$")
 DEV_SUMMARY_RE = re.compile(
     r"^Also \d+ (?:documentation|lab|test)(?:,\s*(?:documentation|lab|test))*"
     r"(?:\s+and\s+(?:documentation|lab|test))? changes?:",
@@ -249,37 +249,61 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         default=None,
     )
 
-    raw_sections: list[tuple[str | None, list]] = []
+    raw_sections: list[tuple[str | None, int | None, list]] = []
     if top_level is None:
-        raw_sections.append((None, list(tokens)))
+        raw_sections.append((None, None, list(tokens)))
     else:
         current_title: str | None = None
+        current_level: int | None = None
+        current_is_promoted_critical = False
         current_tokens: list = []
         i = 0
         while i < len(tokens):
             tok = tokens[i]
-            if tok.type == "heading_open" and tok.level == 0 and int(tok.tag[1:]) == top_level:
-                if current_title is not None or current_tokens:
-                    raw_sections.append((current_title, current_tokens))
+            if tok.type == "heading_open" and tok.level == 0:
+                h_level = int(tok.tag[1:])
                 inline = tokens[i + 1] if i + 1 < len(tokens) else None
-                current_title = _inline_text(inline) if inline else ""
-                current_tokens = []
-                i += 1
-                while i < len(tokens) and not (tokens[i].type == "heading_close" and tokens[i].level == 0):
+                h_title = _inline_text(inline) if inline else ""
+                h_cls = CATEGORY_MAP.get(_normalize_heading(h_title))
+                is_critical = h_cls is not None and h_cls[2] == "critical"
+                starts_section = (
+                    h_level == top_level
+                    or is_critical
+                    or (current_is_promoted_critical and current_level is not None and h_level <= current_level)
+                )
+                if starts_section:
+                    if current_title is not None or current_tokens:
+                        raw_sections.append((current_title, current_level, current_tokens))
+                    current_title = h_title
+                    current_level = h_level
+                    current_is_promoted_critical = is_critical and h_level > top_level
+                    current_tokens = []
                     i += 1
-                i += 1
-                continue
+                    while i < len(tokens) and not (tokens[i].type == "heading_close" and tokens[i].level == 0):
+                        i += 1
+                    i += 1
+                    continue
             current_tokens.append(tok)
             i += 1
         if current_title is not None or current_tokens:
-            raw_sections.append((current_title, current_tokens))
+            raw_sections.append((current_title, current_level, current_tokens))
 
     merged: dict[str, dict] = {}
     dev_subs: dict[str, dict] = {}
     dev_order: list[str] = []
     dev_first_index: int | None = None
 
-    for idx, (title, sec_tokens) in enumerate(raw_sections):
+    def _add_dev_sub(sub_key: str, sub_title: str, sub_tokens: list, sub_level: int | None, idx: int) -> None:
+        nonlocal dev_first_index
+        if dev_first_index is None:
+            dev_first_index = idx
+        if sub_key not in dev_subs:
+            dev_subs[sub_key] = {"title": sub_title, "tokens": list(sub_tokens), "level": sub_level}
+            dev_order.append(sub_key)
+        else:
+            dev_subs[sub_key]["tokens"].extend(sub_tokens)
+
+    for idx, (title, sec_level, sec_tokens) in enumerate(raw_sections):
         if title is None:
             if not sec_tokens:
                 continue
@@ -288,12 +312,23 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                 "index": idx,
                 "title": "",
                 "kind": "intro",
+                "level": None,
                 "tokens": sec_tokens,
             }
             continue
 
         norm = _normalize_heading(title)
         classified = CATEGORY_MAP.get(norm)
+        if classified is not None and classified[2] == "development":
+            _add_dev_sub(norm, title, sec_tokens, sec_level, idx)
+            continue
+
+        main_tokens, dev_tail = _split_dev_summary(list(sec_tokens))
+        if dev_tail:
+            _add_dev_sub("development", "Development", dev_tail, sec_level, idx)
+        if not main_tokens:
+            continue
+
         if classified is None:
             key = f"unknown:{idx}"
             merged[key] = {
@@ -301,50 +336,29 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                 "index": idx,
                 "title": title,
                 "kind": "product",
-                "tokens": list(sec_tokens),
+                "level": sec_level,
+                "tokens": main_tokens,
             }
-            continue
-
-        key, order, kind = classified
-        if kind == "development":
-            if dev_first_index is None:
-                dev_first_index = idx
-            sub_key = norm
-            if sub_key not in dev_subs:
-                dev_subs[sub_key] = {"title": title, "tokens": list(sec_tokens)}
-                dev_order.append(sub_key)
-            else:
-                dev_subs[sub_key]["tokens"].extend(sec_tokens)
         else:
-            main_tokens, dev_tail = _split_dev_summary(list(sec_tokens))
-            if dev_tail:
-                if dev_first_index is None:
-                    dev_first_index = idx
-                sub_key = "development"
-                if sub_key not in dev_subs:
-                    dev_subs[sub_key] = {"title": "Development", "tokens": list(dev_tail)}
-                    dev_order.append(sub_key)
-                else:
-                    dev_subs[sub_key]["tokens"].extend(dev_tail)
-            if not main_tokens:
-                continue
+            key, order, kind = classified
             if key not in merged:
                 merged[key] = {
                     "order": order,
                     "index": idx,
                     "title": title,
                     "kind": kind,
+                    "level": sec_level,
                     "tokens": main_tokens,
                 }
             else:
                 merged[key]["tokens"].extend(main_tokens)
 
     groups_with_sort: list[tuple[int, int, NoteGroup]] = []
-    child_base = (top_level + 1) if top_level is not None else None
 
     for item in merged.values():
         min_h = 4 if item["kind"] == "intro" else 5
-        rendered = sanitize_tokens(item["tokens"], min_heading=min_h, base_heading=child_base if min_h == 5 else None)
+        base_h = (item["level"] + 1) if (min_h == 5 and item["level"] is not None) else None
+        rendered = sanitize_tokens(item["tokens"], min_heading=min_h, base_heading=base_h)
         if not rendered:
             continue
         count = _list_item_count(item["tokens"])
@@ -360,7 +374,8 @@ def parse_notes(body: str | None) -> ReleaseNotes:
         rendered_subs: list[tuple[str, str, int | None]] = []
         for sub_key in dev_order:
             sub = dev_subs[sub_key]
-            sub_html = sanitize_tokens(sub["tokens"], min_heading=6, base_heading=child_base)
+            base_h = (sub["level"] + 1) if sub["level"] is not None else None
+            sub_html = sanitize_tokens(sub["tokens"], min_heading=6, base_heading=base_h)
             if not sub_html:
                 continue
             sub_count = _list_item_count(sub["tokens"])
@@ -499,24 +514,32 @@ def date(release: dict) -> str:
 
 
 def whats_new_version(path: pathlib.Path | None = None) -> str | None:
-    """Read the version family documented on guide/docs/whats-new.md, if unambiguous."""
+    """Read the version documented on guide/docs/whats-new.md, only when unambiguous."""
     target = path or (ROOT / "guide/docs/whats-new.md")
     if not target.exists():
         return None
-    for line in target.read_text().splitlines():
-        stripped = line.strip()
-        if not stripped:
-            continue
-        match = WHATS_NEW_HEADING_RE.match(stripped)
-        return match.group(1) if match else None
-    return None
+    tokens = MARKDOWN.parse(target.read_text())
+    h1_titles = [
+        _inline_text(tokens[i + 1])
+        for i, tok in enumerate(tokens)
+        if tok.type == "heading_open" and tok.tag == "h1" and tok.level == 0 and i + 1 < len(tokens)
+    ]
+    if len(h1_titles) != 1:
+        return None
+    match = WHATS_NEW_HEADING_RE.match(f"# {h1_titles[0]}")
+    return match.group(1) if match else None
 
 
-def _matches_guide_version(tag: str, guide_ver: str | None) -> bool:
-    if not guide_ver:
+def _matches_guide_version(releases: list[dict], guide_ver: str | None) -> bool:
+    if not guide_ver or not releases:
         return False
-    ver = tag[1:]
-    return ver == guide_ver or ver.rsplit(".", 1)[0] == guide_ver
+    latest_ver = releases[0]["tag_name"][1:]
+    if latest_ver == guide_ver:
+        return True
+    if latest_ver.rsplit(".", 1)[0] != guide_ver:
+        return False
+    family_matches = [r for r in releases if r["tag_name"][1:].rsplit(".", 1)[0] == guide_ver]
+    return len(family_matches) == 1
 
 
 def channel_summary(
@@ -550,7 +573,7 @@ def channel_summary(
         tag = latest["tag_name"]
         ver = html.escape(tag[1:])
         guide_link = ""
-        if _matches_guide_version(tag, guide_version):
+        if _matches_guide_version(releases, guide_version):
             gv = html.escape(guide_version)
             guide_link = f'\n    <a class="btn-quiet" href="{WHATS_NEW_URL}">What’s new in {gv} →</a>'
         return (
@@ -775,7 +798,8 @@ def build(listing) -> str:
         '<a href="https://app.put.gd/changelog" aria-current="page">Changelog</a>',
     )
     footer = re.search(r'<footer class="foot">.*?</footer>', home, re.S)[0]
-    stable_release, nightly_release = pick(listing)
+    stable_release = all_stable[0] if all_stable else None
+    nightly_release = all_nightly[0] if all_nightly else None
     shots = json.loads((PUBLIC / "_site/shots/shots.json").read_text())
     name, values = render.values({"stable": channel(stable_release), "nightly": channel(nightly_release)}, shots)
     footer = render.render(footer, name, values)

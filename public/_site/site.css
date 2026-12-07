@@ -189,7 +189,8 @@ code { font: 400 0.88em/1 var(--mono); }
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
   padding: 12px 0; background: var(--bg); border-bottom: 1px solid var(--border);
 }
-.channel-pill {
+.channel-switch .picker.channel-pill {
+  margin-top: 0; max-width: none;
   display: inline-flex; align-items: center; gap: 2px; padding: 4px;
   border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface);
 }
@@ -203,9 +204,9 @@ code { font: 400 0.88em/1 var(--mono); }
   font-size: 15px; line-height: 22px; color: var(--text-secondary); text-decoration: none; white-space: nowrap;
 }
 .channel-both:hover { color: var(--text); text-decoration: underline; }
-@media (max-height: 460px) { .channel-switch { position: static; } }
+@media (max-width: 359px), (max-height: 460px) { .channel-switch { position: static; } }
 
-.changelog article[id], .changelog #stable-notes, .changelog #nightly-builds { scroll-margin-top: 76px; }
+.changelog article[id], .changelog #stable-notes, .changelog #nightly-builds { scroll-margin-top: 84px; }
 .channel-panel { margin-top: 24px; }
 .stable-panel + .nightly-panel { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border-strong); }
 
@@ -245,16 +246,6 @@ code { font: 400 0.88em/1 var(--mono); }
 .release-links { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 14px; font-size: 14px; line-height: 20px; }
 .release-links a { color: var(--text-secondary); text-decoration: none; }
 .release-links a:hover { color: var(--text); text-decoration: underline; }
-
-.changelog-release-rebuild { padding: 14px 0; align-items: baseline; }
-.channel-banner + .changelog-release-rebuild { padding-top: 12px; }
-.changelog-release-rebuild .release-meta h3 { font-size: 15px; line-height: 22px; font-weight: 400; color: var(--text-secondary); }
-.changelog-release-rebuild .release-meta h3 a { color: var(--text-secondary); }
-.changelog-release-rebuild .release-date { margin-top: 2px; }
-.changelog-rebuild-note { font-size: 14px; line-height: 22px; color: var(--text-muted); }
-.changelog-rebuild-note p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
-.changelog-notes.changelog-rebuild-note a { color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
-.changelog-notes.changelog-rebuild-note a:hover { color: var(--text); text-decoration: underline; }
 
 .changelog-notes { overflow-wrap: anywhere; font-size: 15px; line-height: 24px; color: var(--text-secondary); }
 .changelog-notes strong { color: var(--text); font-weight: 600; }
@@ -315,6 +306,17 @@ code { font: 400 0.88em/1 var(--mono); }
 .changelog-notes li > a[href^="https://github.com/patrick-hudson/put.gd-desktop/issues/"]:hover {
   color: var(--text); text-decoration-color: currentColor;
 }
+
+.changelog-release-rebuild { padding: 14px 0; align-items: baseline; }
+.channel-banner + .changelog-release-rebuild { padding-top: 12px; }
+.changelog-release-rebuild .release-meta h3 { font-size: 15px; line-height: 22px; font-weight: 400; color: var(--text-secondary); }
+.changelog-release-rebuild .release-meta h3 a { color: var(--text-secondary); }
+.changelog-release-rebuild .release-date { margin-top: 2px; }
+.changelog-notes.changelog-rebuild-note { font-size: 14px; line-height: 22px; color: var(--text-muted); }
+.changelog-notes.changelog-rebuild-note p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.changelog-notes.changelog-rebuild-note a { color: var(--text-secondary); text-decoration: none; white-space: nowrap; }
+.changelog-notes.changelog-rebuild-note a:hover { color: var(--text); text-decoration: underline; }
+
 .changelog-archive { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--text-muted); }
 .changelog-archive a { color: var(--text-secondary); text-decoration: none; }
 .changelog-archive a:hover { color: var(--text); text-decoration: underline; }
@@ -377,6 +379,7 @@ code { font: 400 0.88em/1 var(--mono); }
 }
 
 @media (max-width: 640px) {
+  .changelog article[id], .changelog #stable-notes, .changelog #nightly-builds { scroll-margin-top: 124px; }
   .channel-banner { padding: 16px; }
   .channel-switch { gap: 8px 12px; }
   .channel-pill a { padding: 7px 14px; font-size: 14px; }
