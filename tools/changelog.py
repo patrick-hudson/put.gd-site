@@ -510,19 +510,28 @@ def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
              and i + 1 < len(tokens) and tokens[i + 1].content.strip().lower() == "downloads and sources"),
             None,
         )
-        # Prefer top-level paragraphs under Downloads and sources; otherwise scan top-level paragraphs
-        # (fenced/indented code blocks, blockquotes and list items are never level-0 paragraphs).
-        search_ranges = (
-            [tokens[downloads_idx + 1:], tokens[:downloads_idx]]
-            if downloads_idx is not None else [tokens]
-        )
+        # Prefer top-level paragraphs strictly inside Downloads and sources (bounded by the next h2);
+        # otherwise scan earlier then later top-level paragraphs (fenced/indented code, blockquotes
+        # and list items are never level-0 paragraphs).
+        if downloads_idx is not None:
+            downloads_end = next(
+                (j for j in range(downloads_idx + 1, len(tokens))
+                 if tokens[j].type == "heading_open" and tokens[j].tag == "h2" and tokens[j].level == 0),
+                len(tokens),
+            )
+            search_ranges = [tokens[downloads_idx + 1:downloads_end], tokens[:downloads_idx], tokens[downloads_end:]]
+        else:
+            search_ranges = [tokens]
         for span in search_ranges:
             for i, tok in enumerate(span):
                 if tok.type == "paragraph_open" and tok.level == 0 and i + 1 < len(span):
-                    match = compare_re.match(span[i + 1].content.strip())
-                    if match:
-                        candidate = match.group(1)
-                        break
+                    for line in span[i + 1].content.splitlines():
+                        match = compare_re.match(line.strip())
+                        if match:
+                            candidate = match.group(1)
+                            break
+                if candidate:
+                    break
             if candidate:
                 break
         if not candidate:

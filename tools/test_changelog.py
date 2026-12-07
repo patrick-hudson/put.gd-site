@@ -505,6 +505,32 @@ class Changelog(unittest.TestCase):
         )
         self.assertIsNone(changelog.compare_base(fenced_only))
 
+        # Subsequent line inside a multi-line top-level paragraph is recognized.
+        multiline = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                "## What's changed\n\n- Ok.\n\n"
+                "## Downloads and sources\n\n"
+                "Downloads: packages\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1124.6926...v26.1201.7501\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(multiline), "v26.1124.6926")
+
+        # Downloads-section preference stops at the next h2 so a later section cannot override earlier metadata.
+        bounded = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body=(
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1124.6926...v26.1201.7501\n\n"
+                "## Downloads and sources\n\nDownloads: packages\n\n"
+                "## Examples\n\n"
+                f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1001.1000...v26.1201.7501\n"
+            ),
+        )
+        self.assertEqual(changelog.compare_base(bounded), "v26.1124.6926")
+
     def test_missing_notes_and_deterministic_output(self):
         self.assertIn("No release notes provided.", changelog.build([stable(body=None)]))
         self.assertEqual(changelog.build([stable()]), changelog.build([stable()]))
@@ -823,11 +849,20 @@ class ChangelogBrowser(unittest.TestCase):
                             self.assertFalse(info["obscured"])
                     self.assertGreater(checked, 0)
 
-                    # No horizontal overflow at 320px viewport width (including header nav with User guide).
+                    # No horizontal overflow at 320px viewport width and mobile header preserves 16px horizontal gutters.
                     page.set_viewport_size({"width": 320, "height": 640})
                     page.goto(both_path.as_uri(), wait_until="load")
-                    dims = page.evaluate("() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth })")
+                    dims = page.evaluate("""() => {
+                      const cs = getComputedStyle(document.querySelector('.top-row'));
+                      return {
+                        sw: document.documentElement.scrollWidth,
+                        iw: window.innerWidth,
+                        pl: cs.paddingLeft,
+                        pr: cs.paddingRight,
+                      };
+                    }""")
                     self.assertLessEqual(dims["sw"], dims["iw"])
+                    self.assertEqual((dims["pl"], dims["pr"]), ("16px", "16px"))
                 finally:
                     browser.close()
 
