@@ -207,6 +207,7 @@ code { font: 400 0.88em/1 var(--mono); }
   font-size: 15px; line-height: 22px; color: var(--text-secondary); text-decoration: none; white-space: nowrap;
 }
 .channel-both:hover { color: var(--text); text-decoration: underline; }
+.channel-switch .channel-state { display: none; }
 @media (max-width: 359px), (max-height: 460px) { .channel-switch { position: static; } }
 
 .changelog article[id], .changelog #stable-notes, .changelog #nightly-builds, .channel-anchor-nightly,
@@ -373,6 +374,22 @@ code { font: 400 0.88em/1 var(--mono); }
     font-weight: 600;
     text-decoration: none;
   }
+
+  :is(
+    .changelog:has(#stable:target, .stable-panel:target, .stable-panel :target),
+    .changelog[data-default="stable"]:not(
+      :has(#all:target, #nightly:target, .nightly-panel:target, .nightly-panel :target)
+    )
+  ) .channel-switch a[href="#stable"] .channel-state,
+  :is(
+    .changelog:has(#nightly:target, .nightly-panel:target, .nightly-panel :target),
+    .changelog[data-default="nightly"]:not(
+      :has(#all:target, #stable:target, .stable-panel:target, .stable-panel :target)
+    )
+  ) .channel-switch a[href="#nightly"] .channel-state,
+  .changelog:has(#all:target) .channel-switch a[href="#all"] .channel-state {
+    display: inline;
+  }
 }
 
 @media (max-width: 880px) {
@@ -402,6 +419,15 @@ code { font: 400 0.88em/1 var(--mono); }
     margin-top: 32px !important;
     padding-top: 24px !important;
     border-top: 1px solid var(--border-strong) !important;
+  }
+  .changelog-disclosure::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  .changelog-disclosure > summary::before { content: "▾"; }
+  .changelog-disclosure > summary {
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
   }
 }
 

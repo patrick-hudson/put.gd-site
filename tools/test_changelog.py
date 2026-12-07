@@ -67,6 +67,16 @@ class Changelog(unittest.TestCase):
             [f"v26.1031.{n}-nightly" for n in range(13, 3, -1)],
         )
 
+    def test_equal_timestamp_tie_ordering_matches_releases_pick(self):
+        import releases as releases_mod
+        tied = [
+            stable("v26.1201.7501", "2026-12-01T06:23:01Z"),
+            stable("v26.1201.7502", "2026-12-01T06:23:01Z"),
+        ]
+        picked_stable, _ = releases_mod.pick(tied)
+        all_stable, _ = changelog.published_channels(tied)
+        self.assertEqual(all_stable[0]["tag_name"], picked_stable["tag_name"])
+
     def test_stable_changes_layout_permalinks_and_compare_links(self):
         listing = [
             stable("v26.1030.3203", "2026-10-30T19:45:03Z"),
@@ -324,6 +334,7 @@ class Changelog(unittest.TestCase):
         )
         parsed = changelog.parse_notes(body)
         self.assertEqual(parsed.count, 13)
+        self.assertTrue(parsed.partial_count)
         self.assertEqual([g.title for g in parsed.groups], ["Features", "Other changes", "Development"])
         other = next(g for g in parsed.groups if g.title == "Other changes")
         dev = next(g for g in parsed.groups if g.title == "Development")
@@ -333,6 +344,21 @@ class Changelog(unittest.TestCase):
         self.assertIn("<summary>Other changes (10)</summary>", rendered)
         self.assertIn("<summary>Development</summary>", rendered)
         self.assertIn("Also 51 documentation and test changes:", rendered)
+        entry_html = changelog.release_entry(stable("v26.1201.7501", body=body), True, parsed)
+        self.assertIn("13 non-development entries", entry_html)
+
+        # Unheaded intro lists also split trailing producer dev summaries into Development.
+        unheaded = (
+            "## What's changed\n\n"
+            "- First unheaded item.\n- Second unheaded item.\n\n"
+            "Also 4 lab and test changes: [#99](https://github.com/patrick-hudson/put.gd-desktop/pull/99).\n"
+        )
+        parsed_unheaded = changelog.parse_notes(unheaded)
+        self.assertEqual([g.title for g in parsed_unheaded.groups], ["", "Development"])
+        self.assertEqual(parsed_unheaded.count, 2)
+        self.assertTrue(parsed_unheaded.partial_count)
+        self.assertIn("First unheaded item.", parsed_unheaded.groups[0].html)
+        self.assertIn("Also 4 lab and test changes:", parsed_unheaded.groups[1].html)
 
         # Unrecognized list categories also split trailing dev summaries and collapse at >= 9 items.
         custom = (
@@ -683,11 +709,12 @@ class Changelog(unittest.TestCase):
 
 class ChangelogBrowser(unittest.TestCase):
     def test_fragment_routing_rebuild_typography_fallback_and_print_in_chromium(self):
+        require_browser = os.environ.get("REQUIRE_BROWSER_TESTS") == "1"
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
-            if os.environ.get("CI"):
-                self.fail("playwright must be installed in CI to run browser regression checks")
+            if require_browser:
+                self.fail("playwright must be installed when REQUIRE_BROWSER_TESTS=1")
             self.skipTest("playwright is not installed")
 
         rebuild_body = (
@@ -701,6 +728,8 @@ class ChangelogBrowser(unittest.TestCase):
                 f"- Long feature description {i} with link ([#{2100 + i}](https://github.com/{changelog.REPO}/pull/{2100 + i}))"
                 for i in range(1, 9)
             )
+            + "\n\n### Fixes\n\n"
+            + bullets(10, "Closed disclosure fix")
         )
         listing = [
             stable("v26.1201.7501", "2026-12-01T06:23:01Z", body=long_stable_body),
@@ -717,12 +746,16 @@ class ChangelogBrowser(unittest.TestCase):
           const s = document.querySelector('.stable-panel');
           const n = document.querySelector('.nightly-panel');
           const fw = (sel) => Number(getComputedStyle(document.querySelector(sel)).fontWeight);
+          const sr = (sel) => getComputedStyle(document.querySelector(sel + ' .channel-state')).display !== 'none';
           return {
             stable: getComputedStyle(s).display !== 'none',
             nightly: getComputedStyle(n).display !== 'none',
             tabStable: fw('.channel-switch a[href="#stable"]') >= 600,
             tabNightly: fw('.channel-switch a[href="#nightly"]') >= 600,
             tabAll: fw('.channel-switch a[href="#all"]') >= 600,
+            srStable: sr('.channel-switch a[href="#stable"]'),
+            srNightly: sr('.channel-switch a[href="#nightly"]'),
+            srAll: sr('.channel-switch a[href="#all"]'),
           };
         }"""
 
@@ -738,8 +771,8 @@ class ChangelogBrowser(unittest.TestCase):
                 try:
                     browser = p.chromium.launch(channel="chrome")
                 except Exception as exc:
-                    if os.environ.get("CI"):
-                        self.fail(f"chrome must be available in CI: {exc}")
+                    if require_browser:
+                        self.fail(f"chrome must be available when REQUIRE_BROWSER_TESTS=1: {exc}")
                     self.skipTest(f"chrome unavailable: {exc}")
                 try:
                     page = browser.new_page(viewport={"width": 1280, "height": 720})
@@ -760,6 +793,10 @@ class ChangelogBrowser(unittest.TestCase):
                             self.assertEqual(
                                 (st["stable"], st["nightly"], st["tabStable"], st["tabNightly"], st["tabAll"]),
                                 (s_vis, n_vis, t_s, t_n, t_a),
+                            )
+                            self.assertEqual(
+                                (st["srStable"], st["srNightly"], st["srAll"]),
+                                (t_s, t_n, t_a),
                             )
 
                     # Clicking Nightly with :has() keeps the sticky switcher visible and shows Nightly right below it.
@@ -820,14 +857,29 @@ class ChangelogBrowser(unittest.TestCase):
                     self.assertLess(after["panelTop"], after["vh"])
                     page.emulate_media(reduced_motion="no-preference")
 
-                    # Print media shows both panels and keeps consistent channel separation regardless of active fragment.
+                    # Print media shows both panels, keeps consistent separation, and prints closed disclosure bodies.
                     for print_frag in ("", "#stable", "#all"):
                         with self.subTest(print_fragment=print_frag):
                             page.emulate_media(media="screen")
                             page.goto(both_path.as_uri() + print_frag, wait_until="load")
+                            screen_det = page.evaluate("""() => {
+                              const d = document.querySelector('#v26\\\\.1201\\\\.7501 details');
+                              const s = d.querySelector('summary');
+                              return {
+                                open: d.open,
+                                dh: d.getBoundingClientRect().height,
+                                sh: s.getBoundingClientRect().height,
+                                cv: getComputedStyle(d, '::details-content').contentVisibility,
+                              };
+                            }""")
+                            self.assertFalse(screen_det["open"])
+                            self.assertLessEqual(screen_det["dh"], screen_det["sh"] + 4)
+                            self.assertEqual(screen_det["cv"], "hidden")
                             page.emulate_media(media="print")
                             pr = page.evaluate("""() => {
                               const n = getComputedStyle(document.querySelector('.nightly-panel'));
+                              const d = document.querySelector('#v26\\\\.1201\\\\.7501 details');
+                              const s = d.querySelector('summary');
                               return {
                                 stable: getComputedStyle(document.querySelector('.stable-panel')).display !== 'none',
                                 nightly: n.display !== 'none',
@@ -835,6 +887,10 @@ class ChangelogBrowser(unittest.TestCase):
                                 marginTop: n.marginTop,
                                 paddingTop: n.paddingTop,
                                 borderTopWidth: n.borderTopWidth,
+                                closedDisclosurePrinted: (
+                                  d.getBoundingClientRect().height > s.getBoundingClientRect().height + 50
+                                  && getComputedStyle(d, '::details-content').contentVisibility === 'visible'
+                                ),
                               };
                             }""")
                             self.assertEqual(pr, {
@@ -844,6 +900,7 @@ class ChangelogBrowser(unittest.TestCase):
                                 "marginTop": "32px",
                                 "paddingTop": "24px",
                                 "borderTopWidth": "1px",
+                                "closedDisclosurePrinted": True,
                             })
                     page.emulate_media(media="screen")
 

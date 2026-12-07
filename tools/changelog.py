@@ -119,6 +119,7 @@ class ReleaseNotes:
     state: Literal["listed", "no_pr", "missing", "empty"]
     groups: tuple[NoteGroup, ...]
     count: int | None
+    partial_count: bool = False
 
 
 def _published_dt(release: dict) -> dt.datetime:
@@ -312,15 +313,18 @@ def parse_notes(body: str | None) -> ReleaseNotes:
 
     for idx, (title, sec_level, sec_tokens) in enumerate(raw_sections):
         if title is None:
-            if not sec_tokens:
+            main_tokens, dev_tail = _split_dev_summary(list(sec_tokens))
+            if dev_tail:
+                _add_dev_sub("development", "Development", list(dev_tail), None, idx)
+            if not main_tokens:
                 continue
-            _shift_headings(sec_tokens, min_heading=4, base_heading=None)
+            _shift_headings(main_tokens, min_heading=4, base_heading=None)
             merged["intro"] = {
                 "order": 0,
                 "index": idx,
                 "title": "",
                 "kind": "intro",
-                "tokens": sec_tokens,
+                "tokens": main_tokens,
             }
             continue
 
@@ -414,11 +418,14 @@ def parse_notes(body: str | None) -> ReleaseNotes:
     non_dev = [g for g in groups if g.kind != "development"]
     if all(g.count is not None for g in groups):
         total = sum(g.count for g in groups)
+        partial = False
     elif non_dev and all(g.count is not None for g in non_dev):
         total = sum(g.count for g in non_dev)
+        partial = True
     else:
         total = None
-    return ReleaseNotes(state="listed", groups=groups, count=total)
+        partial = False
+    return ReleaseNotes(state="listed", groups=groups, count=total, partial_count=partial)
 
 
 def render_groups(groups: tuple[NoteGroup, ...]) -> str:
@@ -469,9 +476,11 @@ def notes(body: str | None) -> str:
 
 def published_channels(listing) -> tuple[list[dict], list[dict]]:
     """Return full (stable, nightly) lists of valid published releases, newest first."""
+    # Match releases.pick() tie ordering (stable sort by published_at descending) so
+    # the banner's Latest release always matches the /dl/<channel>/ download target.
     published = sorted(
         (r for r in listing if not r.get("draft") and r.get("published_at")),
-        key=lambda r: (_published_dt(r), r.get("tag_name", "")),
+        key=_published_dt,
         reverse=True,
     )
     stable = [r for r in published if CALVER.fullmatch(r["tag_name"]) and not r["prerelease"]]
@@ -767,7 +776,10 @@ def release_entry(
     count_suffix = ""
     if parsed.count is not None and parsed.count > 0:
         noun = "entry" if parsed.count == 1 else "entries"
-        count_suffix = f" · {parsed.count} {noun}"
+        if parsed.partial_count:
+            count_suffix = f" · {parsed.count} non-development {noun}"
+        else:
+            count_suffix = f" · {parsed.count} {noun}"
 
     links = [f'      <a href="{release_url(release)}">Downloads &amp; checksums →</a>']
     if resolved_base:
