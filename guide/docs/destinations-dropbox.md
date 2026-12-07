@@ -76,7 +76,7 @@ Official put.gd packages include a built-in Dropbox App key so **Sign in with Dr
 
 1. Under **Where files go**, choose where uploads land in **Upload folder**:
     - Keep **App folder (/Apps/put.gd)** to upload to the App folder root (or the root of your custom app's App folder).
-    - Or pick an existing subfolder, or click **New folder…** (enter a folder name such as `Screenshots` and click **Create folder**) to organize uploads into a subfolder. Click **Refresh folders** if you added or renamed a subfolder in Dropbox.
+    - Or pick an existing subfolder, or click **New folder…** (enter a folder name such as `Screenshots` and click **Create folder**) to organize uploads into a subfolder. Click the refresh icon beside **Upload folder** if you added or renamed a subfolder in Dropbox.
 2. Under **Links**, choose what happens after each upload:
     - **Create a share link** (default): creates a public Dropbox share link after upload and copies it according to [**Settings → Save & share → After uploading**](settings.md#save-share).
     - **Keep private (upload only)**: uploads the file into your App folder with no share link and leaves your clipboard unchanged.
@@ -98,17 +98,17 @@ You can override sharing per capture action in [Settings → Save & share](setti
 
 ## What the test does
 
-- **Test upload and link** (share-link mode): uploads a small test file into your chosen folder, creates and verifies a public share link, checks that it opens anonymously without signing in, revokes the test share link, and deletes the test file using Dropbox's atomic revision check (`parent_rev`).
-- **Test upload** (private mode): skips share-link creation and anonymous link checking; uploads a small test file and deletes it with Dropbox's atomic revision check (`parent_rev`).
-- If cleanup can't be confirmed (for example after a network drop during cleanup), check your Dropbox App folder for any leftover `putgd-test-*` file.
+- **Test upload and link** (share-link mode): uploads a small test file into your chosen folder, creates and verifies a public share link, checks that it opens anonymously without signing in, attempts to revoke the test share link (only after verifying the link belongs to that test file), and attempts to delete the test file using Dropbox's atomic revision check (`parent_rev`).
+- **Test upload** (private mode): skips share-link creation and anonymous link checking; uploads a small test file and attempts to delete it with Dropbox's atomic revision check (`parent_rev`).
+- If test link revocation or file deletion can't be confirmed (for example if link identity couldn't be verified or a network drop interrupted cleanup), check your Dropbox App folder for any leftover `putgd-test-*` file and check its shared links in Dropbox.
 
 ## Common mistakes
 
 - **Redirect URI mismatch with a custom App key:** Register all four exact loopback URLs (`http://127.0.0.1:45821/callback` through `http://127.0.0.1:45824/callback`) under **OAuth 2 → Redirect URIs** in the Dropbox App Console. Do not use `localhost`, `https://` or a trailing slash.
-- **Missing scopes after editing permissions:** After checking all five required scopes (`account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read`, `sharing.write`) on the **Permissions** tab, click **Submit** before signing in, then click **Sign in again…** in put.gd.
+- **Missing scopes after editing permissions:** After checking all five required scopes (`account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read`, `sharing.write`) on the **Permissions** tab, click **Submit** before signing in, then click **Sign in with Dropbox…** (or **Sign in again…** if already signed in) in put.gd.
 - **Looking for an App secret field:** Dropbox public-client PKCE uses no App secret. Paste only the **App key** into put.gd's **App key** field.
 - **Dropbox team blocks public links:** Some Dropbox Business teams disable public ("anyone with the link") sharing. Switch **Links** to **Keep private (upload only)** or ask your Dropbox team admin about external link sharing.
-- **Selected subfolder deleted or renamed in Dropbox:** Click **Refresh folders**, then pick **App folder (/Apps/put.gd)**, choose another subfolder, or click **New folder…**.
+- **Selected subfolder deleted or renamed in Dropbox:** Click the refresh icon beside **Upload folder**, then pick **App folder (/Apps/put.gd)**, choose another subfolder, or click **New folder…**.
 - **File with the same name already exists:** Dropbox uploads are create-only and never overwrite an existing file. Under [**Settings → Save & share → File names → When a name exists**](settings.md#save-share), choose **Add a unique suffix** or **Skip duplicate names**.
 
 ## Good to know
