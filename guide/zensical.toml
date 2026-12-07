@@ -26,6 +26,7 @@ nav = [
     { "Cloudflare R2" = "destinations-r2.md" },
     { "Backblaze B2" = "destinations-b2.md" },
     { "Google Cloud Storage" = "destinations-gcs.md" },
+    { "Dropbox" = "destinations-dropbox.md" },
     { "Google Drive" = "destinations-gdrive.md" },
     { "Proton Drive" = "destinations-proton.md" },
     { "Nextcloud and WebDAV" = "destinations-nextcloud.md" },

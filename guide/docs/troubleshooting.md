@@ -32,8 +32,8 @@ The desktop may not have given put.gd that key.
 Your storage refused the request, usually because the credentials lack a permission.
 
 1. In **Destinations**, check the bucket or folder and credentials.
-2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). For Google Drive, click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked, and if the **Upload folder** is missing, choose **My Drive (root)**, pick another folder or click **New folder…**.
-3. In History, click **Retry upload** on the item's row.
+2. On S3, ask the bucket owner for `s3:GetObject` and `s3:PutObject`, plus `s3:PutObjectAcl` for public-read. On Google Cloud Storage, grant the service account `storage.objects.create`, `storage.objects.get` and `storage.objects.delete` on the bucket (such as **Storage Object User** or **Storage Object Admin**). For Dropbox (nightly), click **Sign in with Dropbox…** (or **Sign in again…**) if access expired or was revoked. For Google Drive (nightly), click **Sign in with Google…** (or **Sign in again…**) if access expired or was revoked.
+3. In History, click **Retry upload** on the item's row. If the upload failed because the **Upload folder** on Dropbox or Google Drive was deleted, changing **Upload folder** in **Destinations** applies to new uploads—retrying an existing failed item still targets its original folder, so start a new upload after picking **App folder (/Apps/put.gd)**, **My Drive (root)**, another folder or **New folder…**.
 
 ## The public link does not open
 
@@ -63,6 +63,18 @@ The file is in your Nextcloud, but the share link couldn't be made. Your Nextclo
 
 1. Fix the cause, or ask your Nextcloud's admin.
 2. In History, select the item and click **Finish share link**. Nothing uploads again.
+
+## Dropbox sign-in, folder or sharing fails
+
+Dropbox is available in [nightly builds](index.md#stable-or-nightly); see the [Dropbox setup walkthrough](destinations-dropbox.md) for full steps.
+
+- **Missing App key or sign-in rejected:** on builds without a built-in Dropbox App key, enter an **App folder** App key from the Dropbox App Console under **Credentials** (no App secret is used), click **Save to keychain** or **Use for this session**, make sure all four exact loopback redirect URIs (`http://127.0.0.1:45821/callback` through `45824/callback`) and all five required scopes are saved, and then click **Sign in with Dropbox…**.
+- **Locked credentials, expired session or account mismatch:** if your saved Dropbox credentials are locked, click **Unlock saved credentials** in **Destinations** (or [History](history.md)). If access expired or was revoked, click **Sign in with Dropbox…** (or **Sign in again…**) in **Destinations** and allow access. To retry or manage an existing upload, sign in with the same Dropbox account and App key it was originally uploaded with—signing in with a different Dropbox account or App key cannot recover an upload bound to the original account or app.
+- **Subfolder missing or name already exists:** if your subfolder was deleted or renamed in Dropbox, click the refresh icon beside **Upload folder** and pick **App folder (/Apps/put.gd)**, another subfolder or **New folder…** (this applies to new uploads; retrying an existing failed item still targets its original folder). Because Dropbox uploads never overwrite existing files, choose **Add a unique suffix** or **Skip duplicate names** under [**Settings → Save & share → File names**](settings.md#save-share).
+- **Dropbox storage full:** free up space in your Dropbox account, then click **Retry upload** in [History](history.md).
+- **Interrupted upload stays Upload status unknown:** if a Dropbox upload was interrupted before it finished, clicking **Retry upload** checks Dropbox first. If the file isn't there, put.gd uploads it; if an identically sized, matching file already exists at that path, put.gd leaves it as **Upload status unknown** rather than assuming the file is its own—check your Dropbox App folder first.
+- **Upload has no link or team policy blocks sharing:** the file is in your Dropbox App folder, but its share link couldn't be made (for example a Dropbox team policy blocks public links). Fix the cause, then select the item in [History](history.md) and click **Finish share link** (nothing uploads again). To skip share links on future uploads, switch **Links** to **Keep private (upload only)** in **Destinations** and make sure [**Settings → Save & share → Sharing**](settings.md#save-share) (and any per-action exceptions) are set to **Destination default** or **Keep private**, rather than **Create a share link** (this does not clear an existing item's unfinished link state).
+- **Sign-out busy or couldn't revoke remotely:** if another Dropbox request or token refresh is still running, wait a moment and click **Sign out** again. Local sign-out still finishes if remote revocation fails (for example while offline) or is conservatively skipped because another saved destination shares the same Dropbox account and App key—or uses the same Dropbox account while its saved credentials are locked or unavailable. If you want to revoke access in Dropbox manually under **Settings → Connected apps**, sign out or remove any other destination sharing that same Dropbox account and App key first (or disconnect the corresponding app only if you accept that any destination still using it will lose access until you sign in again).
 
 ## Google Drive sign-in, folder or sharing fails
 
