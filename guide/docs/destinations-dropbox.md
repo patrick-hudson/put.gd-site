@@ -79,22 +79,22 @@ Official put.gd packages include a built-in Dropbox App key so **Sign in with Dr
     - Or pick an existing subfolder, or click **New folder…** (enter a folder name such as `Screenshots` and click **Create folder**) to organize uploads into a subfolder. Click the refresh icon beside **Upload folder** if you added or renamed a subfolder in Dropbox.
 2. Under **Links**, choose what happens after each upload:
     - **Create a share link** (default): creates a public Dropbox share link after upload and copies it according to [**Settings → Save & share → After uploading**](settings.md#save-share).
-    - **Keep private (upload only)**: uploads the file into your App folder with no share link and leaves your clipboard unchanged.
+    - **Keep private (upload only)**: uploads the file into your App folder with no share link and leaves your clipboard unchanged. This applies when [**Settings → Save & share → Sharing**](settings.md#save-share) is set to **Destination default**; an explicit **Create a share link** setting there (or on a per-action exception) still creates a link.
 3. Click **Test upload and link** (shown as **Test upload** in private mode).
 4. Once the test passes, click **Make default**.
 
 ## Links
 
 - **Create a share link** (default): creates a public Dropbox share link after the upload finishes (anyone with the link can view the file in Dropbox) and copies it per [**Settings → Save & share → After uploading**](settings.md#save-share).
-- **Keep private (upload only)**: uploads into your App folder without creating a share link and leaves your clipboard untouched.
+- **Keep private (upload only)**: uploads into your App folder without creating a share link and leaves your clipboard untouched when [**Settings → Save & share → Sharing**](settings.md#save-share) is **Destination default** (an explicit **Create a share link** setting there or on an action exception still creates a link).
 
-You can override sharing per capture action in [Settings → Save & share](settings.md#save-share). In [History](history.md), use **Create share link**, **Finish share link** (when an upload arrived without its link), **Inspect link** or **Revoke link…** (disables the Dropbox share link while keeping the file in your App folder).
+You can override sharing globally or per capture action in [Settings → Save & share](settings.md#save-share). In [History](history.md), use **Create share link**, **Finish share link** (when an upload arrived without its link), **Inspect link** or **Revoke link…** (disables the Dropbox share link while keeping the file in your App folder).
 
 ## Credentials and signing out
 
 - **System keychain** saves your Dropbox tokens and any custom App key across restarts; **This session only** keeps them in memory until put.gd closes. See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
 - Each destination binds its session to the signed-in Dropbox account and App key. Signing in again as a **different Dropbox account** resets **Upload folder** to **App folder (/Apps/put.gd)** so uploads can't land in the wrong account's folder.
-- **Sign out** revokes your Dropbox token and clears your local session while keeping any custom App key so signing back in stays one click away (**Clear** removes the custom App key; **Remove destination…** erases both). If another saved Dropbox destination shares that same Dropbox account and App key—or uses the same Dropbox account while its saved credentials are locked or unavailable—put.gd conservatively skips remote revocation so the other destination stays connected, so Dropbox access may remain active even after local sign-out. If remote revocation is skipped or fails (for example offline), local sign-out or removal still completes—to ensure access is revoked, disconnect the corresponding app in your Dropbox Account under **Settings → Connected apps**.
+- **Sign out** revokes your Dropbox token and clears your local session while keeping any custom App key so signing back in stays one click away (**Clear** removes the custom App key; **Remove destination…** erases both). If another saved Dropbox destination shares that same Dropbox account and App key—or uses the same Dropbox account while its saved credentials are locked or unavailable—put.gd conservatively skips remote revocation so the other destination stays connected, meaning Dropbox access may remain active even after local sign-out. If remote revocation fails (for example offline), local sign-out or removal still completes. When you want to revoke access in Dropbox manually under **Settings → Connected apps**, sign out or remove any other destination sharing that same Dropbox account and App key first (or proceed only if you accept that it will lose access until you sign in again).
 
 ## What the test does
 
