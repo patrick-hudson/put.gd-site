@@ -76,7 +76,7 @@ class Changelog(unittest.TestCase):
         page = changelog.build(listing)
         self.assertIn('data-default="stable"', page)
         self.assertIn('id="stable" class="channel-anchor"', page)
-        self.assertIn('id="nightly" class="channel-anchor"', page)
+        self.assertIn('id="nightly" class="channel-anchor channel-anchor-nightly"', page)
         self.assertIn('id="all" class="channel-anchor"', page)
         self.assertLess(page.index('id="v26.1031.3384"'), page.index('id="v26.1030.3203"'))
         self.assertLess(page.index('id="v26.1030.3203"'), page.index('id="nightly-builds"'))
@@ -253,19 +253,31 @@ class Changelog(unittest.TestCase):
                 self.assertNotIn("<details", rendered)
 
         # Critical heading nested deeper than top-level still promotes to an always-open warning callout,
-        # without swallowing a subsequent sibling heading at the same depth.
+        # and successive sibling headings at that depth stay partitioned (never swallowed into each other).
         varied = (
             "## Features\n\n- Main feature.\n\n"
             "### Security\n\n- Tightened sanitizer.\n\n"
-            "### Extra notes\n\n- Follow-up note.\n\n"
-            "## Fixes\n\n- Bug fixed."
+            "### Fixes\n\n- Bug fixed.\n\n"
+            "### Documentation\n\n- Internal documentation.\n\n"
+            "## Other changes\n\n### Nested detail\n\n- Detail item."
         )
         parsed_varied = changelog.parse_notes(varied)
-        self.assertEqual([g.title for g in parsed_varied.groups], ["Security", "Features", "Fixes", "Extra notes"])
+        self.assertEqual(
+            [g.title for g in parsed_varied.groups],
+            ["Security", "Features", "Fixes", "Other changes", "Development"],
+        )
         sec = parsed_varied.groups[0]
         self.assertEqual(sec.kind, "critical")
         self.assertIn("Tightened sanitizer.", sec.html)
-        self.assertNotIn("Follow-up note.", sec.html)
+        self.assertNotIn("Bug fixed.", sec.html)
+        fixes = next(g for g in parsed_varied.groups if g.title == "Fixes")
+        self.assertIn("Bug fixed.", fixes.html)
+        self.assertNotIn("Internal documentation.", fixes.html)
+        other = next(g for g in parsed_varied.groups if g.title == "Other changes")
+        self.assertIn("<h5>Nested detail</h5>", other.html)
+        dev = next(g for g in parsed_varied.groups if g.title == "Development")
+        self.assertEqual(dev.kind, "development")
+        self.assertIn("Internal documentation.", dev.html)
 
         mixed_body = f"### Changed\n\nFor anyone moving from nightly:\n\n{bullets(12)}"
         parsed = changelog.parse_notes(mixed_body)
@@ -545,13 +557,18 @@ class Changelog(unittest.TestCase):
             before_seasons.index(".changelog-notes p,"),
             before_seasons.index(".changelog-notes.changelog-rebuild-note p {"),
         )
-        # Committed public/changelog.html uses the redesigned layout and keeps published history.
+        # Committed public/changelog.html uses the redesigned layout and keeps published Stable + Nightly history.
         committed = (changelog.PUBLIC / "changelog.html").read_text()
         self.assertIn('class="picker channel-pill"', committed)
         self.assertIn('data-default="stable"', committed)
         parsed = Elements(committed)
         articles = [attrs for tag, attrs in parsed.elements if tag == "article"]
-        self.assertGreaterEqual(len(articles), 1)
+        ids = [attrs["id"] for attrs in articles]
+        stable_ids = [i for i in ids if not i.endswith("-nightly")]
+        nightly_ids = [i for i in ids if i.endswith("-nightly")]
+        self.assertGreaterEqual(len(stable_ids), 3)
+        self.assertGreaterEqual(len(nightly_ids), 5)
+        self.assertIn(f"put.gd {stable_ids[0][1:]}", committed)
         for attrs in articles:
             self.assertNotIn("pkg", attrs.get("class", "").split())
         self.assertFalse(parsed.nested_details)
@@ -559,10 +576,12 @@ class Changelog(unittest.TestCase):
 
 
 class ChangelogBrowser(unittest.TestCase):
-    def test_fragment_routing_rebuild_typography_and_print_in_chromium(self):
+    def test_fragment_routing_rebuild_typography_fallback_and_print_in_chromium(self):
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
+            if os.environ.get("CI"):
+                self.fail("playwright must be installed in CI to run browser regression checks")
             self.skipTest("playwright is not installed")
 
         rebuild_body = (
@@ -570,13 +589,17 @@ class ChangelogBrowser(unittest.TestCase):
             "## Downloads and sources\n\n"
             f"Full comparison: https://github.com/{changelog.REPO}/compare/v26.1204.8118-nightly...v26.1206.8135-nightly\n"
         )
+        long_stable_body = "## What's changed\n\n### Features\n\n" + bullets(8, "Long feature description " * 4)
         listing = [
-            stable("v26.1201.7501", "2026-12-01T06:23:01Z", body="## What's changed\n\n### Features\n\n- Feature A."),
+            stable("v26.1201.7501", "2026-12-01T06:23:01Z", body=long_stable_body),
+            stable("v26.1124.6926", "2026-11-24T06:23:01Z", body=long_stable_body),
             dict(release("v26.1206.8135-nightly", "2026-12-06T18:55:17Z"), body=rebuild_body),
             dict(release("v26.1204.8118-nightly", "2026-12-04T07:37:51Z"), body="## What's changed\n\n### Fixes\n\n- Fix B."),
         ]
         html_both = changelog.standalone(changelog.build(listing))
-        html_nightly_only = changelog.standalone(changelog.build(listing[1:]))
+        html_nightly_only = changelog.standalone(changelog.build(listing[2:]))
+        # Simulate a browser without CSS :has() support by disabling the @supports block.
+        html_no_has = html_both.replace("@supports selector(:has(*))", "@supports selector(:not-a-real-selector(*))")
 
         state_js = """() => {
           const s = document.querySelector('.stable-panel');
@@ -594,16 +617,20 @@ class ChangelogBrowser(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             both_path = pathlib.Path(tmp) / "both.html"
             nightly_path = pathlib.Path(tmp) / "nightly.html"
+            no_has_path = pathlib.Path(tmp) / "no-has.html"
             both_path.write_text(html_both)
             nightly_path.write_text(html_nightly_only)
+            no_has_path.write_text(html_no_has)
 
             with sync_playwright() as p:
                 try:
                     browser = p.chromium.launch(channel="chrome")
                 except Exception as exc:
+                    if os.environ.get("CI"):
+                        self.fail(f"chrome must be available in CI: {exc}")
                     self.skipTest(f"chrome unavailable: {exc}")
                 try:
-                    page = browser.new_page(viewport={"width": 1280, "height": 900})
+                    page = browser.new_page(viewport={"width": 1280, "height": 720})
                     cases = [
                         ("", True, False, True, False, False),
                         ("#stable", True, False, True, False, False),
@@ -623,14 +650,63 @@ class ChangelogBrowser(unittest.TestCase):
                                 (s_vis, n_vis, t_s, t_n, t_a),
                             )
 
-                    # Verify compact rebuild note keeps 14px font and 0px paragraph margin (not overridden by .changelog-notes).
-                    page.goto(both_path.as_uri() + "#nightly", wait_until="load")
+                    # Clicking Nightly with :has() keeps the sticky switcher visible and shows Nightly right below it.
+                    page.goto(both_path.as_uri(), wait_until="load")
+                    page.click('.channel-switch a[href="#nightly"]')
+                    geom = page.evaluate("""() => {
+                      const nav = document.querySelector('.channel-switch').getBoundingClientRect();
+                      const panel = document.querySelector('.nightly-panel').getBoundingClientRect();
+                      return { navTop: nav.top, navBottom: nav.bottom, panelTop: panel.top };
+                    }""")
+                    self.assertGreaterEqual(geom["navTop"], 0)
+                    self.assertGreaterEqual(geom["panelTop"], geom["navBottom"] - 1)
+
+                    # Verify compact rebuild note keeps 14px/22px, muted color, and 0px vertical paragraph margins.
                     rebuild_css = page.evaluate("""() => {
                       const box = document.querySelector('.changelog-rebuild-note');
                       const p = box.querySelector('p');
-                      return { fontSize: getComputedStyle(box).fontSize, marginTop: getComputedStyle(p).marginTop };
+                      const regular = document.querySelector('#v26\\\\.1204\\\\.8118-nightly .changelog-notes');
+                      const probe = document.createElement('span');
+                      probe.style.color = 'var(--text-muted)';
+                      document.body.appendChild(probe);
+                      const muted = getComputedStyle(probe).color;
+                      probe.remove();
+                      return {
+                        fontSize: getComputedStyle(box).fontSize,
+                        lineHeight: getComputedStyle(box).lineHeight,
+                        color: getComputedStyle(box).color,
+                        mutedColor: muted,
+                        regularColor: getComputedStyle(regular).color,
+                        marginTop: getComputedStyle(p).marginTop,
+                        marginBottom: getComputedStyle(p).marginBottom,
+                      };
                     }""")
-                    self.assertEqual(rebuild_css, {"fontSize": "14px", "marginTop": "0px"})
+                    self.assertEqual(rebuild_css["fontSize"], "14px")
+                    self.assertEqual(rebuild_css["lineHeight"], "22px")
+                    self.assertEqual(rebuild_css["marginTop"], "0px")
+                    self.assertEqual(rebuild_css["marginBottom"], "0px")
+                    self.assertEqual(rebuild_css["color"], rebuild_css["mutedColor"])
+                    self.assertNotEqual(rebuild_css["color"], rebuild_css["regularColor"])
+
+                    # Without :has(), both channels stay visible and clicking Nightly navigates to the Nightly panel.
+                    page.emulate_media(reduced_motion="reduce")
+                    page.goto(no_has_path.as_uri(), wait_until="load")
+                    before_y = page.evaluate("() => window.scrollY")
+                    both_vis = page.evaluate("""() => ({
+                      stable: getComputedStyle(document.querySelector('.stable-panel')).display !== 'none',
+                      nightly: getComputedStyle(document.querySelector('.nightly-panel')).display !== 'none',
+                    })""")
+                    self.assertEqual(both_vis, {"stable": True, "nightly": True})
+                    page.click('.channel-switch a[href="#nightly"]')
+                    after = page.evaluate("""() => {
+                      const nav = document.querySelector('.channel-switch').getBoundingClientRect();
+                      const panel = document.querySelector('.nightly-panel').getBoundingClientRect();
+                      return { y: window.scrollY, navBottom: nav.bottom, panelTop: panel.top, vh: window.innerHeight };
+                    }""")
+                    self.assertGreater(after["y"], before_y)
+                    self.assertGreaterEqual(after["panelTop"], after["navBottom"] - 1)
+                    self.assertLess(after["panelTop"], after["vh"])
+                    page.emulate_media(reduced_motion="no-preference")
 
                     # Print media shows both panels and hides the channel switcher.
                     page.goto(both_path.as_uri(), wait_until="load")

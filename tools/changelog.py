@@ -255,7 +255,7 @@ def parse_notes(body: str | None) -> ReleaseNotes:
     else:
         current_title: str | None = None
         current_level: int | None = None
-        current_is_promoted_critical = False
+        active_boundary_level = top_level
         current_tokens: list = []
         i = 0
         while i < len(tokens):
@@ -266,17 +266,16 @@ def parse_notes(body: str | None) -> ReleaseNotes:
                 h_title = _inline_text(inline) if inline else ""
                 h_cls = CATEGORY_MAP.get(_normalize_heading(h_title))
                 is_critical = h_cls is not None and h_cls[2] == "critical"
-                starts_section = (
-                    h_level == top_level
-                    or is_critical
-                    or (current_is_promoted_critical and current_level is not None and h_level <= current_level)
-                )
+                starts_section = h_level <= active_boundary_level or is_critical
                 if starts_section:
                     if current_title is not None or current_tokens:
                         raw_sections.append((current_title, current_level, current_tokens))
                     current_title = h_title
                     current_level = h_level
-                    current_is_promoted_critical = is_critical and h_level > top_level
+                    if h_level == top_level:
+                        active_boundary_level = top_level
+                    elif is_critical and h_level > active_boundary_level:
+                        active_boundary_level = h_level
                     current_tokens = []
                     i += 1
                     while i < len(tokens) and not (tokens[i].type == "heading_close" and tokens[i].level == 0):
