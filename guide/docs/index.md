@@ -43,6 +43,7 @@ Until the next stable release, you need a nightly for:
 - The [Dropbox](destinations-dropbox.md) destination.
 - The [Google Cloud Storage](destinations-gcs.md) destination.
 - The [Google Drive](destinations-gdrive.md) destination.
+- The optional [PaddleOCR](copy-text.md#recognition-engine) text recognition engine.
 
 To install the nightly:
 

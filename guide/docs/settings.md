@@ -78,7 +78,7 @@ Under **File names**, **Naming** is **Keep original names**, **Random names** or
 
 ## Text & redaction
 
-The languages put.gd reads, your own words to hide, and the check before uploading.
+The languages put.gd reads (and, in nightly builds, the recognition engine), your own words to hide, and the check before uploading.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.avif 1368w, /_site/shots/text-settings-light@2x.avif 2736w">
@@ -87,7 +87,10 @@ The languages put.gd reads, your own words to hide, and the check before uploadi
   <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Text &amp; redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions.">
 </picture>
 
-- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), Quick redact and the sensitive-text check: **Language**, **Second language** and **Third language**.
+!!! note "In nightly builds for now"
+    **Recognition engine** and its optional PaddleOCR **Model** controls arrive in the next stable release (the screenshot above shows Stable 26.1201). See [stable or nightly](index.md#stable-or-nightly).
+
+- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), Quick redact and the sensitive-text check: **Language**, **Second language** and **Third language**. In nightly builds, it also holds **Recognition engine** (**Tesseract (built-in)** by default, or optional **PaddleOCR (higher accuracy)** with on-demand **Download model**, **Cancel** and **Delete model** controls for the 12.1 MB **PP-OCRv5 Mobile English** pack; see [Recognition engine](copy-text.md#recognition-engine)).
 - **My redaction list** holds your [own words and patterns](sensitive-text.md#your-own-words-and-patterns): **Words and phrases**, one per line, and **Regular expressions**.
 - **Sensitive text** has **Check captures for sensitive text before uploading**, off by default. While it is on, each kind, such as **Card numbers** or **Keys and tokens**, is **Off**, **Warn** or **Redact automatically**, and **Apply to all kinds** sets them all at once. See [Check for private details](sensitive-text.md).
 

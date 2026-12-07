@@ -45,12 +45,12 @@
   <section id="overview" aria-labelledby="overview-heading">
     <h2 id="overview-heading">Desktop-only, zero telemetry</h2>
     <p>put.gd is a native Linux desktop application. There is no put.gd account, no put.gd server receiving or storing your uploads, and no analytics, crash reporting, or usage telemetry.</p>
-    <p>put.gd only connects to the network when you sign in to, refresh, or revoke credentials for a storage destination; upload, manage, or test files and folders at a destination you configured; run an optional update check; or explicitly download an AppImage update and its signed checksums.</p>
+    <p>put.gd only connects to the network when you sign in to, refresh, or revoke credentials for a storage destination; upload, manage, or test files and folders at a destination you configured; run an optional update check; explicitly download an AppImage update and its signed checksums; or explicitly download the optional PaddleOCR text recognition model pack (verified by SHA-256 and never downloaded automatically in the background).</p>
   </section>
 
   <section id="local-data" aria-labelledby="local-data-heading">
     <h2 id="local-data-heading">Local data and credentials</h2>
-    <p>Captures, screen recordings, edits, thumbnails, History records, settings, and local error or debug logs stay on your computer unless you explicitly upload a capture or export and share a diagnostics file yourself.</p>
+    <p>Captures, screen recordings, edits, thumbnails, History records, settings, and local error or debug logs stay on your computer unless you explicitly upload a capture or export and share a diagnostics file yourself. Text recognition (using either built-in Tesseract or the optional downloaded PaddleOCR model) runs locally on your computer inside a confined helper with no network access.</p>
     <p>Storage credentials, API keys, encryption passphrases, and OAuth tokens are stored locally in your operating system keychain (Secret Service), or kept in memory for the current session only when you choose that option. Credentials and tokens are never sent to put.gd.</p>
     <p>You can clear local History records, temporary files, and logs from inside put.gd at any time.</p>
   </section>
