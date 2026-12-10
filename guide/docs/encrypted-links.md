@@ -59,10 +59,22 @@ Something meant to be encrypted is never uploaded unencrypted. If put.gd can't e
 | Nextcloud | No: its share links download web pages instead of opening them. |
 | Proton Drive | No: Proton already encrypts your files end to end. |
 | SFTP without a **Link address** | No: an encrypted file opens only from its link. |
+| [Uguu](destinations-uguu.md), [Catbox and Litterbox](destinations-catbox.md), [Imgur](destinations-imgur.md) (nightly) | No: these hosts refuse web pages or serve them as plain text. On Imgur, an encrypted upload can go to the destination you chose under [Other uploads](destinations-imgur.md#other-uploads). |
 
 Where it doesn't work, there is no **Encrypted links** card and no **Encrypt** toggle.
 
 A file over 64 MB uploads as the page plus a `.bin` file beside it, which needs a destination with public links. Files over 2 GB can't be encrypted.
+
+## Only over https
+
+An encrypted link must arrive over `https`. Over plain `http`, someone on the network path could swap the page for one that reads the key. So:
+
+- **Test upload and link** refuses a destination whose test link isn't `https`, unless it's an address on this computer.
+- If a destination answers an encrypted upload, or an album, with a plain `http` link that isn't on this computer, for example a custom uploader that returns an `http://` address, put.gd doesn't give the link out. Nothing is copied and the notice says why. For an encrypted upload the key is forgotten at once, so what was uploaded can't be opened.
+- A page opened over plain `http` from another computer says "This browser decrypts only on secure pages. Ask for an https link." and decrypts nothing.
+
+!!! note "In nightly builds for now"
+    Holding back a plain `http` link that a destination returns arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## What it protects, and what it doesn't
 

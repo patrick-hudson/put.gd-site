@@ -195,9 +195,12 @@ To connect MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or ano
 | Provider | What to use in put.gd |
 | --- | --- |
 | **Cloudflare R2** | Use the dedicated [Cloudflare R2](destinations-r2.md) destination. Existing S3 profiles pointing at R2 keep working and offer **Move to Cloudflare R2**. |
-| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. B2's S3 API lacks conditional writes, so uploads through the S3 destination fail. |
+| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. B2's S3 API refuses the conditional-write headers put.gd uses against overwrites, so put.gd checks each name itself just before it uploads; see the note below. |
 | **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination (nightly). |
 | **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
+
+!!! note "Backblaze B2 through its S3 API (nightly)"
+    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap. See [stable or nightly](index.md#stable-or-nightly).
 
 !!! note "Garage and Zenko CloudServer"
     Garage and Zenko CloudServer accept conditional-write headers but ignore them. put.gd still checks each name before uploading, but if two apps upload the exact same name at the same moment, one can overwrite the other. If multiple apps upload to the same folder there, choose **Random names** (UUID style) under **Settings → Save & share → File names**. Also avoid `$ & , : = @` in file names or **Folder in bucket** on Garage.

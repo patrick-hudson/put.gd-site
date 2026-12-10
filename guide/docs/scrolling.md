@@ -14,7 +14,16 @@ Get one tall image of something longer than your screen, such as a web page, a d
 3. Scroll down with the mouse wheel, the touchpad, the keys or the scrollbar. The image grows as the page moves.
 4. Click **Done** at the end, or press your scrolling capture key again.
 
-The result is one PNG. It goes where **Capture region** sends its captures, unless you give **Capture scrolling region** its own [exception](settings.md#save-share).
+The result is one PNG. It goes to your default output, unless you give **Capture scrolling region** its own [exception](settings.md#save-share).
+
+## Edit it first
+
+To mark up the long image before it goes anywhere, choose **Capture scrolling region & edit** instead: it's the first entry behind the arrow beside **Capture region & edit** on the action bar, or **Edit image → Scroll capture & edit** in the tray. It has no key until you set one in [hotkeys](settings.md#hotkeys). The capture works the same way, then opens in the [editor](edit.md) and uses **Capture region & edit**'s output.
+
+An image over 24 megapixels is too large for the editor. A **Too large to edit** panel says how large it is and offers **Upload without editing**, **Save a copy…** or **Discard**. Nothing is the default, so ++enter++ alone never uploads. An image sent without editing isn't checked for [private details](sensitive-text.md).
+
+!!! note "In nightly builds for now"
+    **Capture scrolling region & edit** arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Let put.gd scroll for you
 

@@ -3,10 +3,10 @@
 Connect a Google Cloud Storage bucket so that put.gd uploads files there and copies a link for each upload. By the end of this walkthrough you will have created a bucket, set up a least-privilege service account key and tested an upload in put.gd.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.avif 1368w, /_site/shots/storage-dark@2x.avif 2736w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.webp 1368w, /_site/shots/storage-light@2x.webp 2736w">
-  <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page in put.gd, showing an S3 bucket and the Add destination button below the list where you add Google Cloud Storage.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-light.avif 1368w, /_site/shots/gcs-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-dark.avif 1368w, /_site/shots/gcs-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-light.webp 1368w, /_site/shots/gcs-light@2x.webp 2736w">
+  <img src="/_site/shots/gcs-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-dark.webp 1368w, /_site/shots/gcs-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Google Cloud Storage destination: Bucket, Folder in bucket, who can open files and the service account key.">
 </picture>
 
 !!! note "In nightly builds for now"

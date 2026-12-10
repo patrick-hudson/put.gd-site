@@ -16,7 +16,7 @@ By the end of this page you can find anything you captured, copy its link again 
 
 ## Find an item
 
-Items are grouped by day, with work in progress first. The heading counts what you are looking at, such as **6 items**, or **12 of 168 items** while a search or filter narrows it. Each list on the left shows how many items it holds.
+Items are grouped by day, with work in progress first. Every uploaded file has its own row, also when you uploaded several together from your file manager or the clipboard. The heading counts what you are looking at, such as **6 items**, or **12 of 168 items** while a search or filter narrows it; with nothing narrowing it, uploads that didn't start count too. Each list on the left shows how many items it holds.
 
 - **Search** looks through the stored file names.
 - **Filter** adds a filter for dates, file type, destination or state. Each one shows as a chip you can change or remove.
@@ -75,6 +75,20 @@ A failure also shows for a few seconds at the bottom of History, with **Open err
 On [Dropbox](destinations-dropbox.md) (in [nightly builds](index.md#stable-or-nightly)), [Google Drive](destinations-gdrive.md) (nightly) or [Nextcloud](destinations-nextcloud.md), an upload can arrive without its share link. The file stays in your drive, and **Finish share link** makes the link without uploading again.
 
 If nothing was stored, the item is marked **Edit failed**, **Upload failed** or **Capture failed** with the reason, and has no retry. Start a new capture instead.
+
+### Didn't start
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.avif 1368w, /_site/shots/didnt-start-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.avif 1368w, /_site/shots/didnt-start-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.webp 1368w, /_site/shots/didnt-start-light@2x.webp 2736w">
+  <img src="/_site/shots/didnt-start-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.webp 1368w, /_site/shots/didnt-start-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History in a nightly build: the newest row, Selected file, says Didn&#x27;t start · old-invoice.pdf was moved or deleted, above today&#x27;s captures.">
+</picture>
+
+An upload that put.gd refused before sending anything, such as a selected file that was moved or deleted, or a file the destination doesn't take, keeps a **Didn't start** row with the reason. It isn't a failure, so it isn't in **Failed uploads**. Select it to see which files were refused and why; for an image-only destination such as [Imgur](destinations-imgur.md), its details offer **Choose what happens**. See [Upload didn't start](troubleshooting.md#upload-didnt-start).
+
+!!! note "In nightly builds for now"
+    One row per uploaded file and **Didn't start** rows arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Delete a file from its destination
 

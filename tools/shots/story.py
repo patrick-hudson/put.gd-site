@@ -40,11 +40,31 @@ PROVIDERS = {
                                         'lowSpeedBytesPerSecond': 1, 'lowSpeedTimeSeconds': 30}),
     'nextcloud': ('Nextcloud', {'server': 'https://cloud.example.com', 'folder': 'put.gd', 'allowInsecureHttp': False, 'accountName': ''}),
     'sftp': ('SFTP', {'server': 'files.example.com', 'user': 'alice', 'folder': 'shots', 'publicUrlBase': None, 'hostKeyFingerprint': None}),
+    # Anonymous: no Imgur account, sign-in or browser profile is involved.
+    'imgur': ('Imgur', {'account': 'anonymous', 'browser': 'auto', 'browserPath': '', 'uploadUrl': 'https://imgur.com/upload',
+                        'requestTimeoutMs': 180000}),
+    'catbox': ('Catbox', {'apiUrl': 'https://catbox.moe/user/api.php', 'useUserhash': False, 'connectTimeoutMs': 10000,
+                          'requestTimeoutMs': 600000}),
+    'litterbox': ('Litterbox', {'apiUrl': 'https://litterbox.catbox.moe/resources/internals/api.php', 'expiry': '24h',
+                                'connectTimeoutMs': 10000, 'requestTimeoutMs': 600000}),
+    'uguu': ('Uguu', {'server': 'https://files.example.com', 'allowInsecureHttp': False, 'connectTimeoutMs': 10000,
+                      'requestTimeoutMs': 600000}),
+    'gcs': ('Google Cloud Storage', {'apiUrl': 'https://storage.googleapis.com', 'bucket': 'my-bucket', 'objectPrefix': '',
+                                     'linkMode': 'public', 'linkValidityDays': 7, 'publicUrlBase': None, 'storageClass': 'DEFAULT',
+                                     'connectTimeoutMs': 10000, 'requestTimeoutMs': 600000}),
+    # Signed out: no account, folder or token.
+    'google-drive': ('Google Drive', {'apiUrl': 'https://www.googleapis.com', 'accountId': '', 'accountName': '', 'folderId': '',
+                                      'folderName': '', 'shareByDefault': True, 'connectTimeoutMs': 10000, 'requestTimeoutMs': 600000}),
+    'dropbox': ('Dropbox', {'apiUrl': 'https://api.dropboxapi.com', 'accountId': '', 'accountName': '', 'folderPath': '',
+                            'folderName': '', 'shareByDefault': True, 'connectTimeoutMs': 10000, 'requestTimeoutMs': 600000}),
 }
 # The keychain entry each provider's destination names (never written: these forms hold no values).
-REFERENCES = {'custom-http': 'putgd/http/{pid}', 'cloudflare-r2': 'putgd/r2/{pid}', 'nextcloud': 'putgd/nextcloud/{pid}'}
-# An SFTP destination signs in with the agent and key files until a password is stored: no keychain entry.
-CREDENTIALS = {'sftp': {'mode': 'session', 'reference': None}}
+REFERENCES = {'custom-http': 'putgd/http/{pid}', 'cloudflare-r2': 'putgd/r2/{pid}', 'nextcloud': 'putgd/nextcloud/{pid}',
+              'catbox': 'putgd/catbox/{pid}', 'gcs': 'putgd/gcs/{pid}', 'google-drive': 'putgd/gdrive/{pid}',
+              'dropbox': 'putgd/dropbox/{pid}'}
+# An SFTP destination signs in with the agent and key files until a password is stored, and Imgur,
+# Uguu and Litterbox keep no credentials: no keychain entry.
+CREDENTIALS = {p: {'mode': 'session', 'reference': None} for p in ('sftp', 'imgur', 'uguu', 'litterbox')}
 DEMO_KEY = '~/.ssh/putgd-site-demo'
 # The made-up secrets the sensitive text panel finds: AWS's documentation example keys and a
 # card number from Stripe's test cards. None of them works anywhere.
@@ -557,6 +577,59 @@ class Story:
             self.cli('ui.history', {'action': 'select', 'ids': [items[0]['id']]})
             time.sleep(1.0)
 
+    def album(self, step):
+        """The Album window with an unfinished album: images from this computer (the story's own
+        media, copied into put.gd as Add images… does), a title and captions. Nothing is shared:
+        the album is discarded right after the frames."""
+        self.idle()
+        self.cli('ui.page', {'action': 'open'})
+        time.sleep(2.0)
+        paths = [self.media[m] for m in step['images']]
+        added = self.cli('ui.page', {'action': 'add', 'paths': paths})
+        deadline = time.monotonic() + 60
+        while added.get('adding') or (added.get('state') or {}).get('adding'):
+            if time.monotonic() > deadline:
+                raise StoryError('the album was still adding images after 60 s')
+            time.sleep(1.0)
+            added = self.cli('ui.page', {'action': 'inspect'})
+        if step.get('title'):
+            self.cli('ui.page', {'action': 'title', 'text': step['title']}, retry=('control_unavailable',))
+        for index, text in enumerate(step.get('captions') or []):
+            self.cli('ui.page', {'action': 'caption', 'index': index, 'text': text}, retry=('control_unavailable',))
+        state = self.cli('ui.page', {'action': 'inspect'})
+        self.log(f'  album: {len(state.get("rows") or [])} items, share {state.get("shareEnabled")}, to {json.dumps(state.get("destination"))[:120]}')
+        time.sleep(1.5)
+        self.park()
+        try:
+            self.anchors[step['id']] = {'window': self.locate(settle=10.0)}
+            for theme in ('dark', 'light'):
+                self.set_theme(theme)
+                self.park()
+                self.keep(step['id'], theme)
+            self.set_theme('dark')
+        finally:
+            reply = self.cli('ui.page', {'action': 'discard'})
+            if reply.get('confirm'):
+                self.cli('ui.page', {'action': 'discard', 'confirm': True})
+            time.sleep(1.0)
+            self.host.cli('ui.page', {'action': 'close'}, check=False)
+            time.sleep(1.0)
+        self.park()
+
+    def refusal(self, step):
+        """An upload refused before anything was sent, as Upload files… or Upload with put.gd
+        refuses a selected file that was moved or deleted: History keeps a Didn't start row."""
+        path = f"{self.host.run_dir}/upload/{step['filename']}"
+        self.host.run(f'mkdir -p -m 700 {self.host.run_dir}/upload')
+        if self.host.run(f'test -e {path} && echo present || true').strip():
+            raise StoryError(f'{path} exists, but the refusal step needs a file that does not')
+        reply = self.host.cli('upload.files', {'paths': [path]}, check=False)
+        error = reply.get('error') or {}
+        if reply.get('ok') or not (error.get('details') or {}).get('ruleRefusal'):
+            raise StoryError(f'upload.files of a missing file was not a rule refusal: {json.dumps(reply)[:400]}')
+        self.log(f'  refused: {error.get("code")} {error.get("message", "")[:120]}')
+        time.sleep(2.0)
+
     def destinations(self, step):
         self.page(step, 'destinations')
 
@@ -605,8 +678,11 @@ class Story:
         profiles = [dict(p) for p in self.cli('settings.get')['document']['profiles']]
         order = [p['id'] for p in profiles]
         if pid not in order:
-            profiles.append({'id': pid, 'label': label, 'provider': provider, 'settings': defaults,
-                             'credentials': CREDENTIALS.get(provider) or {'mode': 'keychain', 'reference': REFERENCES.get(provider, 'putgd/{pid}').format(pid=pid)}})
+            profile = {'id': pid, 'label': label, 'provider': provider, 'settings': defaults,
+                       'credentials': CREDENTIALS.get(provider) or {'mode': 'keychain', 'reference': REFERENCES.get(provider, 'putgd/{pid}').format(pid=pid)}}
+            if step.get('otherUploads'):
+                profile['otherUploads'] = step['otherUploads']  # an image host's Other uploads: Go to
+            profiles.append(profile)
             self.patch({'profiles': profiles})
             order.append(pid)
         self.reorder([pid] + [i for i in order if i != pid])
@@ -618,13 +694,27 @@ class Story:
         self.input.click(window[0] + x, window[1] + y)
         time.sleep(1.5)
         self.park()
+        if step.get('scroll'):
+            # The form's scrollbar, dragged down as on a Settings page (to the bottom for "end").
+            sx, sy = window[0] + window[2] - SCROLLBAR[0] * self.scale, window[1] + SCROLLBAR[1] * self.scale
+            end = window[1] + window[3] - 8 * self.scale if step['scroll'] == 'end' else sy + step['scroll'] * self.scale
+            self.drag((sx, sy), (sx, end))
+            time.sleep(1.0)
+            self.park()
         self.anchors[step['id']] = {'window': window}
         for theme in ('dark', 'light'):
             self.set_theme(theme)
             self.park()
             self.keep(step['id'], theme)
         self.set_theme('dark')
-        self.reorder([i for i in order if i != pid] + [pid])  # the demo destination leads again
+        if step.get('remove', True):
+            # The made-up destination goes again, so the next form's list shows only the demo one.
+            # It held no credentials, so nothing else is left behind.
+            profiles = [dict(p) for p in self.cli('settings.get')['document']['profiles'] if p.get('id') != pid]
+            self.patch({'profiles': profiles})
+            time.sleep(1.0)
+        else:
+            self.reorder([i for i in order if i != pid] + [pid])  # the demo destination leads again
 
     def encrypted_links(self, step):
         """The demo destination's Encrypted links card, opened the way put.gd opens it from a
@@ -852,7 +942,8 @@ class Story:
                     'file-upload': self.file_upload, 'history': self.history, 'destinations': self.destinations,
                     'destination': self.destination, 'settings': self.settings, 'tray': self.tray,
                     'file-manager': self.file_manager, 'about': self.about,
-                    'desktop': self.desktop, 'sensitive': self.sensitive, 'encrypted-links': self.encrypted_links}
+                    'desktop': self.desktop, 'sensitive': self.sensitive, 'encrypted-links': self.encrypted_links,
+                    'album': self.album, 'refusal': self.refusal}
         self.set_theme('dark')
         for step in self.cfg['story']:
             if steps and step['id'] not in steps:

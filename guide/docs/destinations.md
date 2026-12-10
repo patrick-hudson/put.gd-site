@@ -25,6 +25,9 @@ put.gd never runs its own hosting service: your files go straight to storage you
 | [**Proton Drive**](destinations-proton.md) | End-to-end encrypted cloud drive | Uses your Proton plan (free or paid) | Browser sign-in | Proton share page (optional expiry & password) or private | No (Proton encrypts files end to end) |
 | [**SFTP**](destinations-sftp.md) | Your own Linux server or VPS | Uses your server | SSH key, agent, or password | Custom HTTPS URL or upload only (**Copy path** in History) | Yes (with a **Link address**) |
 | [**WebDAV**](destinations-nextcloud.md#webdav) | Any standard WebDAV server | Uses your server | URL + user & password | WebDAV URL or custom HTTPS **Link address** | Yes (when server serves `.html`) |
+| [**Uguu**](destinations-uguu.md) (nightly) | Your own Uguu file host | Uses your server | Server address | Public link from your server (put.gd can't delete) | No |
+| [**Catbox / Litterbox**](destinations-catbox.md) (nightly) | Quick public links with no account | Free | Nothing (optional Catbox userhash) | Public link; Litterbox deletes after 1–72 hours | No |
+| [**Imgur**](destinations-imgur.md) (nightly) | Images on Imgur, anonymously or in your account | Free | Your installed browser (optional sign-in) | Public `i.imgur.com` image link | No |
 | [**Custom uploader (HTTP)**](destinations-custom.md) | Zipline, Chibisafe, XBackBone, or your own API | Uses your server or host | Import `.sxcu` file or fill form | Whatever URL the server returns | Up to 64 MB (when test passes) |
 
 !!! tip "Quick recommendations"
@@ -50,9 +53,15 @@ put.gd never runs its own hosting service: your files go straight to storage you
         - [**Proton Drive**](destinations-proton.md): a folder in your Proton account, shared through Proton's own page.
     - **File servers**:
         - [**SFTP**](destinations-sftp.md): a folder on your own server, through your own SSH setup.
+        - [**Uguu**](destinations-uguu.md) (nightly): your own Uguu file host, with a public link for each file.
         - [**WebDAV**](destinations-nextcloud.md#webdav): a folder on any WebDAV server.
+    - **Public file hosts** (nightly), after your own storage:
+        - [**Catbox**](destinations-catbox.md): public links, kept for a long time, no account needed.
+        - [**Litterbox (temporary)**](destinations-catbox.md#add-litterbox): public links that expire after 1 to 72 hours.
+    - **Image hosts** (nightly):
+        - [**Imgur**](destinations-imgur.md): PNG, JPEG and GIF images on imgur.com, anonymously or in your account. Everything else goes to the destination you choose under [Other uploads](destinations-imgur.md#other-uploads), or isn't uploaded.
     - [**Custom uploader (HTTP)**](destinations-custom.md), at the end: your own server, or any service that gives you a ShareX `.sxcu` file.
-4. Click **Test upload and link**. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address, or Dropbox or Google Drive set to **Keep private (upload only)**, it is **Test upload**. On destinations that support them, a passed **Test upload and link** also checks whether the destination can make [encrypted links](encrypted-links.md) (private tests skip linking).
+4. Click **Test upload and link**. On Uguu, Catbox and Litterbox it is **Test connection**, which uploads nothing. On Proton Drive the button is **Check account and folder**, and on SFTP without a link address, or Dropbox or Google Drive set to **Keep private (upload only)**, it is **Test upload**. On destinations that support them, a passed **Test upload and link** also checks whether the destination can make [encrypted links](encrypted-links.md) (private tests skip linking).
 5. Click **Make default** (or **Make default…** before testing) to send your captures there.
 
 Valid fields save by themselves (grouped fields, such as Cloudflare R2's **Account ID**, **Jurisdiction** and **Bucket**, save together once all fields in the group are valid). Keys and secrets are the exception: each form has its own **Save to keychain** / **Use for this session** button for them, and secrets never enter your settings file or History. A destination you haven't finished never stops another one from saving.

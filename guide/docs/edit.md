@@ -87,6 +87,10 @@ To zoom, press ++ctrl+1++ for 100%, which is the best way to check the edges of 
 
 If you quit put.gd during an edit, History lists the edit as interrupted. It never uploads by itself.
 
+**Too large for the destination** (nightly). When the edited PNG is over the destination's size limit, **Upload** sends nothing and you keep editing. The notice gives the image's size and the limit, and offers **Upload to … instead** for a saved destination that takes it, beside **Keep editing** and **Save a copy…**. The **Upload to** list beside **Upload** shows the destinations that would take it; choosing one there only changes where **Upload** goes.
+
+To edit a page longer than your screen, see [Capture a scrolling page](scrolling.md#edit-it-first).
+
 ## Limits
 
 - Images above 24 megapixels are refused.
