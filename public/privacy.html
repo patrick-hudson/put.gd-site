@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · put.gd</title>
-<meta name="description" content="How put.gd handles your captures, credentials, storage destinations, and Google Drive data. Desktop-only, no accounts, and no telemetry.">
+<meta name="description" content="How put.gd handles your captures, credentials, storage destinations, and Google Drive data. Desktop-only, no accounts, and no tracking: only an anonymous version count you can turn off.">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://app.put.gd/privacy">
@@ -37,15 +37,15 @@
 <main id="main" class="policy">
 <section class="hero wrap" aria-labelledby="privacy-title">
   <h1 id="privacy-title">Privacy Policy</h1>
-  <p class="lede">put.gd runs locally on your Linux desktop. No put.gd accounts, no telemetry, and no backend servers collecting your files.</p>
-  <p class="status"><span>Last updated <time datetime="2026-12-07">7 December 2026</time></span></p>
+  <p class="lede">put.gd runs locally on your Linux desktop. No put.gd accounts, no tracking, and no backend servers collecting your files.</p>
+  <p class="status"><span>Last updated <time datetime="2026-12-10">10 December 2026</time></span></p>
 </section>
 
 <article class="wrap policy-body">
   <section id="overview" aria-labelledby="overview-heading">
-    <h2 id="overview-heading">Desktop-only, zero telemetry</h2>
-    <p>put.gd is a native Linux desktop application. There is no put.gd account, no put.gd server receiving or storing your uploads, and no analytics, crash reporting, or usage telemetry.</p>
-    <p>put.gd only connects to the network when you sign in to, refresh, or revoke credentials for a storage destination; upload, manage, or test files and folders at a destination you configured; run an optional update check; explicitly download an AppImage update and its signed checksums; or explicitly download the optional PaddleOCR text recognition model pack (verified by SHA-256 and never downloaded automatically in the background).</p>
+    <h2 id="overview-heading">Desktop-only, no tracking</h2>
+    <p>put.gd is a native Linux desktop application. There is no put.gd account, no put.gd server receiving or storing your uploads, and no analytics, crash reporting, or usage tracking. The one thing put.gd reports about itself is an <a href="#version-count">anonymous version count</a>, which you can turn off.</p>
+    <p>put.gd only connects to the network when you sign in to, refresh, or revoke credentials for a storage destination; upload, manage, or test files and folders at a destination you configured; run an optional update check; send the optional anonymous version count; explicitly download an AppImage update and its signed checksums; or explicitly download the optional PaddleOCR text recognition model pack (verified by SHA-256 and never downloaded automatically in the background).</p>
   </section>
 
   <section id="local-data" aria-labelledby="local-data-heading">
@@ -90,6 +90,14 @@
     <p><strong>Website:</strong> The <code>put.gd</code> and <code>app.put.gd</code> pages are static files with self-hosted fonts and minimal local JavaScript. The site sets no cookies and loads no third-party analytics, ads, or trackers. Standard CDN infrastructure (AWS CloudFront) processes routine request metadata, such as IP address and requested path, only to deliver the site. During November and December, clicking <strong>Pause decorations</strong> saves that preference locally in your browser's <code>localStorage</code> and never transmits it.</p>
   </section>
 
+  <section id="version-count" aria-labelledby="version-count-heading">
+    <h2 id="version-count-heading">Anonymous version count</h2>
+    <p>So the public page at <a href="https://app.put.gd/versions">app.put.gd/versions</a> can show how many installs run each version, put.gd sends one request a day to <code>https://app.put.gd/api/v1/version-count</code>. It holds exactly this put.gd version and five yes-or-no answers, worked out on your computer from put.gd's record of its own earlier counts: first count this week, first this month, first ever, updated since its last count, and counted last month. For example: <code>{"version":"26.1209.8533","week":false,"month":false,"new":false,"updated":true,"kept":false}</code>.</p>
+    <p>It sends no ID of any kind (not even a random or rotating one), no settings, and no operating system, desktop, hardware or language details. The request's headers are fixed and the same on every computer.</p>
+    <p>The server adds each answer to a separate total, by day and version or by week, month and channel (stable or nightly), and keeps no request. Your IP address reaches AWS CloudFront and the counting function, because every internet request carries one, but it is never read, logged or stored: the path has no access logs, and the function has no permission to write logs at all. Daily totals are deleted after 90 days, weekly and monthly ones after 400.</p>
+    <p>The count is on by default. Turn it off in <strong>Settings → General → Updates → Version count</strong>, or start put.gd with <code>PUTGD_VERSION_COUNT=0</code> in its environment; then nothing is sent. Turning it off can't remove earlier counts from the totals, because nothing in them can be traced back to an install. Development and source builds, and builds made with update checks turned off, never send it.</p>
+  </section>
+
   <section id="contact" aria-labelledby="contact-heading">
     <h2 id="contact-heading">Changes and contact</h2>
     <p>Updates to this policy are posted on this page with a revised date and tracked publicly in the <a href="https://github.com/patrick-hudson/put.gd-site">put.gd-site repository</a>.</p>
@@ -105,6 +113,7 @@
       <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
       <a href="https://github.com/patrick-hudson/put.gd-desktop/releases">Releases</a>
       <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="https://app.put.gd/versions">Versions</a>
       <a href="https://app.put.gd/privacy" aria-current="page">Privacy Policy</a>
       <a href="https://app.put.gd/terms">Terms of Service</a>
     </nav>

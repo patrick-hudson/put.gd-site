@@ -6,6 +6,11 @@ terraform {
       source  = "hashicorp/aws"
       version = ">= 5.80"
     }
+    # Zips the version count function (version-count.tf).
+    archive = {
+      source  = "hashicorp/archive"
+      version = ">= 2.4"
+    }
   }
 
   # Dedicated, versioned state bucket; locking uses S3's own lock file, so no DynamoDB table.
