@@ -22,7 +22,7 @@ Upload to a folder in your Nextcloud and get a share link for each file, or uplo
 6. Click **Test upload and link**. It uploads a small file, makes a share link, opens it without signing in and deletes the file.
 7. When the test passes, click **Make default**.
 
-If the browser didn't open, click **Open browser again**. Sign-in waits up to 20 minutes, or click **Cancel sign-in**. To stay signed in only until put.gd closes, set **Credential storage** to **This session only** before you sign in.
+If the browser didn't open, click **Try opening browser again**. Sign-in waits up to 20 minutes, or click **Cancel sign-in**. To stay signed in only until put.gd closes, set **Credential storage** to **This session only** before you sign in.
 
 Your Nextcloud password never reaches put.gd. Nextcloud makes a separate app password for it, listed as `put.gd` under **Personal settings → Security → Devices & sessions**.
 
@@ -54,7 +54,7 @@ Use **WebDAV** for any WebDAV server, such as Apache, Nginx, Caddy or a storage 
     | WebDAV user name | **User** | Under **Credentials** |
     | WebDAV password | **Password** | Under **Credentials** |
 
-4. Click **Save to keychain**, or **Use for this session** to keep the password only until put.gd closes.
+4. Click **Save to keychain**. To keep the password only until put.gd closes, set **Credential storage** to **This session only** first; the button then reads **Use for this session**.
 5. Click **Test upload and link**. If the folder doesn't exist, the test offers **Create folder**; its parent must exist. If the server is a Nextcloud, the test suggests the **Nextcloud** service.
 6. When the test passes, click **Make default**.
 
@@ -84,7 +84,7 @@ With **Link address** empty, put.gd copies the WebDAV address of the file, which
     2. Under **Devices & sessions**, type `put.gd` in **App name** and click **Create new app password**.
     3. Keep the **Username** and **Password** on screen.
     4. In put.gd, enter your **Server** and click **Use an app password instead**.
-    5. Under **Credentials**, paste the username into **Login name** and the password into **App password**, then click **Save to keychain** or **Use for this session**.
+    5. Under **Credentials**, paste the username into **Login name** and the password into **App password**, then click **Save to keychain** (**Use for this session** with **This session only**).
     6. Pick a **Folder**, click **Test upload and link**, then **Make default**.
 
 ??? note "WebDAV servers that don't protect against overwrites"

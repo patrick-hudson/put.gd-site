@@ -43,7 +43,7 @@ Support varies by desktop. See [your desktop](desktops.md).
 1. Move the pointer onto the monitor you want.
 2. Choose **Capture monitor**. It has no key until you set one.
 
-You get that one monitor at its full size, instead of the very wide picture **Capture desktop** makes of all of them.
+You get that one monitor at its full size, instead of the wide picture **Capture desktop** makes of all of them.
 
 ## Capture desktop
 

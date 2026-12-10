@@ -72,7 +72,7 @@ Upload to a Cloudflare R2 bucket and get a link for each file. You will create a
     | **Access Key ID** | **Access key ID** | Under **Credentials** |
     | **Secret Access Key** | **Secret access key** | Under **Credentials** |
 
-4. Click **Save to keychain**, or **Use for this session** to keep the keys only until put.gd closes.
+4. Click **Save to keychain**. To keep the keys only until put.gd closes, set **Credential storage** to **This session only** first; the button then reads **Use for this session**.
 5. Click **Test upload and link**. It uploads a small file, checks its link and deletes it.
 6. When the test passes, click **Make default**.
 

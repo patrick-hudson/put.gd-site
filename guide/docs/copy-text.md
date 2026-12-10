@@ -9,7 +9,7 @@ Copy the words out of something you can see but can't select, such as an error i
   <img src="/_site/shots/capture-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.webp 975w, /_site/shots/capture-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="A region being selected with put.gd. Copy text from region uses the same selector: drag over the text you want.">
 </picture>
 
-1. Choose **Copy text from region** in the tray menu, or **Copy text** at the top of the put.gd window. It has no key until you set one in [hotkeys](settings.md#hotkeys).
+1. Choose **Copy from region → Copy text from region** in the tray menu, or **Copy text** at the top of the put.gd window. It has no key until you set one in [hotkeys](settings.md#hotkeys).
 2. Drag a rectangle over the text. To cancel, press ++esc++.
 3. Paste. The text is on your clipboard, and a notification says how much was copied.
 

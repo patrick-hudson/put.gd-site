@@ -130,7 +130,7 @@ Create an IAM user that can reach **only this bucket**. Don't use your root acco
 
 ## Step 4: Configure put.gd
 
-1. Open put.gd, go to **Destinations**, click **Add destination**, and choose **Amazon S3 / S3-compatible**.
+1. Open put.gd, go to **Destinations**, click **Add destination**, and choose **Object storage → Amazon S3 / S3-compatible**.
 2. Fill in the form with the values from AWS:
 
     | AWS Console value | put.gd field | What to enter |
@@ -147,7 +147,7 @@ Create an IAM user that can reach **only this bucket**. Don't use your root acco
     | IAM **Secret access key** | **Secret access key** | Paste from Step 3 (under **Credentials**) |
     | Temporary STS token | **Session token** | Leave empty for standard IAM user keys |
 
-3. Under **Credentials**, click **Save to keychain**, or **Use for this session** to keep the keys only until put.gd closes.
+3. Under **Credentials**, click **Save to keychain**. To keep the keys only until put.gd closes, set **Credential storage** to **This session only** first; the button then reads **Use for this session**.
 4. Click **Test upload and link**.
 5. When the test passes, click **Make default**.
 
@@ -175,29 +175,6 @@ Keys never enter your settings file, History, logs or diagnostics.
 
 **Test upload and link** uploads a small text file, opens it through the kind of link you chose and deletes it. With expiring links it also checks that the file can't be opened without the link. It checks that large uploads can start, and whether the destination can open [encrypted links](encrypted-links.md). If a step fails, the message names the permission or setting to check.
 
-## S3-compatible services
-
-For MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or another S3-compatible host:
-
-1. Set **S3 service** to **Other S3-compatible**.
-2. Open **Advanced connection settings** and turn on **Use a custom endpoint**.
-3. Enter the service's HTTPS **Endpoint**, with no bucket name or folder, and the **Region** your provider uses (for example `nyc3`).
-4. If your provider needs it, set **Addressing** to **Bucket in URL path**. Bucket names with dots need it too.
-5. Optionally set **Storage class** and timeouts.
-
-| Provider | What to use in put.gd |
-| --- | --- |
-| **Cloudflare R2** | Use the dedicated [Cloudflare R2](destinations-r2.md) destination. Existing S3 profiles pointing at R2 keep working and offer **Move to Cloudflare R2**. |
-| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. B2's S3 API refuses the conditional-write headers put.gd uses against overwrites, so put.gd checks each name itself just before it uploads; see the note below. |
-| **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination (nightly). |
-| **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
-
-!!! note "Backblaze B2 through its S3 API (nightly)"
-    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap. See [stable or nightly](index.md#stable-or-nightly).
-
-!!! note "Garage and Zenko CloudServer"
-    Garage and Zenko CloudServer accept conditional-write headers but ignore them. put.gd still checks each name before uploading, but if two apps upload the exact same name at the same moment, one can overwrite the other. If multiple apps upload to the same folder there, choose **Random names** (UUID style) under **Settings → Save & share → File names**. Also avoid `$ & , : = @` in file names or **Folder in bucket** on Garage.
-
 ## Common mistakes
 
 - **Access denied with Request public read.** New S3 buckets have ACLs turned off. Switch **Upload access request** back to **Use bucket policy** and add the bucket policy from Step 2.
@@ -212,4 +189,26 @@ put.gd reads saved keys once when it starts. If your keyring is locked, your des
 
 If the keys aren't loaded, click **Unlock saved credentials** on the destination. Uploads and hotkeys never unlock the keyring themselves.
 
-**Current key** shows only the first four characters of a saved access key ID. **Show** reveals the saved secret key after unlocking, and **Hide** clears it from the form.
+**Current key** shows only the first four characters of a saved access key ID. The eye button in **Secret access key** shows or hides the key you typed.
+
+## S3-compatible services
+
+For MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or another S3-compatible host:
+
+1. Set **S3 service** to **Other S3-compatible**. put.gd opens **Advanced connection settings** and turns on **Use a custom endpoint** for you.
+2. Enter the service's HTTPS **Endpoint**, with no bucket name or folder, and the **Region** your provider uses (for example `nyc3`).
+3. If your provider needs it, set **Addressing** to **Bucket in URL path**. Bucket names with dots need it too.
+4. Set **Storage class** and timeouts if you need to.
+
+| Provider | What to use in put.gd |
+| --- | --- |
+| **Cloudflare R2** | Use the dedicated [Cloudflare R2](destinations-r2.md) destination. Existing S3 profiles pointing at R2 keep working and offer **Move to Cloudflare R2**. |
+| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. See the note below. |
+| **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination (nightly). |
+| **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
+
+??? note "Backblaze B2 through its S3 API (nightly)"
+    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap. See [stable or nightly](index.md#stable-or-nightly).
+
+??? note "Garage and Zenko CloudServer"
+    Garage and Zenko CloudServer accept conditional-write headers but ignore them. put.gd still checks each name before uploading, but if two apps upload the exact same name at the same moment, one can overwrite the other. If multiple apps upload to the same folder there, choose **Random names** (UUID style) under **Settings → Save & share → File names**. Also avoid `$ & , : = @` in file names or **Folder in bucket** on Garage.

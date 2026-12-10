@@ -30,7 +30,7 @@ Both refuse program files (such as `.exe` and `.jar`) and Word documents.
 1. Open **Destinations**, click **Add destination** and choose **Public file hosts → Catbox**.
 2. Under **Uploads**, choose:
     - **Anonymous**: no account. put.gd can't delete these files later.
-    - **With your Catbox userhash**: files are tied to your Catbox account and kept for good, and you can delete them from History. Copy the userhash from your Catbox account page, paste it into **Userhash** under **Credentials**, and click **Save to keychain** or **Use for this session**.
+    - **With your Catbox userhash**: files are tied to your Catbox account and kept for good, and you can delete them from History. Copy the userhash from your Catbox account page, paste it into **Userhash** under **Credentials**, and click **Save to keychain** (**Use for this session** with **This session only**).
 3. Click **Test connection**.
 
 ## Add Litterbox

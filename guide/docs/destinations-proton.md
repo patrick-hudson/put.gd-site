@@ -17,7 +17,7 @@ Upload to a folder in your Proton Drive and, if you like, get a share link for e
 
 You need a [Proton](https://proton.me/drive) account with Proton Drive, and an unlocked default keyring on your desktop, where put.gd keeps your Proton sign-in.
 
-1. In put.gd, open **Destinations**, click **Add destination** and choose **Proton Drive**.
+1. In put.gd, open **Destinations**, click **Add destination** and choose **Cloud drives → Proton Drive**.
 2. Under **Account**, click **Connect Proton Drive…**.
 3. In your browser, sign in to Proton, with your two-factor code and mailbox password if your account uses them.
 4. Back in put.gd, check that your Proton email address appears. The button now reads **Reconnect account…**.
@@ -39,6 +39,18 @@ To choose differently for one capture action, use the [exceptions in **Settings 
 
 A Proton link opens a Proton Drive share page, not the image itself, so chat apps don't show the picture inline. Proton encrypts your files end to end, so put.gd's [encrypted links](encrypted-links.md) option isn't shown here. Treat each link like a password: its end is the key that unlocks the file.
 
+## Common mistakes
+
+- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME's Passwords and Keys, then click **Connect Proton Drive…** again.
+- **A large file is refused.** If your Proton Drive is full, free up space. If the file is over your plan's limit for one file, upload a smaller file or change plan.
+- **A slow upload times out.** Raise **Request deadline** under **Advanced link settings**.
+- **You renamed the upload folder in Proton.** Click **Refresh folders** beside **Upload folder** to show the new name. Uploads keep going to the same folder.
+
+## What isn't available
+
+- **Deleting from put.gd.** put.gd can't safely delete files from Proton Drive. Use **Revoke link…** in [History](history.md) to stop access through the link, and delete the file or change other access in Proton Drive itself.
+- **Replacing files.** When a file name already exists, put.gd adds a suffix or skips the file. It never overwrites.
+
 ## Advanced link settings
 
 Open **Advanced link settings** on the destination:
@@ -49,16 +61,4 @@ Open **Advanced link settings** on the destination:
 | **Request deadline** | How long each request to Proton may take: 1 to 86,400 seconds, 120 by default. Raise it for large recordings on a slow connection. |
 | **New link password** | Type a password and click **Store link password** to require it on new links. **Use no link password** clears it. |
 
-These apply only to new links. When a link expires, History says so and turns off **Copy link** and **Open in browser**. The file stays in your Drive.
-
-## Common mistakes
-
-- **"The private keychain is unavailable."** Your desktop has no default keyring, or it is locked. Create or unlock your login keyring, for example in GNOME's Passwords and Keys, then click **Connect Proton Drive…** again.
-- **A large file is refused.** Your Proton plan limits total storage and the size of each file. Check your free Proton Drive space.
-- **A slow upload times out.** Raise **Request deadline** under **Advanced link settings**.
-- **You renamed the upload folder in Proton.** Click **Refresh folders** beside **Upload folder** to show the new name. Uploads keep going to the same folder.
-
-## What isn't available
-
-- **Deleting from put.gd.** put.gd can't safely delete files from Proton Drive. Use **Revoke link…** in [History](history.md) to stop access through the link, and delete the file or change other access in Proton Drive itself.
-- **Replacing files.** When a file name already exists, put.gd adds a suffix or skips the file. It never overwrites.
+**Link expiration** and **New link password** apply only to new links. When a link expires, History says so and turns off **Copy link** and **Open in browser**. The file stays in your Drive.

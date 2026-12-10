@@ -40,7 +40,7 @@ If you already sign in to the server with a key from your agent or `~/.ssh/confi
 
 4. Sign in once from a terminal to check it works: `ssh -i ~/.ssh/id_putgd alice@files.example.com`.
 
-Adding the key to your SSH agent, or to `~/.ssh/config`, lets put.gd sign in without a key path or passphrase.
+A key with a passphrase needs unlocking. Either add it to your SSH agent with `ssh-add ~/.ssh/id_putgd`, or type the passphrase into put.gd in Step 3.
 
 ## Step 2: Prepare the folder
 
@@ -67,9 +67,10 @@ Adding the key to your SSH agent, or to `~/.ssh/config`, lets put.gd sign in wit
     | HTTPS address of that folder | **Link address** | Optional, such as `https://files.example.com/shots/` |
     | Key file, if not in your agent or config | **SSH key** | Optional. Type a path or click **Choose…** |
 
-3. Check the line under **Folder on server**. It shows how put.gd will connect, such as `Connects to files.example.com:2222 as alice with key id_ed25519 (agent)`.
-4. Click **Test upload**, or **Test upload and link** if you entered a **Link address**.
-5. When the test passes, click **Make default**.
+3. If your key has a passphrase and isn't in your agent, type it into **Key passphrase** and click **Use for this session**.
+4. Check the line under **Folder on server**. It shows how put.gd will connect, such as `Connects to files.example.com:2222 as alice with key id_ed25519 (agent)`.
+5. Click **Test upload**, or **Test upload and link** if you entered a **Link address**.
+6. When the test passes, click **Make default**.
 
 You can paste a whole address into **Server**, such as `sftp://alice@files.example.com:2222/srv/www/shots`, to fill **Server**, **User** and **Folder on server** at once.
 
@@ -118,7 +119,7 @@ With a **Link address** whose server opens `.html` files as web pages over HTTPS
 
     - **SSH key** makes `ssh` try only that key and the keys your `~/.ssh/config` names, not every key in your agent. If you pick the `.pub` file by mistake, put.gd uses the private key beside it.
     - **Key passphrase** is for a key that isn't unlocked in your agent. **Password** is for servers that sign in with a password. put.gd keeps them apart, so one never answers the other's prompt. **Clear** beside either removes it.
-    - To save a passphrase or password, choose under **Keep secrets in** and click **Save to keychain** or **Use for this session**. A new SFTP destination starts with **Use for this session**.
+    - To save a passphrase or password, choose under **Keep secrets in**, then click the button below it: **Save to keychain**, or **Use for this session** for this session only. A new SFTP destination starts with **Use for this session**.
     - **FIDO security keys** (`-sk` keys) work: touch the key when it blinks.
     - Host aliases, jump hosts and `known_hosts` from your `~/.ssh/config` all apply.
 

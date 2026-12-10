@@ -19,7 +19,7 @@ Upload to a folder in your Google Drive and get a share link for each file.
 3. In your browser, sign in to Google and allow access.
 4. Back in put.gd, under **Where files go**, click **New folder…** and name it, for example `put.gd`.
 5. Under **Links**, keep **Create a share link**, or choose **Keep private (upload only)**.
-6. Click **Test upload and link**.
+6. Click **Test upload and link** (**Test upload** if you chose **Keep private**).
 7. When the test passes, click **Make default**.
 
 If the browser didn't open, click **Try opening browser again**.
@@ -46,7 +46,7 @@ A choice in [**Settings → Save & share → Sharing**](settings.md#save-share),
 - **Deleting.** **Delete from destination…** in [History](history.md) deletes the file for good. It skips Google Drive's Trash. put.gd refuses if the file changed in Drive since the upload, but Drive can't guard against a change in the instant after that check.
 - **Encrypted links and albums** aren't available: Drive links open Google's own viewer.
 - **File sizes.** Up to 5 TiB per file.
-- **The test** uploads a small file, checks its link opens without signing in, then removes both. It also starts and cancels a large-file upload without sending the data.
+- **The test** uploads a small file and removes it. With **Create a share link**, it also checks the link opens without signing in, then removes the link. It also starts and cancels a large-file upload without sending the data.
 
 ## Advanced: use your own Google Cloud OAuth client
 
@@ -64,7 +64,7 @@ Official packages have this built in. You only need your own client on a source 
     6. Click **Download JSON**.
     7. In put.gd's Google Drive destination, expand **Use your own OAuth client** under **Account**. Builds without a built-in client show it already.
     8. Under **Credentials**, click **Import JSON file…** and pick the file, or paste it into **OAuth client JSON**.
-    9. Click **Save to keychain** or **Use for this session**, then **Sign in with Google…**.
+    9. Click **Save to keychain** (**Use for this session** with **This session only**), then **Sign in with Google…**.
 
 ??? note "If sign-in with your own client fails"
     - **The file was refused:** only a **Desktop app** client works. **Web application** and **Service Account** files are refused.

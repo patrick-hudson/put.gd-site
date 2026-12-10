@@ -33,7 +33,7 @@ Changing where the destination uploads, or storing new keys for it, needs a new 
 You can also choose for a single upload, on any destination that has passed its check:
 
 - **Encrypt**, beside **Upload** in the [editor](edit.md) and in the [recording review](record.md).
-- **Capture region (encrypted)** in the tray menu.
+- **Other captures → Capture region (encrypted)** in the tray menu.
 - **Upload encrypted with put.gd** in your [file manager's right-click menu](file-manager.md#encrypted-uploads).
 
 Something meant to be encrypted is never uploaded unencrypted. If put.gd can't encrypt it, nothing is sent and History says why.

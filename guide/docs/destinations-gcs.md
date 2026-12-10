@@ -71,7 +71,7 @@ put.gd never changes your bucket's permissions.
     | | **Links last** | **1 to 7 days**, default 7 (private only) |
     | Downloaded `.json` key | **Service account key** | Click **Import key file…** or paste the JSON (under **Credentials**) |
 
-3. Click **Save to keychain**, or **Use for this session** to keep the key only until put.gd closes. You can then delete the downloaded file.
+3. Click **Save to keychain**. To keep the key only until put.gd closes, set **Credential storage** to **This session only** first; the button then reads **Use for this session**. You can then delete the downloaded file.
 4. Click **Test upload and link**.
 5. When the test passes, click **Make default**.
 

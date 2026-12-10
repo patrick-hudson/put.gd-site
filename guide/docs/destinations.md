@@ -40,7 +40,7 @@ put.gd has no hosting service of its own. Your files go to storage you choose: y
 4. Click the test button, usually **Test upload and link**.
 5. When the test passes, click **Make default** to send your captures there.
 
-Fields save by themselves once they are valid. Keys and secrets are the exception: save them with **Save to keychain** or **Use for this session**. Secrets never enter your settings file or History.
+Fields save by themselves once they are valid. Keys and secrets are the exception: save them with **Save to keychain**. With **Credential storage** set to **This session only**, the same button reads **Use for this session** and keeps them only until put.gd closes. Secrets never enter your settings file or History.
 
 The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. Proton Drive shows **Account and folder checked** or **Needs checking** instead. **Connected** stays across restarts until you change where or how the destination connects.
 

@@ -42,10 +42,12 @@ These rows control [uploading from your file manager](file-manager.md).
 
 **Send an anonymous version count** (on by default) sends app.put.gd one small count a day for the public page [app.put.gd/versions](https://app.put.gd/versions). It holds this put.gd version and five yes-or-no answers, such as whether this is the first count this week. It sends no ID, no settings and nothing about your system, and app.put.gd keeps no request and no IP address. **What the count sends** shows the full list.
 
-- Turn it off here, or start put.gd with `PUTGD_VERSION_COUNT=0` in its environment.
-- An administrator can turn it off for every user of a computer by creating the empty file `/etc/putgd/version-count-off`.
+- Turn it off here.
 - Turning it off stops future counts. It can't remove earlier ones, because nothing in them leads back to you.
 - Development and source builds never send it.
+
+??? note "Turn it off without Settings"
+    Start put.gd with `PUTGD_VERSION_COUNT=0` in its environment. An administrator can turn it off for every user of a computer by creating the empty file `/etc/putgd/version-count-off`.
 
 ## Capture
 
@@ -175,7 +177,7 @@ An entry whose problem went away later, such as a retry that worked, says **Reso
 
 - **Keep history for** defaults to **Forever**. **Keep files for retry** defaults to 7 days.
 - **Desktop support details** lists what your desktop offers put.gd: capture, hotkeys, the tray, recording and click rings.
-- **Resource limits** opens the limits for uploads, images, the clipboard, memory and the **Thumbnail cache**, which defaults to 256 MB. **Reset resource and history limits…** restores these limits and nothing else.
+- **Resource limits** opens the limits for uploads, images, the clipboard, memory and the **Thumbnail cache**, which defaults to 256 MB. **Reset resource and history limits…** restores these limits and the **History** limits above. Performance and Diagnostics stay as they are.
 - **Performance** has **Unhinged mode**, off by default. Turned on, put.gd may use more of the processor to read text, encode recordings and make previews, so that work finishes sooner while your other apps may slow down. Its memory limits stay.
 - **Diagnostics** holds **Keep detailed debug logs for 24 hours**, **Clear logs…**, **Last unclean exit** and **Diagnostics package**. Logs and packages stay on this computer unless you choose to upload a package.
 - **Configuration file** shows the file's path. **Reload from file…** replaces this window's settings with the file and asks first if that discards edits.

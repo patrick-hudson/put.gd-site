@@ -16,12 +16,12 @@ Zipline, Chibisafe and XBackBone offer a ShareX config download in your account 
 1. Download the `.sxcu` file from your service, or copy its text.
 2. In put.gd, open **Destinations**, click **Add destination** and choose **Custom uploader (HTTP)**.
 3. Click **Import .sxcu…**, then **Choose file…**, or paste the text and click **Import**. put.gd fills in the **Request** and **Response** cards.
-4. Scroll to **Credentials** and click **Save to keychain**, or **Use for this session**.
+4. Scroll to **Credentials** and click **Save to keychain**. To keep secrets only until put.gd closes, set **Credential storage** to **This session only** first; the button then reads **Use for this session**.
 5. Click **Test upload and link**.
 6. When the test passes, click **Make default**.
 
 !!! warning "Save your token before you close Settings"
-    An imported token lives only in the Settings window until you click **Save to keychain** or **Use for this session**.
+    An imported token lives only in the Settings window until you click **Save to keychain** (or **Use for this session**).
 
 The test uploads a small text file, or a tiny image if the destination takes only images, opens the link your server returns and calls the **Deletion URL** to clean up. Without a deletion URL, the test file stays on your server.
 

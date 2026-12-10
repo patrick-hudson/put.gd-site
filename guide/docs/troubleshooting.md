@@ -84,9 +84,10 @@ When only some files can't go, the rest still upload.
 
 ### Upload fails with access denied
 
-1. On a cloud drive (Dropbox or Google Drive), open it in **Destinations** and click **Sign in again…**.
-2. On a bucket, check the bucket name and keys in **Destinations**. Then check the keys can upload: see the permissions on the [S3](destinations-s3.md), [R2](destinations-r2.md), [B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md) page.
-3. In History, click **Retry upload** on the item.
+- **On Dropbox or Google Drive:** open it in **Destinations** and sign in again.
+- **On a bucket:** check the bucket name and keys in **Destinations**, and that the keys can upload. The [S3](destinations-s3.md), [R2](destinations-r2.md), [B2](destinations-b2.md) and [Google Cloud Storage](destinations-gcs.md) pages list the permissions.
+
+Then click **Retry upload** on the item in History.
 
 ### The public link does not open
 
@@ -109,9 +110,10 @@ See [when a link expires](history.md#when-a-link-expires).
 
 The reply was lost, so the file may or may not have arrived. History shows **Upload status unknown**.
 
-1. In History, click **Retry upload** on the item. put.gd checks what arrived before it uploads again.
+1. On a [custom uploader](destinations-custom.md), [Uguu](destinations-uguu.md), [Catbox or Litterbox](destinations-catbox.md) or [Imgur](destinations-imgur.md), look on the host first. put.gd can't check there, so a retry can leave a second copy.
+2. In History, click **Retry upload** on the item. On other destinations, put.gd checks what arrived before it uploads again.
 
-Don't clear temporary files first; the retry needs them. On a [custom uploader](destinations-custom.md), [Uguu](destinations-uguu.md), [Catbox or Litterbox](destinations-catbox.md) or [Imgur](destinations-imgur.md), look on the host first: put.gd can't check there, so a retry can leave a second copy.
+Don't clear temporary files first; the retry needs them.
 
 ### An encrypted upload was refused
 
@@ -130,21 +132,21 @@ See [Share with encrypted links](encrypted-links.md).
 
 ### Dropbox sign-in, folder or sharing fails
 
-1. **Signed out or access expired:** in **Destinations**, open Dropbox and click **Sign in again…**.
-2. **Credentials locked:** click **Unlock saved credentials** in **Destinations** or History.
+1. **Signed out or access expired:** in **Destinations**, open Dropbox and click **Sign in with Dropbox…** (or **Sign in again…**).
+2. **Credentials locked:** click **Unlock saved credentials** in **Destinations** or **Settings → Error log**.
 3. **Folder deleted or renamed:** click the refresh button beside **Upload folder**, pick a folder, then upload again. A retry still goes to the old folder.
 
 Also:
 
 - **Dropbox is full:** free up space, then click **Retry upload** in History.
 - **No share link** (a team policy may block public links): fix the cause, then click **Finish share link** in History. To stop making links, set **Links** to **Keep private (upload only)**.
-- **"Name already exists":** Dropbox never overwrites. Choose **Add a unique suffix** in [**Settings → Save & share**](settings.md#save-share).
+- **A file with that name already exists:** Dropbox never overwrites. Choose **Add a unique suffix** in [**Settings → Save & share**](settings.md#save-share).
 
 More on the [Dropbox page](destinations-dropbox.md#common-mistakes).
 
 ### Google Drive sign-in, folder or sharing fails
 
-1. **Signed out or access expired:** in **Destinations**, open Google Drive and click **Sign in again…**. If it says credentials are locked, click **Unlock saved credentials** first.
+1. **Signed out or access expired:** in **Destinations**, open Google Drive and click **Sign in with Google…** (or **Sign in again…**). If it says credentials are locked, click **Unlock saved credentials** first.
 2. **Private upload refused:** the folder is shared with anyone or your organization. Pick an unshared folder, **My Drive (root)**, or **New folder…**.
 3. **No share link:** fix the cause, then click **Finish share link** in History. Nothing uploads again.
 
@@ -173,7 +175,7 @@ The **Copy text** button and the tray entry say why. Match the message:
 | The Tesseract English data | Install `tesseract-ocr-eng` (Ubuntu, Mint, Debian), `tesseract-langpack-eng` (Fedora) or `tesseract-data-eng` (Arch). |
 | The data for a language | Install that language, or choose another in **Settings → Text & redaction**. See [other languages](copy-text.md#other-languages). |
 | The putgd-ocr helper | Reinstall put.gd. |
-| A system that can confine the helper | Update to Linux 6.2 or newer. |
+| A system that can confine the helper | Update to Linux 6.2 or newer with Landlock turned on. |
 | A smaller image | Select a smaller area. |
 
 Using PaddleOCR? See [PaddleOCR problems](#paddleocr-problems) below.
@@ -192,7 +194,7 @@ A notification names the problem and the files.
 
 - **No local path:** network locations need the `gvfs-fuse` package.
 - **Empty file:** put.gd won't upload a file of 0 bytes.
-- **Over the limit:** raise **Largest file** or **Largest batch** in **Settings → Advanced → Resource limits**.
+- **Over the limit:** raise **Largest file**, **Files in a batch** or **Largest batch** in **Settings → Advanced → Resource limits**.
 - **You updated put.gd:** quit put.gd from its tray menu, then try again.
 
 ### Recording will not start
@@ -244,7 +246,7 @@ The quickest fix for any of these is to switch **Recognition engine** back to **
     Open [**Settings → Text & redaction → Text recognition**](copy-text.md#recognition-engine) and click **Download model**. **Update available** means an older pack is installed: **Download model** replaces it. If that is refused, click **Delete model**, then **Download model**. Deleting waits until text recognition, the editor or a sensitive-text check has finished.
 
 ??? note "Model folder failed safety checks"
-    put.gd won't download into or delete a model folder that holds symbolic links, files it didn't put there, or unsafe owners or permissions. That protects your own files. Look in `~/.local/share/putgd/models/paddleocr/`, move anything of yours somewhere else, and make the folder yours only. Then try again.
+    put.gd won't download into or delete a model folder that holds symbolic links, files it didn't put there, or unsafe owners or permissions. That protects your own files. Look in `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/`), move anything of yours somewhere else, and make the folder yours only. Then try again.
 
 ??? note "PaddleOCR doesn't support this language"
     **PP-OCRv6 Tiny** reads English, Simplified Chinese and most Latin-script languages. For any other script, or for automatic script detection, use **Tesseract (built-in)**.

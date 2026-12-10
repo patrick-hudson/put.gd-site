@@ -19,7 +19,7 @@ Upload to your Dropbox and get a share link for each file.
 3. In your browser, sign in to Dropbox and allow access.
 4. Back in put.gd, under **Where files go**, keep **App folder (/Apps/put.gd)** or click **New folder…** to make a subfolder.
 5. Under **Links**, keep **Create a share link**, or choose **Keep private (upload only)**.
-6. Click **Test upload and link**.
+6. Click **Test upload and link** (**Test upload** if you chose **Keep private**).
 7. When the test passes, click **Make default**.
 
 If the browser didn't open, click **Try opening browser again**.
@@ -37,7 +37,7 @@ A choice in [**Settings → Save & share → Sharing**](settings.md#save-share),
 
 - **Your Dropbox team blocks public links.** Set **Links** to **Keep private (upload only)**, or ask your Dropbox admin.
 - **You deleted or renamed the upload folder in Dropbox.** Click the refresh button beside **Upload folder** and pick a folder. Failed uploads retry to the old folder, so upload them again.
-- **"A file with that name already exists."** Dropbox never overwrites. In [**Settings → Save & share → File names**](settings.md#save-share), choose **Add a unique suffix** or **Skip duplicate names**.
+- **A file with that name already exists.** Dropbox never overwrites. In [**Settings → Save & share → File names**](settings.md#save-share), choose **Add a unique suffix** or **Skip duplicate names**.
 - **You signed in as a different Dropbox account.** put.gd resets **Upload folder** to **App folder (/Apps/put.gd)**, so uploads can't land in the wrong account.
 
 ## Good to know
@@ -46,7 +46,7 @@ A choice in [**Settings → Save & share → Sharing**](settings.md#save-share),
 - **Deleting.** **Delete from destination…** in [History](history.md) leaves the file alone if it changed in Dropbox since the upload. Deleted files stay in Dropbox's **Deleted files** for your plan's recovery time.
 - **Encrypted links and albums** aren't available: Dropbox links open Dropbox's own viewer.
 - **File sizes.** Up to 350 GiB per file.
-- **The test** uploads a small file, checks its link opens without signing in, then removes both. If it can't confirm the clean-up, look in `/Apps/put.gd` for a leftover `putgd-test-…` file.
+- **The test** uploads a small file and removes it. With **Create a share link**, it also checks the link opens without signing in, then removes the link. If it can't confirm the clean-up, look in `/Apps/put.gd` for a leftover `putgd-test-…` file.
 
 ## Advanced: use your own App key
 
@@ -67,7 +67,7 @@ Official packages have this built in. You only need your own App key on a source
     4. On the **Permissions** tab, tick `account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read` and `sharing.write`. Click **Submit**.
     5. Back on **Settings**, copy the **App key**. put.gd doesn't use the App secret.
     6. In put.gd's Dropbox destination, expand **Use your own App key** under **Account**. Builds without a built-in key show the **App key** field already.
-    7. Paste the key into **App key** under **Credentials**, then click **Save to keychain** or **Use for this session**.
+    7. Paste the key into **App key** under **Credentials**, then click **Save to keychain** (**Use for this session** with **This session only**).
     8. Click **Sign in with Dropbox…**.
 
 ??? note "If sign-in with your own App key fails"
@@ -81,4 +81,5 @@ Official packages have this built in. You only need your own App key on a source
     - **Sign out** keeps a custom App key so you can sign back in. **Clear** removes it; **Remove destination…** removes both.
     - If another saved Dropbox destination uses the same Dropbox account, **Sign out** leaves Dropbox access on so that one keeps working. If Dropbox can't be reached, put.gd still signs out locally. To remove access yourself, use **Settings → Connected apps** in your Dropbox account.
     - A retried or deleted upload must use the same Dropbox account and App key it was uploaded with.
+    - Re-adding a removed destination for the same account, App folder path and App key brings back deleting and link actions in History.
     - If an interrupted upload left a file of the same size and content at that path, put.gd keeps it as **Upload status unknown** rather than assume it is its own. Check `/Apps/put.gd`.
