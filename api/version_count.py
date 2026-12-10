@@ -30,7 +30,8 @@ DAY_TTL = 90 * 86400
 PERIOD_TTL = 400 * 86400
 
 _table = None
-_latest = {}  # channel -> (fetched at, version or None)
+_client = None
+_latest = {}  # channel -> (checked at, last version read from the feed, or None)
 
 
 def table():
@@ -38,6 +39,13 @@ def table():
     if _table is None:
         _table = boto3.resource('dynamodb').Table(TABLE)
     return _table
+
+
+def client():
+    global _client
+    if _client is None:
+        _client = boto3.client('dynamodb')
+    return _client
 
 
 def key(version):
@@ -55,11 +63,12 @@ def version_date(version):
 
 
 def latest(channel, now, fetch=None):
-    """The channel's newest release in the update feed, read at most every 10 minutes; None when unreadable."""
+    """The channel's newest release in the update feed, read at most every 10 minutes. A failed
+    read keeps the last version read; None only when none was ever read."""
     cached = _latest.get(channel)
     if cached and now - cached[0] < 600:
         return cached[1]
-    version = None
+    version = cached[1] if cached else None
     try:
         if fetch:
             document = fetch(channel)
@@ -69,20 +78,22 @@ def latest(channel, now, fetch=None):
         candidate = document['release']['version']
         if isinstance(candidate, str) and VERSION.match(candidate):
             version = candidate
-    except Exception:  # noqa: BLE001 - an unreadable feed falls back to the date rule
-        version = None
+    except Exception:  # noqa: BLE001 - an unreadable feed keeps the last version read
+        pass
     _latest[channel] = (now, version)
     return version
 
 
 def released(version, today, now, fetch=None):
-    """A version that exists: no newer than its channel's feed, or when the feed can't be read,
-    dated no later than tomorrow."""
+    """True for a release: dated no later than tomorrow and no newer than its channel's feed.
+    None when the feed has never been readable, so the app tries again within the hour."""
     date = version_date(version)
     if date is None or date > today + datetime.timedelta(days=1):
         return False
     newest = latest('nightly' if version.endswith('-nightly') else 'stable', now, fetch)
-    return newest is None or key(version) <= key(newest)
+    if newest is None:
+        return None
+    return key(version) <= key(newest)
 
 
 def parse(raw):
@@ -111,28 +122,32 @@ def iso_week(day):
     return f'{year:04d}-W{week:02d}'
 
 
-def add(pk, sk, counters, expires):
+def update(pk, sk, counters, expires):
+    """One counter row's update in a transaction: ADD 1 to each counter, set the expiry once."""
     names = {f'#{name}': name for name in counters}
-    values = {f':{name}': 1 for name in counters}
+    values = {f':{name}': {'N': '1'} for name in counters}
     names['#expires'] = 'expires'
-    values[':expires'] = expires
-    table().update_item(
-        Key={'pk': pk, 'sk': sk},
-        UpdateExpression='ADD ' + ', '.join(f'#{name} :{name}' for name in counters) + ' SET #expires = if_not_exists(#expires, :expires)',
-        ExpressionAttributeNames=names,
-        ExpressionAttributeValues=values,
-    )
+    values[':expires'] = {'N': str(expires)}
+    return {'Update': {
+        'TableName': TABLE,
+        'Key': {'pk': {'S': pk}, 'sk': {'S': sk}},
+        'UpdateExpression': 'ADD ' + ', '.join(f'#{name} :{name}' for name in counters) + ' SET #expires = if_not_exists(#expires, :expires)',
+        'ExpressionAttributeNames': names,
+        'ExpressionAttributeValues': values,
+    }}
 
 
 def count(body, now):
+    """Every counter one ping touches, in one transaction: all of them or none."""
     day = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date()
     version = body['version']
     channel = 'nightly' if version.endswith('-nightly') else 'stable'
-    add(f'D#{day.isoformat()}', version, ['active'] + [f for f in ('new', 'updated') if body[f]], int(now) + DAY_TTL)
+    items = [update(f'D#{day.isoformat()}', version, ['active'] + [f for f in ('new', 'updated') if body[f]], int(now) + DAY_TTL)]
     if body['week']:
-        add(f'W#{iso_week(day)}', channel, ['active'] + (['new'] if body['new'] else []), int(now) + PERIOD_TTL)
+        items.append(update(f'W#{iso_week(day)}', channel, ['active'] + (['new'] if body['new'] else []), int(now) + PERIOD_TTL))
     if body['month']:
-        add(f'M#{day.strftime("%Y-%m")}', channel, ['active'] + [f for f in ('kept', 'new') if body[f]], int(now) + PERIOD_TTL)
+        items.append(update(f'M#{day.strftime("%Y-%m")}', channel, ['active'] + [f for f in ('kept', 'new') if body[f]], int(now) + PERIOD_TTL))
+    client().transact_write_items(TransactItems=items)
 
 
 def rows(pk):
@@ -187,8 +202,11 @@ def handler(event, context, fetch=None):
             return reply(400)
         today = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date()
         # Not (yet) a release: 422, so an install whose release the feed doesn't list yet tries
-        # again within the hour and is counted once it does.
-        if not released(body['version'], today, now, fetch):
+        # again within the hour and is counted once it does. No feed read yet: 503, likewise.
+        verdict = released(body['version'], today, now, fetch)
+        if verdict is None:
+            return reply(503)
+        if not verdict:
             return reply(422)
         count(body, now)
         return reply(204)

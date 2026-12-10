@@ -95,7 +95,8 @@ resource "aws_cloudfront_distribution" "site" {
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
   }
 
-  # No origin request policy: no viewer header, cookie or query string reaches the function.
+  # Only x-amz-content-sha256 reaches the function (version-count.tf); no other header, cookie or
+  # query string.
   ordered_cache_behavior {
     path_pattern               = "/api/v1/*"
     target_origin_id           = "version-count"
@@ -104,6 +105,7 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods             = ["GET", "HEAD"]
     compress                   = true
     cache_policy_id            = aws_cloudfront_cache_policy.version_count.id
+    origin_request_policy_id   = aws_cloudfront_origin_request_policy.version_count.id
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
   }
 

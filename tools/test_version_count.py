@@ -47,14 +47,21 @@ class FakeTable:
     def __init__(self):
         self.items = {}
 
-    def update_item(self, Key, UpdateExpression, ExpressionAttributeNames, ExpressionAttributeValues):
-        item = self.items.setdefault((Key['pk'], Key['sk']), {'pk': Key['pk'], 'sk': Key['sk']})
-        adds = UpdateExpression.split(' SET ')[0][4:].split(', ')
-        for add in adds:
-            name, value = add.split(' ')
-            attribute = ExpressionAttributeNames[name]
-            item[attribute] = item.get(attribute, 0) + ExpressionAttributeValues[value]
-        item.setdefault('expires', ExpressionAttributeValues[':expires'])
+    fail_on = None  # a pk prefix whose update makes the whole transaction fail
+
+    def transact_write_items(self, TransactItems):
+        updates = [entry['Update'] for entry in TransactItems]
+        assert all(update['TableName'] == version_count.TABLE for update in updates)
+        if self.fail_on and any(update['Key']['pk']['S'].startswith(self.fail_on) for update in updates):
+            raise RuntimeError('TransactionCanceledException')
+        for update in updates:
+            pk, sk = update['Key']['pk']['S'], update['Key']['sk']['S']
+            item = self.items.setdefault((pk, sk), {'pk': pk, 'sk': sk})
+            for add in update['UpdateExpression'].split(' SET ')[0][4:].split(', '):
+                name, value = add.split(' ')
+                attribute = update['ExpressionAttributeNames'][name]
+                item[attribute] = item.get(attribute, 0) + int(update['ExpressionAttributeValues'][value]['N'])
+            item.setdefault('expires', int(update['ExpressionAttributeValues'][':expires']['N']))
 
     def query(self, KeyConditionExpression, ExpressionAttributeValues):
         pk = ExpressionAttributeValues[':pk']
@@ -75,6 +82,7 @@ class Counting(unittest.TestCase):
     def setUp(self):
         self.table = FakeTable()
         version_count._table = self.table
+        version_count._client = self.table
         version_count._latest.clear()
         version_count.time.time = lambda: NOW
 
@@ -108,13 +116,25 @@ class Counting(unittest.TestCase):
         # Newer than the channel's feed: not (yet) a release; the app tries again within the hour.
         self.assertEqual(self.send(ping('26.1209.8600-nightly')), 422)
         self.assertEqual(self.send(ping('26.1209.8533')), 422)
-        # Feed unreadable: the version's date may be at most tomorrow.
-        version_count._latest.clear()
+        # A feed that later fails keeps the last version read as the ceiling.
         def broken(channel):
             raise OSError('offline')
-        self.assertEqual(self.send(ping('26.1211.9000-nightly'), broken), 204)
-        self.assertEqual(self.send(ping('26.1212.9000-nightly'), broken), 422)
+        version_count.time.time = lambda: NOW + 3600
+        self.assertEqual(self.send(ping('26.1211.99999999-nightly'), broken), 422)
+        self.assertEqual(self.send(ping(), broken), 204)
+        # Never read: 503, so the app tries again within the hour.
+        version_count._latest.clear()
+        self.assertEqual(self.send(ping(), broken), 503)
         self.assertEqual(self.send(ping('26.1340.9000-nightly'), broken), 422)
+
+    def test_a_failed_write_counts_nothing(self):
+        self.table.fail_on = 'W#'
+        self.assertEqual(self.send(ping(week=True, month=True)), 500)
+        self.assertEqual(self.table.items, {})
+        self.table.fail_on = None
+        self.assertEqual(self.send(ping(week=True, month=True)), 204)
+        self.assertEqual({key: item['active'] for key, item in self.table.items.items()},
+                         {('D#2026-12-10', '26.1209.8533-nightly'): 1, ('W#2026-W50', 'nightly'): 1, ('M#2026-12', 'nightly'): 1})
 
     def test_summary_shows_completed_periods_only(self):
         self.send(ping(week=True, month=True, new=True))
@@ -129,70 +149,153 @@ class Counting(unittest.TestCase):
         self.assertEqual(summary['latest'], {'stable': '26.1201.7501', 'nightly': '26.1209.8533-nightly'})
 
 
+FORBIDDEN = {
+    'logging_config': 'CloudFront standard logging (legacy)',
+    'aws_cloudwatch_log_delivery': 'CloudFront or Lambda logging through CloudWatch log delivery (v2)',
+    'aws_cloudfront_realtime_log_config': 'CloudFront real-time logs',
+    'realtime_log_config_arn': 'CloudFront real-time logs on a cache behavior',
+    'web_acl_id': 'a WAF, which can log requests',
+    'aws_wafv2': 'a WAF, which can log requests',
+    'aws_cloudwatch_log_group': 'a log group a function could write to',
+    'aws_api_gateway': 'API Gateway access logs',
+    'aws_apigatewayv2': 'API Gateway access logs',
+    'aws_lb': 'load balancer access logs',
+    'aws_alb': 'load balancer access logs',
+    '"logs:': 'a CloudWatch Logs permission',
+    'CloudWatchLogs': 'a CloudWatch Logs managed policy',
+    'AWSLambdaBasicExecutionRole': 'the managed policy that lets a function write logs',
+}
+# The only resources that may name the function's role: its one inline policy and the function.
+ROLE_USERS = {('aws_iam_role_policy', 'version_count'), ('aws_lambda_function', 'version_count')}
+EVENT_KEYS = {'requestContext', 'http', 'method', 'body', 'isBase64Encoded'}
+
+
+def resources(text):
+    """(type, name, body) of every resource and data block."""
+    for match in re.finditer(r'^(?:resource|data) "([a-z0-9_]+)" "([a-z0-9_]+)"', text, re.M):
+        yield match[1], match[2], block(text, match.end())
+
+
+def logging_problems(infra):
+    return [f'{name}: {why}' for name, text in infra.items() for word, why in FORBIDDEN.items() if word in text]
+
+
+def role_problems(infra):
+    problems = []
+    for name, text in infra.items():
+        for kind, label, body in resources(text):
+            if 'aws_iam_role.version_count' in body and (kind, label) not in ROLE_USERS:
+                problems.append(f'{name}: {kind}.{label} attaches something to the version count role')
+            if (kind, label) == ('aws_iam_role', 'version_count') and re.search(r'managed_policy_arns|inline_policy', body):
+                problems.append(f'{name}: the version count role carries more policies')
+    policy = next(body for text in infra.values() for kind, label, body in resources(text)
+                  if (kind, label) == ('aws_iam_policy_document', 'version_count'))
+    actions = sorted(re.findall(r'"([a-z0-9-]+:[A-Za-z*]+)"', policy))
+    if actions != ['dynamodb:Query', 'dynamodb:UpdateItem']:
+        problems.append(f'the version count role may do {actions}')
+    return problems
+
+
+def forwarding_problems(infra):
+    problems = []
+    cloudfront = infra['cloudfront.tf']
+    behavior = block(cloudfront, cloudfront.index('"/api/v1/*"') - 60)
+    if set(re.findall(r'origin_request_policy_id\s*=\s*(\S+)', behavior)) != {'aws_cloudfront_origin_request_policy.version_count.id'}:
+        problems.append('the /api/v1/* behavior forwards through another origin request policy')
+    if 'function_association' in behavior or 'lambda_function_association' in behavior:
+        problems.append('the /api/v1/* behavior runs an edge function')
+    for kind in ('aws_cloudfront_cache_policy', 'aws_cloudfront_origin_request_policy'):
+        body = next(body for text in infra.values() for k, label, body in resources(text) if (k, label) == (kind, 'version_count'))
+        for setting in ('cookie_behavior', 'query_string_behavior'):
+            if not re.search(setting + r'\s*=\s*"none"', body):
+                problems.append(f'{kind}.version_count forwards {setting}')
+        headers = re.search(r'header_behavior\s*=\s*"(\w+)"', body)[1]
+        items = re.findall(r'"([^"]+)"', (re.search(r'items\s*=\s*\[([^\]]*)\]', body) or ['', ''])[1])
+        allowed = ('none', []) if kind.endswith('cache_policy') else ('whitelist', ['x-amz-content-sha256'])
+        if (headers, items) != allowed:
+            problems.append(f'{kind}.version_count forwards headers {headers} {items}')
+    if not re.search(r'authorization_type\s*=\s*"AWS_IAM"', infra['version-count.tf']):
+        problems.append('the function URL accepts unsigned requests')
+    return problems
+
+
+def handler_problems(source):
+    """The handler reads the method and the body and nothing else from the event, and never logs."""
+    problems = [word for word in ('print(', 'import logging', 'logging.', 'sys.stderr', 'traceback', 'sourceIp',
+                                  'userAgent', 'x-forwarded-for') if word in source.split('"""', 2)[2]]
+    tree = ast.parse(source)
+    parents = {child: node for node in ast.walk(tree) for child in ast.iter_child_nodes(node)}
+
+    def keys_from_event(node):
+        """The constant keys read on a chain rooted at the name event, or None for any other use."""
+        keys = []
+        while True:
+            parent = parents.get(node)
+            if isinstance(parent, ast.Subscript) and parent.value is node and isinstance(parent.slice, ast.Constant):
+                keys.append(parent.slice.value)
+                node = parent
+            elif isinstance(parent, ast.Attribute) and parent.value is node and parent.attr == 'get' \
+                    and isinstance(parents.get(parent), ast.Call) and parents[parent].args \
+                    and isinstance(parents[parent].args[0], ast.Constant):
+                keys.append(parents[parent].args[0].value)
+                node = parents[parent]
+            else:
+                return keys if keys else None
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == 'event' and isinstance(node.ctx, ast.Load):
+            keys = keys_from_event(node)
+            if keys is None:
+                problems.append(f'line {node.lineno}: the event is used whole (aliased, passed or iterated)')
+            elif not set(keys) <= EVENT_KEYS:
+                problems.append(f'line {node.lineno}: reads {keys} from the event')
+    return problems
+
+
 class NoIpAnywhere(unittest.TestCase):
     """What keeps "no IP address is stored" true. Narrow a rule only with the privacy page."""
 
     infra = {path.name: code(path.read_text()) for path in sorted((ROOT / 'infra').glob('*.tf'))}
+    source = API.read_text()
 
-    def test_no_request_logging_on_any_path(self):
-        forbidden = {
-            'logging_config': 'CloudFront standard logging (legacy)',
-            'aws_cloudwatch_log_delivery': 'CloudFront or Lambda logging through CloudWatch log delivery (v2)',
-            'aws_cloudfront_realtime_log_config': 'CloudFront real-time logs',
-            'realtime_log_config_arn': 'CloudFront real-time logs on a cache behavior',
-            'web_acl_id': 'a WAF, which can log requests',
-            'aws_wafv2': 'a WAF, which can log requests',
-            'aws_cloudwatch_log_group': 'a log group a function could write to',
-            'aws_api_gateway': 'API Gateway access logs',
-            'aws_apigatewayv2': 'API Gateway access logs',
-            'aws_lb': 'load balancer access logs',
-            'aws_alb': 'load balancer access logs',
-        }
-        for name, text in self.infra.items():
-            for word, why in forbidden.items():
-                self.assertNotIn(word, text, f'{name} adds {why}; the version count promises no IP is stored')
+    def test_the_branch_passes(self):
+        self.assertEqual(logging_problems(self.infra), [])
+        self.assertEqual(role_problems(self.infra), [])
+        self.assertEqual(forwarding_problems(self.infra), [])
+        self.assertEqual(handler_problems(self.source), [])
 
-    def test_function_role_cannot_write_logs(self):
-        text = self.infra['version-count.tf']
-        actions = re.findall(r'"([a-z0-9-]+:[A-Za-z*]+)"', block(text, text.index('data "aws_iam_policy_document" "version_count"')))
-        self.assertEqual(sorted(actions), ['dynamodb:Query', 'dynamodb:UpdateItem'])
-        for name, text in self.infra.items():
-            self.assertNotIn('"logs:', text, name)
-            self.assertNotIn('AWSLambdaBasicExecutionRole', text, name)
-            self.assertNotIn('aws_iam_role_policy_attachment" "version_count', text, name)
+    def changed(self, name, text):
+        return {**self.infra, name: code(text)}
 
-    def test_nothing_from_the_viewer_reaches_the_function(self):
-        cloudfront = self.infra['cloudfront.tf']
-        behavior = block(cloudfront, cloudfront.index('"/api/v1/*"') - 60)
-        self.assertNotIn('origin_request_policy_id', behavior)
-        self.assertNotIn('function_association', behavior)
-        self.assertIn('aws_cloudfront_cache_policy.version_count.id', behavior)
-        policy = self.infra['version-count.tf']
-        policy = block(policy, policy.index('resource "aws_cloudfront_cache_policy" "version_count"'))
-        for kind in ('cookie_behavior', 'header_behavior', 'query_string_behavior'):
-            self.assertRegex(policy, kind + r'\s*=\s*"none"')
-        self.assertRegex(self.infra['version-count.tf'], r'authorization_type\s*=\s*"AWS_IAM"')
+    def test_catches_logging_added_anywhere(self):
+        for addition in ('resource "aws_cloudwatch_log_delivery" "x" {\n}\n',
+                         'resource "aws_cloudwatch_log_group" "x" {\n}\n',
+                         'resource "aws_iam_role_policy_attachment" "runtime" {\n  role = aws_iam_role.version_count.name\n  policy_arn = "arn:aws:iam::aws:policy/CloudWatchLogsFullAccess"\n}\n'):
+            infra = self.changed('extra.tf', addition)
+            self.assertTrue(logging_problems(infra) or role_problems(infra), addition)
 
-    def test_function_reads_only_method_and_body(self):
-        source = API.read_text()
-        for word in ('print(', 'import logging', 'logging.', 'sys.stderr', 'traceback', 'sourceIp', 'userAgent', 'x-forwarded-for'):
-            self.assertNotIn(word, source.split('"""', 2)[2], word)
-        def root(node):
-            while isinstance(node, (ast.Subscript, ast.Call, ast.Attribute)):
-                node = node.value if not isinstance(node, ast.Call) else node.func
-            return node.id if isinstance(node, ast.Name) else None
-        read_from_event = set()
-        for node in ast.walk(ast.parse(source)):
-            if isinstance(node, ast.Subscript) and root(node) == 'event' and isinstance(node.slice, ast.Constant):
-                read_from_event.add(node.slice.value)
-            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and root(node.func) == 'event':
-                read_from_event.add(node.args[0].value if node.args and isinstance(node.args[0], ast.Constant) else node.func.attr)
-            # The event is never handed on whole.
-            if isinstance(node, ast.Call):
-                for argument in node.args:
-                    self.assertFalse(isinstance(argument, ast.Name) and argument.id == 'event', 'the event is passed on whole')
-        self.assertEqual(read_from_event, {'requestContext', 'http', 'method', 'body', 'isBase64Encoded'})
+    def test_catches_any_other_policy_on_the_role(self):
+        infra = self.changed('extra.tf', 'resource "aws_iam_role_policy_attachment" "runtime" {\n  role = aws_iam_role.version_count.name\n  policy_arn = var.anything\n}\n')
+        self.assertTrue(role_problems(infra))
 
+    def test_catches_forwarded_viewer_data(self):
+        cloudfront = (ROOT / 'infra' / 'cloudfront.tf').read_text()
+        infra = self.changed('cloudfront.tf', cloudfront.replace('aws_cloudfront_origin_request_policy.version_count.id',
+                                                                 'data.aws_cloudfront_origin_request_policy.all_viewer.id'))
+        self.assertTrue(forwarding_problems(infra))
+        policy = (ROOT / 'infra' / 'version-count.tf').read_text()
+        infra = self.changed('version-count.tf', policy.replace('items = ["x-amz-content-sha256"]', 'items = ["x-amz-content-sha256", "x-forwarded-for"]'))
+        self.assertTrue(forwarding_problems(infra))
+
+    def test_catches_the_event_read_any_other_way(self):
+        for mutation in ("        request = event\n        request.get('headers')\n",
+                         "        method = event['headers']\n",
+                         "        method = event.get('requestContext', {}).get('http')['sourceIp']\n",
+                         "        method = len(event)\n"):
+            source = self.source.replace("        method = event['requestContext']['http']['method']\n",
+                                         mutation + "        method = event['requestContext']['http']['method']\n")
+            self.assertNotEqual(source, self.source)
+            self.assertTrue(handler_problems(source), mutation)
 
 if __name__ == '__main__':
     unittest.main()
