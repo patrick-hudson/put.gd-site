@@ -195,7 +195,7 @@ To connect MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or ano
 | Provider | What to use in put.gd |
 | --- | --- |
 | **Cloudflare R2** | Use the dedicated [Cloudflare R2](destinations-r2.md) destination. Existing S3 profiles pointing at R2 keep working and offer **Move to Cloudflare R2**. |
-| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. B2's S3 API ignores put.gd's overwrite protection, so put.gd checks each name itself just before it uploads; see the note below. |
+| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. B2's S3 API refuses the conditional-write headers put.gd uses against overwrites, so put.gd checks each name itself just before it uploads; see the note below. |
 | **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination (nightly). |
 | **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
 

@@ -17,7 +17,7 @@ By the end of this page you will have uploaded a file or folder with a right-cli
 There is no confirmation step. The upload starts right away.
 
 - **Destination.** It goes to your capture destination, or to your only destination if you have not chosen one. If put.gd cannot tell which to use, Settings opens on **Destinations**. See [Set up a destination](destinations.md).
-- **Link.** The link is copied, as for a [capture](capture.md). With several files, each copies its own link as it finishes, so your clipboard ends with the last one and a clipboard manager keeps every one. To get one list instead, set **After uploading** in [Settings → Save & share](settings.md#save-share). Uploads set to **Keep private** create no link and leave your clipboard alone.
+- **Link.** The link is copied, as for a [capture](capture.md). Several files copy their links once, as one list. In nightly builds, each copies its own link as it finishes instead, so your clipboard ends with the last one and a clipboard manager keeps every one. To get one list instead, set **After uploading** in [Settings → Save & share](settings.md#save-share). Uploads set to **Keep private** create no link and leave your clipboard alone.
 - **Notification.** You get one when it finishes or fails, unless **Show desktop notifications** is off.
 - **History.** Each file gets its own row in [History](history.md), so four selected images are four rows.
 

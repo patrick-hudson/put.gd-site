@@ -48,6 +48,8 @@ Until the next stable release, you need a nightly for:
 - [Albums](albums.md): several files behind one link.
 - [Copy image from region](copy-text.md#copy-an-image-instead), [Upload files…](file-manager.md#choose-files-from-putgd) and [Capture scrolling region & edit](scrolling.md#edit-it-first).
 - [Upload didn't start](troubleshooting.md#upload-didnt-start) notices and History's **Didn't start** rows, one History row per uploaded file, and the "4 of 5 files uploaded" notice.
+- In [Settings → Save & share](settings.md#save-share), **Link format** (plain, Markdown or HTML), and files uploaded together copying each link as it finishes.
+- **Upload to … instead** when an edited image is [too large for the destination](edit.md#finish-your-edit).
 - The optional [PaddleOCR](copy-text.md#recognition-engine) (**PP-OCRv6 Tiny**) text recognition engine.
 
 To install the nightly:

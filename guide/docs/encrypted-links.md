@@ -70,7 +70,7 @@ A file over 64 MB uploads as the page plus a `.bin` file beside it, which needs 
 An encrypted link must arrive over `https`. Over plain `http`, someone on the network path could swap the page for one that reads the key. So:
 
 - **Test upload and link** refuses a destination whose test link isn't `https`, unless it's an address on this computer.
-- If a destination answers an encrypted upload, or an album, with a plain `http` link, for example a custom uploader that returns an `http://` address, put.gd doesn't give the link out. Nothing is copied and the notice says why. For an encrypted upload the key is forgotten at once, so what was uploaded can't be opened.
+- If a destination answers an encrypted upload, or an album, with a plain `http` link that isn't on this computer, for example a custom uploader that returns an `http://` address, put.gd doesn't give the link out. Nothing is copied and the notice says why. For an encrypted upload the key is forgotten at once, so what was uploaded can't be opened.
 - A page opened over plain `http` from another computer says "This browser decrypts only on secure pages. Ask for an https link." and decrypts nothing.
 
 !!! note "In nightly builds for now"

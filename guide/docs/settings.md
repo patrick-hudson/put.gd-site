@@ -69,8 +69,8 @@ Where captures go, whether they get a link, and what the files are called.
 
 - **Destination** is your [default destination](destinations.md#choose-the-default-destination), or **No destination**.
 - **Sharing** is **Destination default**, **Create a share link** or **Keep private**.
-- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. With the first, files uploaded together, such as a folder uploaded file by file, each copy their own link as they finish, so the clipboard ends with the last one; with the second they copy one list.
-- **Link format** (nightly) is **Plain link**, **Markdown** or **HTML**. Markdown copies a picture so it shows inline, and anything else as a named link, ready for an issue or a chat. History's **Copy link** always copies the bare link; **Copy as Markdown** is in a row's menu.
+- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. Files uploaded together, such as a folder uploaded file by file, copy one list. In nightly builds, with the first choice, they each copy their own link as they finish instead, so the clipboard ends with the last one.
+- **Link format** (nightly) is **Plain link**, **Markdown** or **HTML**. Markdown shows a picture inline when the destination gives a direct link to the image, and anything else as a named link, ready for an issue or a chat. History's **Copy link** always copies the bare link; **Copy as Markdown** is in a row's menu.
 - **Different output for some actions** holds your exceptions, and reads **None** until you add one. Open it, click **Add an exception…** and pick an action, then set its **Destination** and **Sharing**.
 
 <picture class="shot">

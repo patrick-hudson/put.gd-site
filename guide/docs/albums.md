@@ -44,8 +44,8 @@ A shared album never changes. To change one, choose **Edit as new album**: you g
 
 ## Where albums work
 
-An album needs a destination whose links open as a web page over https, after one passed **Test upload and link**: Amazon S3, Cloudflare R2, Backblaze B2, Google Cloud Storage, WebDAV, SFTP with a link address, or a custom uploader. Proton Drive, Dropbox, Google Drive, Nextcloud, Uguu, Catbox, Litterbox and Imgur can't show one; those aren't offered in **To**.
+An album needs a destination whose links open as a web page over https (or over http on this computer), after one passed **Test upload and link**: Amazon S3, Cloudflare R2, Backblaze B2, Google Cloud Storage, WebDAV, SFTP with a link address, or a custom uploader. Proton Drive, Dropbox, Google Drive, Nextcloud, Uguu, Catbox, Litterbox and Imgur can't show one; those aren't offered in **To**.
 
 ## Private details
 
-With [Check for private details](sensitive-text.md) on, put.gd checks every picture in the album when you click **Share album**, and names the item it found something in.
+With [Check for private details](sensitive-text.md) on, put.gd checks every PNG and JPEG picture in the album when you click **Share album**, and names the item it found something in.

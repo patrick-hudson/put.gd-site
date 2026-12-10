@@ -620,7 +620,9 @@ class Story:
         """An upload refused before anything was sent, as Upload files… or Upload with put.gd
         refuses a selected file that was moved or deleted: History keeps a Didn't start row."""
         path = f"{self.host.run_dir}/upload/{step['filename']}"
-        self.host.run(f'mkdir -p -m 700 {self.host.run_dir}/upload && rm -f {path}')
+        self.host.run(f'mkdir -p -m 700 {self.host.run_dir}/upload')
+        if self.host.run(f'test -e {path} && echo present || true').strip():
+            raise StoryError(f'{path} exists, but the refusal step needs a file that does not')
         reply = self.host.cli('upload.files', {'paths': [path]}, check=False)
         error = reply.get('error') or {}
         if reply.get('ok') or not (error.get('details') or {}).get('ruleRefusal'):
