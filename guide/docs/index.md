@@ -51,6 +51,7 @@ Until the next stable release, you need a nightly for:
 - In [Settings → Save & share](settings.md#save-share), **Link format** (plain, Markdown or HTML), and files uploaded together copying each link as it finishes.
 - **Upload to … instead** when an edited image is [too large for the destination](edit.md#finish-your-edit).
 - The optional [PaddleOCR](copy-text.md#recognition-engine) (**PP-OCRv6 Tiny**) text recognition engine.
+- The [anonymous version count](settings.md#updates) in Settings → General → Updates, which you can turn off.
 
 To install the nightly:
 
