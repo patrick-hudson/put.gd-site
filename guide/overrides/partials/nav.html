@@ -1,0 +1,19 @@
+{#-
+  The guide's sidebar, replacing Zensical's partials/nav.html (zensical-ui for Zensical 0.0.74).
+  The phone drawer's title band reads "User guide" with a close button. Like the stock band, the
+  whole band is the label for the drawer toggle, so a tap anywhere on it closes the drawer. The rows
+  come from partials/nav-item.html.
+-#}
+{% import "partials/nav-item.html" as item with context %}
+<nav class="md-nav md-nav--primary" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <span class="guide-drawer-title">User guide</span>
+    <span class="guide-drawer-close md-icon" aria-label="Close menu">{% include ".icons/material/close.svg" %}</span>
+  </label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav.items %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

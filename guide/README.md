@@ -37,8 +37,10 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
   say less rather than guess.
 - **Stable and nightly.** The pictures and the text describe the nightly. What the current stable
   release lacks is listed once, in `index.md` under "Stable or nightly"; a page that covers one of
-  those features carries a short `!!! note "In nightly builds for now"` that links there. When a
-  stable release ships, empty that list and remove the notes it made true.
+  those features carries a short `!!! note "In nightly builds for now"` that links there. A page
+  that is about such a feature as a whole has that note in its introduction and is listed in
+  `extra.nightly` in `zensical.toml`, which marks it "nightly" in the sidebar; a test keeps the two
+  in step. When a stable release ships, empty that list and remove the notes it made true.
 - **The app's internal design codename must never appear.** It is the word in the `SITE_CODENAME_GUARD`
   repository variable; the deploy refuses any file that names it, this folder included.
 - **Formatting available:** `!!! note "Title"`, `!!! warning "Title"`, `!!! tip`, collapsible

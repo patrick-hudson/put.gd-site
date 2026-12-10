@@ -130,16 +130,49 @@ body { background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", 
 .md-typeset picture.shot, .md-typeset img.shot { display: block; margin: 20px 0 24px; }
 .md-typeset p > img.shot { margin: 0; }
 
-/* Sidebars. */
+/* Sidebars. The left one is five always-open groups (overrides/partials/nav-item.html): a heading
+   in --text, its pages in --text-secondary, quiet captions inside Destinations. The current page is
+   gold with a 2px bar, the same gold as the "On this page" list on the right. */
 .md-nav { font-size: 14px; }
 .md-nav__title { color: var(--text); font-weight: 600; box-shadow: none; }
 .md-nav__link { color: var(--text-secondary); }
-.md-nav__link:hover, .md-nav__link--active, .md-nav__item .md-nav__link--active { color: var(--text); }
-.md-nav__link--active { font-weight: 600; }
+.md-nav__link:hover, .md-nav__item .md-nav__link--active { color: var(--text); }
 .md-sidebar--secondary .md-nav__link--active { color: var(--accent); }
 .md-nav--primary .md-nav__title { background: var(--bg); color: var(--text); }
-.md-nav--primary .md-nav__title .md-nav__button { display: none; }
-.md-nav__item--section > .md-nav__link { color: var(--text-muted); font-weight: 600; text-transform: none; font-size: 13px; }
+
+.md-nav--primary .md-nav__list { padding-bottom: 0; gap: 0; }
+[dir] .md-nav--primary .guide-group .md-nav__list { margin-left: 0; }
+.md-nav--primary .md-nav__item { padding: 0; }
+.md-nav--primary .md-nav__link { margin: 0; padding: 5px 12px; line-height: 20px; border-radius: 0; background: none; align-items: baseline; gap: 8px; }
+.md-nav--primary .md-nav__link[href]:is(:hover, :focus):not(.md-nav__link--active) { color: var(--text); background: none; }
+.md-nav--primary .md-nav__link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.md-nav--primary .md-nav__item .md-nav__link--active { color: var(--accent); background: none; font-weight: 400; box-shadow: inset 2px 0 0 var(--accent); }
+.md-nav--primary .md-ellipsis { white-space: normal; overflow: visible; min-width: 0; }
+.guide-group__title, .guide-caption__title { display: block; padding: 0 12px; }
+.guide-group__title { margin: 0 0 4px; font-size: 13px; line-height: 20px; font-weight: 600; color: var(--text); }
+.guide-group + .guide-group { margin-top: 24px; }
+.guide-caption__title { margin: 10px 0 2px; font-size: 12px; line-height: 18px; color: var(--text-muted); }
+.guide-caption + .md-nav__item:not(.guide-caption) { margin-top: 10px; }  /* Custom uploader, after the last caption */
+.guide-nightly { margin-left: auto; flex: none; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.md-nav--primary > .md-nav__list { padding-bottom: 32px; }
+.md-sidebar--primary .md-sidebar__scrollwrap { scrollbar-width: thin; overscroll-behavior: contain; }
+
+/* The phone drawer: a full-height panel on the left edge, one background, the same groups. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary, [dir=ltr] .md-sidebar--primary { top: 0; left: -320px; width: min(320px, 85vw); height: 100%; border-radius: 0; background: var(--bg); border-right: 1px solid var(--border); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  [data-md-toggle=drawer]:checked ~ .md-container .md-sidebar--primary { transform: translateX(320px); }
+  .md-nav--primary { margin: 0; }
+  .md-nav--primary .md-nav__title[for=__drawer] { height: 56px; padding: 0 16px; font-size: 16px; font-weight: 600; background: var(--bg); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1; }
+  .guide-drawer-close { margin-left: auto; margin-right: -10px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--icon); cursor: pointer; }
+  .guide-drawer-close svg { width: 24px; height: 24px; fill: currentColor; }
+  .md-nav--primary > .md-nav__list { padding-top: 20px; }
+  .md-nav--primary .md-nav__link { min-height: 44px; padding: 10px 16px; font-size: 16px; line-height: 24px; }
+  .md-nav--primary .md-nav__item .md-nav__link--active { box-shadow: none; position: relative; }
+  .md-nav--primary .md-nav__item .md-nav__link--active::before { content: ""; position: absolute; left: 4px; top: 10px; bottom: 10px; width: 2px; background: var(--accent); }
+  .guide-group__title, .guide-caption__title { padding: 0 16px; }
+  .guide-group__title { font-size: 14px; }
+  .guide-caption__title { margin-top: 12px; font-size: 13px; }
+}
 .md-top { background: var(--surface-raised); color: var(--text); border: 1px solid var(--border); box-shadow: var(--md-shadow-z2); }
 .md-footer-nav, .md-footer__inner { display: none; }
 

@@ -6,5 +6,7 @@ public/update/
 public/install
 .installer-source/
 public/userguide/
-guide/overrides/partials/
+# written by tools/userguide.py from public/index.html
+guide/overrides/partials/site-header.html
+guide/overrides/partials/site-footer.html
 guide/.site/
