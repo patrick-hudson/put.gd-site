@@ -73,4 +73,4 @@ Official packages have this built in. You only need your own client on a source 
 ??? note "How signing out works"
     - **Sign out** keeps a custom OAuth client so you can sign back in. **Clear** removes it; **Remove destination…** removes both.
     - If another saved destination uses the same Google account and client, **Sign out** leaves Google access on so that one keeps working. If Google can't be reached, put.gd still signs out locally.
-    - Re-adding a removed destination for the same account and folder brings back deleting and link actions in History. A deletion that was interrupted before the removal is only checked, not resumed.
+    - Re-adding a removed destination for the same account, folder and OAuth client brings back deleting and link actions in History. A deletion that was interrupted before the removal is only checked, not resumed.

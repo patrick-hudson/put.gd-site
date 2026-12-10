@@ -102,6 +102,7 @@ Your local copies and History entries stay. Browsers or a CDN can show cached co
 
     - A deletion that was already under way isn't finished through the new destination. **Retry deletion** only checks whether the file is still there, and History says what to do.
     - Proton Drive and custom uploader files stay tied to the destination they were uploaded through.
+    - Google Drive files need the same OAuth client that uploaded them. Official packages always use the same one.
     - If one file of a deletion of several failed because its destination was gone, delete that file again on its own once the destination is back and the first deletion has finished.
 
 ## Clear local history
