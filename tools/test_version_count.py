@@ -201,21 +201,20 @@ def forwarding_problems(infra):
     problems = []
     cloudfront = infra['cloudfront.tf']
     behavior = block(cloudfront, cloudfront.index('"/api/v1/*"') - 60)
-    if set(re.findall(r'origin_request_policy_id\s*=\s*(\S+)', behavior)) != {'aws_cloudfront_origin_request_policy.version_count.id'}:
-        problems.append('the /api/v1/* behavior forwards through another origin request policy')
+    if 'origin_request_policy_id' in behavior:
+        problems.append('the /api/v1/* behavior forwards viewer data through an origin request policy')
     if set(re.findall(r'cache_policy_id\s*=\s*(\S+)', behavior)) != {'aws_cloudfront_cache_policy.version_count.id'}:
         problems.append('the /api/v1/* behavior uses another cache policy')
     if 'function_association' in behavior or 'lambda_function_association' in behavior:
         problems.append('the /api/v1/* behavior runs an edge function')
-    for kind in ('aws_cloudfront_cache_policy', 'aws_cloudfront_origin_request_policy'):
+    for kind in ('aws_cloudfront_cache_policy',):
         body = next(body for text in infra.values() for k, label, body in resources(text) if (k, label) == (kind, 'version_count'))
         for setting in ('cookie_behavior', 'query_string_behavior'):
             if not re.search(setting + r'\s*=\s*"none"', body):
                 problems.append(f'{kind}.version_count forwards {setting}')
         headers = re.search(r'header_behavior\s*=\s*"(\w+)"', body)[1]
         items = re.findall(r'"([^"]+)"', (re.search(r'items\s*=\s*\[([^\]]*)\]', body) or ['', ''])[1])
-        allowed = ('none', []) if kind.endswith('cache_policy') else ('whitelist', ['x-amz-content-sha256'])
-        if (headers, items) != allowed:
+        if (headers, items) != ('none', []):
             problems.append(f'{kind}.version_count forwards headers {headers} {items}')
     if not re.search(r'authorization_type\s*=\s*"AWS_IAM"', infra['version-count.tf']):
         problems.append('the function URL accepts unsigned requests')
@@ -283,14 +282,16 @@ class NoIpAnywhere(unittest.TestCase):
 
     def test_catches_forwarded_viewer_data(self):
         cloudfront = (ROOT / 'infra' / 'cloudfront.tf').read_text()
-        infra = self.changed('cloudfront.tf', cloudfront.replace('aws_cloudfront_origin_request_policy.version_count.id',
-                                                                 'data.aws_cloudfront_origin_request_policy.all_viewer.id'))
+        infra = self.changed('cloudfront.tf', cloudfront.replace(
+            '    cache_policy_id            = aws_cloudfront_cache_policy.version_count.id\n',
+            '    cache_policy_id            = aws_cloudfront_cache_policy.version_count.id\n'
+            '    origin_request_policy_id   = data.aws_cloudfront_origin_request_policy.all_viewer.id\n'))
         self.assertTrue(forwarding_problems(infra))
         infra = self.changed('cloudfront.tf', cloudfront.replace('aws_cloudfront_cache_policy.version_count.id',
                                                                  'data.aws_cloudfront_cache_policy.caching_optimized.id', 1))
         self.assertTrue(forwarding_problems(infra))
         policy = (ROOT / 'infra' / 'version-count.tf').read_text()
-        infra = self.changed('version-count.tf', policy.replace('items = ["x-amz-content-sha256"]', 'items = ["x-amz-content-sha256", "x-forwarded-for"]'))
+        infra = self.changed('version-count.tf', policy.replace('header_behavior = "none"', 'header_behavior = "allViewer"', 1))
         self.assertTrue(forwarding_problems(infra))
 
     def test_catches_the_event_read_any_other_way(self):
