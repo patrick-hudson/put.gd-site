@@ -19,6 +19,7 @@ UPLOADS_DISTRIBUTION = 'E2UO5E3WJ8BRV9'
 ROOT_FILES = {'index.html': 'index.html', 'changelog': 'changelog.html',
               'privacy': 'privacy.html', 'privacy/index.html': 'privacy.html',
               'terms': 'terms.html', 'terms/index.html': 'terms.html',
+              'versions': 'versions.html',
               '404.html': '404.html', 'robots.txt': 'robots.txt', 'sitemap.xml': 'sitemap.xml',
               'install': 'install', 'userguide': 'userguide/index.html'}
 # Trees published whole; a remote key under one that is no longer built is removed.
@@ -51,6 +52,8 @@ def paths_for(keys, distribution):
             paths.update(('/privacy/', '/privacy/index.html'))
         elif key == 'terms':
             paths.add('/terms')
+        elif key == 'versions':
+            paths.add('/versions')
         elif key == 'terms/index.html':
             paths.update(('/terms/', '/terms/index.html'))
         elif key.startswith('_site/'):
@@ -63,7 +66,7 @@ def paths_for(keys, distribution):
 
 
 def headers(key):
-    if key in ('index.html', 'changelog', 'privacy', 'terms', '404.html', 'userguide') or key.endswith('.html'):
+    if key in ('index.html', 'changelog', 'privacy', 'terms', 'versions', '404.html', 'userguide') or key.endswith('.html'):
         return 'text/html; charset=utf-8', 'public, max-age=300'
     if key == 'install':
         return 'text/plain; charset=utf-8', 'public, max-age=300'

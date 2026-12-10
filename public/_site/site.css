@@ -446,6 +446,32 @@ code { font: 400 0.88em/1 var(--mono); }
 .policy-callout { margin-top: 20px; padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
 .policy-callout p { margin-top: 0; color: var(--text); }
 
+/* app.put.gd/versions: the anonymous version count. */
+.versions-body { margin-top: 48px; }
+.versions-body section + section { margin-top: 48px; }
+.versions-body h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+.versions-body h3 { margin-top: 0; font-size: 15px; }
+.versions-when { font-weight: 400; color: var(--text-muted); }
+.versions-state, .versions-note, .versions-counted p { margin-top: 12px; max-width: 72ch; color: var(--text-secondary); }
+.versions-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+.versions-stats > div { padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
+.versions-stats dt { font-size: 13px; line-height: 20px; color: var(--text-muted); }
+.versions-stats dd { margin: 4px 0 0; font-size: 28px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.versions-channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; margin-top: 24px; }
+.versions-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; line-height: 20px; }
+.versions-table th, .versions-table td { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.versions-table thead th { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.versions-table td:nth-child(2), .versions-table td:nth-child(3) { font-variant-numeric: tabular-nums; }
+.versions-periods tbody th { font-weight: 400; color: var(--text-secondary); }
+.versions-empty { color: var(--text-muted); font-style: italic; }
+.versions-bar { display: block; min-width: 80px; height: 8px; border-radius: 4px; background: var(--surface-raised); overflow: hidden; }
+.versions-bar > span { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 720px) {
+  .versions-channels { grid-template-columns: minmax(0, 1fr); }
+  .versions-bar { min-width: 48px; }
+}
+
+
 /* Seasons: season.js sets data-season on <html> from the visitor's own calendar. Everything below
    layers over the tokens and adds decoration behind the page; none of it takes part in layout.
    Keep this section last: the changelog's standalone draft cuts the file here. */

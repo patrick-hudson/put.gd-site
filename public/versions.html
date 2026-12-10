@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions · put.gd</title>
+<meta name="description" content="How many put.gd installs checked in, by version, from the anonymous version count. No IDs, no IP addresses, no system details.">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://app.put.gd/versions">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Versions · put.gd">
+<meta property="og:description" content="How many put.gd installs checked in, by version.">
+<meta property="og:url" content="https://app.put.gd/versions">
+<link rel="icon" href="/_site/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/_site/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/_site/fonts/IBMPlexSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/_site/tokens.css">
+<link rel="stylesheet" href="/_site/site.css">
+<script src="/_site/season.js"></script>
+<script src="/_site/versions.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="https://app.put.gd/" aria-label="put.gd home"><img src="/_site/logo.svg" alt="" width="24" height="24"><span>put.gd</span></a>
+    <nav aria-label="Primary">
+      <a href="https://app.put.gd/#install">Install</a>
+      <a href="https://app.put.gd/changelog">Changelog</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="versions">
+<section class="hero wrap" aria-labelledby="versions-title">
+  <h1 id="versions-title">Versions</h1>
+  <p class="lede">How many put.gd installs checked in, by version. Small numbers: put.gd is new.</p>
+  <p class="status"><span>Completed UTC days, weeks and months only · refreshed every 5 minutes</span></p>
+</section>
+
+<div class="wrap versions-body">
+  <p class="versions-state" data-state>Loading the counts…</p>
+  <noscript><p class="versions-state">This page reads the counts with JavaScript. The raw totals are at <a href="/api/v1/version-count">/api/v1/version-count</a>.</p></noscript>
+
+  <section aria-labelledby="yesterday-heading" data-section hidden>
+    <h2 id="yesterday-heading">Yesterday <span class="versions-when" data-yesterday></span></h2>
+    <dl class="versions-stats">
+      <div><dt>Installs that checked in</dt><dd data-stat="active">0</dd></div>
+      <div><dt>Updated since their last count</dt><dd data-stat="updated">0</dd></div>
+      <div><dt>New installs</dt><dd data-stat="new">0</dd></div>
+    </dl>
+    <div class="versions-channels">
+      <div><h3><span class="channel-badge channel-badge-stable">Stable</span></h3><table class="versions-table" data-table="stable"><thead><tr><th scope="col">Version</th><th scope="col">Installs</th><th scope="col"><span class="visually-hidden">Share</span></th></tr></thead><tbody></tbody></table></div>
+      <div><h3><span class="channel-badge channel-badge-nightly">Nightly</span></h3><table class="versions-table" data-table="nightly"><thead><tr><th scope="col">Version</th><th scope="col">Installs</th><th scope="col"><span class="visually-hidden">Share</span></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="fresh-heading" data-section hidden>
+    <h2 id="fresh-heading">How current</h2>
+    <dl class="versions-stats">
+      <div><dt>Stable installs on the latest stable, <span class="channel-ver" data-latest="stable"></span></dt><dd data-stat="fresh-stable">–</dd></div>
+      <div><dt>Nightly installs on a build at most 7 days old</dt><dd data-stat="fresh-nightly">–</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="period-heading" data-section hidden>
+    <h2 id="period-heading">Week and month</h2>
+    <table class="versions-table versions-periods">
+      <thead><tr><th scope="col"></th><th scope="col">Stable</th><th scope="col">Nightly</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Installs in the last full week, <span data-week></span></th><td data-period="week-stable">0</td><td data-period="week-nightly">0</td></tr>
+        <tr><th scope="row">Installs in the last full month, <span data-month></span></th><td data-period="month-stable">0</td><td data-period="month-nightly">0</td></tr>
+        <tr><th scope="row">… of them also counted the month before</th><td data-period="kept-stable">0</td><td data-period="kept-nightly">0</td></tr>
+        <tr><th scope="row">… of them new that month</th><td data-period="new-stable">0</td><td data-period="new-nightly">0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="days-heading" data-section hidden>
+    <h2 id="days-heading">Last 7 days</h2>
+    <p class="versions-note">Installs that checked in each day. An install counts once a day, so these add up to install-days, not people.</p>
+    <table class="versions-table versions-days" data-days>
+      <thead><tr><th scope="col">Day (UTC)</th><th scope="col">Stable</th><th scope="col">Nightly</th><th scope="col"><span class="visually-hidden">Bar</span></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section aria-labelledby="counted-heading" class="versions-counted">
+    <h2 id="counted-heading">What is counted</h2>
+    <p>Once a day, put.gd sends app.put.gd its version and five yes-or-no answers: first count this week, first this month, first ever, updated since its last count, and counted last month. Nothing else: no ID of any kind, no settings, no system, desktop or language details. app.put.gd adds each answer to a total and keeps no request and no IP address.</p>
+    <p>Anyone can turn it off in Settings → General → Updates → Version count. Installs with it off aren't counted, and counts start with the first version that sends them, so every number here is a lower bound. Development builds never send it. Details are in the <a href="https://app.put.gd/privacy#version-count">Privacy Policy</a>.</p>
+  </section>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p>put.gd · MIT</p>
+    <nav aria-label="Footer">
+      <a href="https://github.com/patrick-hudson/put.gd-desktop">GitHub</a>
+      <a href="https://github.com/patrick-hudson/put.gd-desktop/releases">Releases</a>
+      <a href="https://app.put.gd/userguide">User guide</a>
+      <a href="https://app.put.gd/versions" aria-current="page">Versions</a>
+      <a href="https://app.put.gd/privacy">Privacy Policy</a>
+      <a href="https://app.put.gd/terms">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
