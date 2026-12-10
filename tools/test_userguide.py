@@ -90,6 +90,14 @@ class Source(unittest.TestCase):
         for path in DOCS.glob("*.md"):
             self.assertIn(path.name, self.pages, f"page not in nav: {path.name}")
 
+    def test_nightly_list_matches_the_pages_notes(self):
+        # A page is nightly-only when its introduction, before the first ## heading, carries the
+        # "In nightly builds for now" note. The sidebar marks exactly those pages from extra.nightly.
+        note = '!!! note "In nightly builds for now"'
+        noted = {p.name for p in DOCS.glob("*.md") if note in p.read_text().split("\n## ")[0]}
+        listed = set(self.config["project"]["extra"]["nightly"])
+        self.assertEqual(listed, noted, "extra.nightly in guide/zensical.toml disagrees with the pages' notes")
+
     def test_links_and_pictures_resolve(self):
         link = re.compile(r"\]\(([^)\s]+)\)")
         attr = re.compile(r'(?:src|srcset)="([^"]+)"')
@@ -212,6 +220,19 @@ class Build(unittest.TestCase):
         self.assertIn('<script src="/_site/guide-lightbox.js?v=abc123" defer></script>', stamped)
         self.assertIn("/_site/shots/general-dark@2x.avif?v=abc123 2736w", stamped)
         self.assertEqual(render.stamp(stamped, "abc123"), stamped)
+
+    def test_sidebar_is_open_groups_with_nightly_notes(self):
+        html = (self.out / "capture.html").read_text()
+        nav = html[html.index('class="md-nav md-nav--primary"'):html.index("md-sidebar--secondary")]
+        groups = re.findall(r'class="guide-group__title"[^>]*>([^<]+)<', nav)
+        self.assertEqual(groups, ["Get started", "Capture and record", "Edit and share", "Destinations", "Reference"])
+        captions = re.findall(r'class="guide-caption__title"[^>]*>([^<]+)<', nav)
+        self.assertEqual(captions, ["Object storage", "Cloud drives", "File servers", "Public hosts"])
+        self.assertNotIn("md-nav__toggle", nav)  # nothing collapses or drills down
+        self.assertEqual(nav.count('class="guide-nightly"'), 7)
+        self.assertRegex(nav, r'href="/userguide/capture.html" class="md-nav__link md-nav__link--active" aria-current="page"')
+        imgur = re.search(r'href="/userguide/destinations-imgur.html"[^>]*>(.*?)</a>', nav, re.S)[1]
+        self.assertIn("nightly", imgur)
 
     def test_no_relative_urls_remain(self):
         for path in self.pages:

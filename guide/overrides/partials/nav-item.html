@@ -1,0 +1,54 @@
+{#-
+  The guide's sidebar rows, replacing Zensical's partials/nav-item.html (zensical-ui for Zensical 0.0.74).
+
+  Every group is always open, on desktop and in the phone drawer alike: a group is a plain heading
+  and its pages, with no toggle, chevron or drill-down screen. Level 1 groups are headings
+  (.guide-group), deeper ones are quiet captions (.guide-caption), such as the Destinations families.
+  Pages listed in extra.nightly (zensical.toml) carry a "nightly" note. The current page keeps the
+  stock link with aria-current, plus Zensical's integrated table of contents for the phone drawer.
+-#}
+{% macro render_content(nav_item) %}
+  <span class="md-ellipsis">{{ nav_item.title }}</span>
+  {% if nav_item.url and (nav_item.url | replace(".html", ".md")) in (config.extra.nightly or []) %}
+    <span class="guide-nightly"><span class="md-visually-hidden">, </span>nightly</span>
+  {% endif %}
+{% endmacro %}
+{% macro render(nav_item, path, level, parent) %}
+  {% if nav_item.children %}
+    {% set kind = "guide-group" if level == 1 else "guide-caption" %}
+    <li class="md-nav__item {{ kind }}{% if nav_item.active %} md-nav__item--active{% endif %}">
+      <span class="{{ kind }}__title" id="{{ path }}_label">{{ nav_item.title }}</span>
+      <ul class="md-nav__list" aria-labelledby="{{ path }}_label">
+        {% for item in nav_item.children %}
+          {{ render(item, path ~ "_" ~ loop.index, level + 1, nav_item) }}
+        {% endfor %}
+      </ul>
+    </li>
+  {% elif nav_item.active %}
+    <li class="md-nav__item md-nav__item--active">
+      {% set toc = page.toc %}
+      {% set first = toc | first %}
+      {% if first and first.level == 1 %}
+        {% set toc = first.children %}
+      {% endif %}
+      {% if toc %}
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          {{ render_content(nav_item) }}
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      {% endif %}
+      <a href="{{ nav_item.url | url }}" class="md-nav__link md-nav__link--active" aria-current="page">
+        {{ render_content(nav_item) }}
+      </a>
+      {% if toc %}
+        {% include "partials/toc.html" %}
+      {% endif %}
+    </li>
+  {% else %}
+    <li class="md-nav__item">
+      <a href="{{ nav_item.url | url }}" class="md-nav__link">
+        {{ render_content(nav_item) }}
+      </a>
+    </li>
+  {% endif %}
+{% endmacro %}
