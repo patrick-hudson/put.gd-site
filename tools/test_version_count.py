@@ -167,7 +167,8 @@ FORBIDDEN = {
 }
 # The only resources that may name the function's role: its one inline policy and the function.
 ROLE_USERS = {('aws_iam_role_policy', 'version_count'), ('aws_lambda_function', 'version_count')}
-EVENT_KEYS = {'requestContext', 'http', 'method', 'body', 'isBase64Encoded'}
+# The only reads allowed from the event: whole paths to these scalars, never a dictionary on the way.
+EVENT_PATHS = {('requestContext', 'http', 'method'), ('body',), ('isBase64Encoded',)}
 
 
 def resources(text):
@@ -202,6 +203,8 @@ def forwarding_problems(infra):
     behavior = block(cloudfront, cloudfront.index('"/api/v1/*"') - 60)
     if set(re.findall(r'origin_request_policy_id\s*=\s*(\S+)', behavior)) != {'aws_cloudfront_origin_request_policy.version_count.id'}:
         problems.append('the /api/v1/* behavior forwards through another origin request policy')
+    if set(re.findall(r'cache_policy_id\s*=\s*(\S+)', behavior)) != {'aws_cloudfront_cache_policy.version_count.id'}:
+        problems.append('the /api/v1/* behavior uses another cache policy')
     if 'function_association' in behavior or 'lambda_function_association' in behavior:
         problems.append('the /api/v1/* behavior runs an edge function')
     for kind in ('aws_cloudfront_cache_policy', 'aws_cloudfront_origin_request_policy'):
@@ -247,7 +250,7 @@ def handler_problems(source):
             keys = keys_from_event(node)
             if keys is None:
                 problems.append(f'line {node.lineno}: the event is used whole (aliased, passed or iterated)')
-            elif not set(keys) <= EVENT_KEYS:
+            elif tuple(keys) not in EVENT_PATHS:
                 problems.append(f'line {node.lineno}: reads {keys} from the event')
     return problems
 
@@ -283,6 +286,9 @@ class NoIpAnywhere(unittest.TestCase):
         infra = self.changed('cloudfront.tf', cloudfront.replace('aws_cloudfront_origin_request_policy.version_count.id',
                                                                  'data.aws_cloudfront_origin_request_policy.all_viewer.id'))
         self.assertTrue(forwarding_problems(infra))
+        infra = self.changed('cloudfront.tf', cloudfront.replace('aws_cloudfront_cache_policy.version_count.id',
+                                                                 'data.aws_cloudfront_cache_policy.caching_optimized.id', 1))
+        self.assertTrue(forwarding_problems(infra))
         policy = (ROOT / 'infra' / 'version-count.tf').read_text()
         infra = self.changed('version-count.tf', policy.replace('items = ["x-amz-content-sha256"]', 'items = ["x-amz-content-sha256", "x-forwarded-for"]'))
         self.assertTrue(forwarding_problems(infra))
@@ -291,7 +297,10 @@ class NoIpAnywhere(unittest.TestCase):
         for mutation in ("        request = event\n        request.get('headers')\n",
                          "        method = event['headers']\n",
                          "        method = event.get('requestContext', {}).get('http')['sourceIp']\n",
-                         "        method = len(event)\n"):
+                         "        method = len(event)\n",
+                         "        method = list(event['requestContext']['http'].values())\n",
+                         "        http = event['requestContext']['http']\n        method = http['sourceIp']\n",
+                         "        method = event.get('requestContext')\n"):
             source = self.source.replace("        method = event['requestContext']['http']['method']\n",
                                          mutation + "        method = event['requestContext']['http']['method']\n")
             self.assertNotEqual(source, self.source)
