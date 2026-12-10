@@ -1,6 +1,6 @@
 # Catbox and Litterbox
 
-Get a quick public link from Catbox, which keeps files for a long time, or Litterbox, which deletes them after a few hours. Neither needs an account. By the end of this page you will have added one and tested it.
+Get a quick public link from Catbox, which keeps files for a long time, or Litterbox, which deletes them after a few hours. Neither needs an account.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-light.avif 1368w, /_site/shots/catbox-light@2x.avif 2736w">
@@ -14,7 +14,7 @@ Get a quick public link from Catbox, which keeps files for a long time, or Litte
 
 ## Before you start
 
-Catbox and Litterbox are **public file hosts you don't control**. Anyone who has a link can open the file. Neither has private uploads, albums or encrypted links.
+Catbox and Litterbox are **public file hosts you don't control**. Anyone with a link can open the file. Neither has private uploads, albums or encrypted links.
 
 | | Catbox | Litterbox |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Both refuse program files (such as `.exe` and `.jar`) and Word documents.
 1. Open **Destinations**, click **Add destination** and choose **Public file hosts → Catbox**.
 2. Under **Uploads**, choose:
     - **Anonymous**: no account. put.gd can't delete these files later.
-    - **With your Catbox userhash**: files are tied to your Catbox account, kept for good, and you can delete them from History. Copy the userhash from your Catbox account page, paste it into **Userhash** under **Credentials**, and click **Save to keychain** or **Use for this session**.
+    - **With your Catbox userhash**: files are tied to your Catbox account and kept for good, and you can delete them from History. Copy the userhash from your Catbox account page, paste it into **Userhash** under **Credentials**, and click **Save to keychain** or **Use for this session**.
 3. Click **Test connection**.
 
 ## Add Litterbox
@@ -46,14 +46,18 @@ Both refuse program files (such as `.exe` and `.jar`) and Word documents.
   <img src="/_site/shots/litterbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.webp 1368w, /_site/shots/litterbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Litterbox destination: Expiry with Delete after set to 24 hours, and Test connection.">
 </picture>
 
-History shows when each Litterbox link expires, and stops offering the link after that.
+History shows when each Litterbox link expires and stops offering it after that.
 
 ## What Test connection checks
 
-**Test connection** uploads nothing, because an anonymous Catbox file can't be taken back. It checks that the host answers. Your first real upload is what confirms everything else, including a Catbox userhash.
+**Test connection** uploads nothing, because an anonymous Catbox file can't be taken back. It only checks that the host answers. Your first real upload confirms the rest, including a Catbox userhash.
 
 ## Files that don't fit
 
 put.gd checks each file against the host's limits before it sends anything. A file that's too large, or of a type the host refuses, isn't sent. The message gives the size and the limit, and names a saved destination that would take it. When you upload files you chose, the notice says **Upload didn't start**. The editor and the recording review warn you above **Upload** and offer **Upload to … instead**.
 
+## Links
+
 The links open the file itself, so **Copy as Markdown** shows a picture inline.
+
+If the reply is lost after the whole file was sent, the upload's status is unknown: the file may already be on the host. **Retry upload** sends it again and may leave a second copy.

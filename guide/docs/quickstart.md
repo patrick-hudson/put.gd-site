@@ -10,9 +10,9 @@ In about two minutes you will capture part of your screen and have a link to it 
 </picture>
 
 !!! note "Set up a destination first"
-    Nothing uploads until you tell put.gd where to send your files. If you have not done that yet,
-    follow [Set up a destination](destinations.md), then come back. Without a destination or a
-    local copy, put.gd shows an error instead of capturing.
+    Nothing uploads until you tell put.gd where to send your files. If you haven't yet, follow
+    [Set up a destination](destinations.md), then come back. Without a destination or a local
+    copy, put.gd shows an error instead of capturing.
 
 ## Capture part of your screen
 
@@ -33,11 +33,10 @@ The upload starts, and the link lands on your clipboard. Paste it wherever you w
 ## Find your capture
 
 Click the tray icon to open **History**. Your capture is listed there, so you can copy its link
-again later. See [History](history.md) for what else you can do with it.
+again later. See [History](history.md).
 
 The file itself is at your destination. A copy stays on this computer only if you turn on
-**Keep a local copy**, which is off until you change it. [Where captures go](capture.md#where-captures-go)
-explains how.
+**Keep a local copy**, which starts off. See [Where captures go](capture.md#where-captures-go).
 
 ## If something is different
 

@@ -193,7 +193,7 @@ A notification names the problem and the files.
 - **No local path:** network locations need the `gvfs-fuse` package.
 - **Empty file:** put.gd won't upload a file of 0 bytes.
 - **Over the limit:** raise **Largest file** or **Largest batch** in **Settings → Advanced → Resource limits**.
-- **put.gd was just updated:** quit put.gd from its tray menu, then try again.
+- **You updated put.gd:** quit put.gd from its tray menu, then try again.
 
 ### Recording will not start
 

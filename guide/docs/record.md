@@ -9,7 +9,7 @@ Record an area of your screen, with your voice if you like, tidy up the clip, th
   <img src="/_site/shots/record-bar-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-dark.webp 1278w, /_site/shots/record-bar-dark@2x.webp 2556w" width="1278" height="747" loading="lazy" alt="An area of a video outlined and ready to record, with the floating bar below it: Ready to record, System audio, Microphone with its level meter, the format, Start recording and Cancel.">
 </picture>
 
-1. Click **Record screen** at the top of the put.gd window or in the tray menu. You can also assign a key in [**Settings → Hotkeys**](settings.md#hotkeys); it has none by default.
+1. Click **Record screen** at the top of the put.gd window or in the tray menu. It has no key until you set one in [**Settings → Hotkeys**](settings.md#hotkeys).
 2. Drag the area to record. ++esc++ cancels.
 3. On the floating bar, choose a format, and tick **System audio** or **Microphone** if you want sound.
 4. Click **Start recording**.
@@ -32,15 +32,15 @@ You drag the area on every supported desktop. GNOME needs the put.gd Shell exten
 
 **System audio** records the sound your computer plays. **Microphone** records your voice. Tick both to get both. GIF and WebP have no sound.
 
-The format and the sound choices lock when recording begins, though the review window can still change the format.
+The format and sound lock when recording begins. The review window can still change the format.
 
-While recording, the bar counts the time to the millisecond, and holds it while paused. Use **Pause** and **Resume**, then **Stop recording**. Your hotkey also starts and stops the recording. **Cancel** closes the bar; once recording, it becomes **Discard…** and asks first.
+While recording, the bar shows the time. Use **Pause** and **Resume**, then **Stop recording**. Your hotkey also starts and stops the recording. **Cancel** closes the bar; once recording, it becomes **Discard…** and asks first.
 
-If the bar has no room outside the recorded area, it shrinks to a small handle in the corner, without the time. The handle appears in the clip.
+If the bar has no room outside the recorded area, it shrinks to a small handle in the corner, and the handle appears in the clip.
 
 ## Record your voice
 
-Tick **Microphone** on the bar. The meter beside it moves with your voice, so you can check the microphone before you start. put.gd opens the microphone only while the box is ticked, and remembers your choice for next time.
+Tick **Microphone** on the bar. The meter beside it moves with your voice, so you can check it before you start. put.gd opens the microphone only while the box is ticked, and remembers your choice.
 
 - **Which microphone.** put.gd uses your system's default. To pick another, go to **Settings → Capture → Screen recording → Microphone**.
 - **No microphone.** If none can be opened, the box reads **No microphone** and is greyed out. Hover over it for the reason. Plug one in while the bar is showing and it is offered within a second or two.
@@ -50,7 +50,7 @@ Tick **Microphone** on the bar. The meter beside it moves with your voice, so yo
 
 Turn on **Settings → Capture → Screen recording → Draw a ring at each click**. Each click then draws a ring at the pointer in the clip, so a viewer can see what you pressed.
 
-On KDE Plasma you also see the rings on your screen while recording. Not every desktop reports clicks for every kind of recording. Where it can't, the switch says why, and recordings start without rings.
+On KDE Plasma you also see the rings on screen while recording. Where a desktop can't report clicks, the switch says why, and recordings start without rings.
 
 ## The review window
 
@@ -61,18 +61,24 @@ On KDE Plasma you also see the rings on your screen while recording. Not every d
   <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="The recording review window with a timeline and trim handles.">
 </picture>
 
-Stopping always opens this private review. Nothing is saved or uploaded until you choose. A clip that needs no changes can go straight to **Upload**.
+Stopping always opens this private review. A clip that needs no changes can go straight to **Upload**.
 
-- **Play it back** with ++space++, or click the timeline to move the playhead. ++comma++ and ++period++, or the arrow keys, step one frame. The preview is silent; the sound stays in the file.
-- **Skim** by moving the pointer along the timeline while paused. The picture follows without moving the playhead. Press ++s++ to turn skimming off.
-- **Trim the ends** by dragging the bracket at either end of the timeline, or press ++i++ and ++o++ at the playhead.
-- **Cut out the middle** by dragging across the timeline to select a stretch, then choosing **Cut** or pressing ++c++. The cut stays on the timeline, hatched, and playback skips it. Select it and choose **Restore** to put it back, or **Play across** to see the join.
-- **Cover part of the picture** with **Redact** (++x++) or **Blur** (++b++): drag a box on the picture. With time selected first, the cover lasts only for that stretch. Otherwise it covers the whole clip.
-- **Move or resize a cover** by clicking it, then dragging inside it or one of its eight handles. On the timeline, drag its bar to change when it shows, or set **Shows from** and **Until** in the side panel.
-- **Zoom the timeline** with ++ctrl++ and the scroll wheel, or ++equal++ and ++minus++. ++shift+z++ fits the whole clip again.
-- **Undo** with ++ctrl+z++, up to 200 steps.
+| To | Do this |
+| --- | --- |
+| Play or pause | ++space++. Click the timeline to move the playhead |
+| Step one frame | ++comma++ and ++period++, or the arrow keys |
+| Skim | Move the pointer along the timeline while paused. ++s++ turns skimming off |
+| Trim the ends | Drag the bracket at either end, or press ++i++ and ++o++ at the playhead |
+| Cut out the middle | Drag across the timeline, then click **Cut** or press ++c++ |
+| Cover part of the picture | Click **Redact** (++x++) or **Blur** (++b++), then drag a box on the picture |
+| Zoom the timeline | ++ctrl++ and the scroll wheel, or ++equal++ and ++minus++. ++shift+z++ fits the clip |
+| Undo | ++ctrl+z++, up to 200 steps |
+| Stop snapping | ++n++, or hold ++ctrl++ while you drag |
 
-Edges snap to the playhead, the clip's ends and other edits. Press ++n++ to turn snapping off, or hold ++ctrl++ while you drag. The **Edits** list in the side panel shows every trim, cut and cover; click one to go to it.
+- **Cuts** stay on the timeline, hatched, and playback skips them. Select one and choose **Restore** to put it back, or **Play across** to see the join.
+- **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. Drag its bar on the timeline, or set **Shows from** and **Until** in the side panel, to change when it shows.
+- **Edits**, in the side panel, lists every trim, cut and cover. Click one to go to it.
+- The preview is silent. The sound stays in the file.
 
 **Format** switches between MP4, WebM, GIF and WebP, and turning off the sound there removes it from the file. GIF and WebP count only the time you keep, so a cut can bring a long clip under their limit.
 

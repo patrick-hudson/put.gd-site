@@ -13,13 +13,13 @@ Copy the words out of something you can see but can't select, such as an error i
 2. Drag a rectangle over the text. To cancel, press ++esc++.
 3. Paste. The text is on your clipboard, and a notification says how much was copied.
 
-Nothing is saved or uploaded, and nothing is added to History. put.gd reads the area on your computer, and the text never goes into its logs or settings.
+Nothing is saved or uploaded. put.gd reads the area on your computer, and the text never goes into its logs or settings. A failed attempt shows in History as **Text recognition failed**, with the reason.
 
 ## Copy an image instead
 
 **Copy image from region** puts a picture of the area on your clipboard, to paste into a chat, an issue or a document, without leaving a file or an upload behind. Choose it in the tray under **Copy from region**, from the arrow beside **Copy text** in the put.gd window, or give it a key in [hotkeys](settings.md#hotkeys). Drag a rectangle; ++esc++ cancels.
 
-The picture is a PNG of the pixels only. put.gd saves no file, uploads nothing and adds nothing to History, so it works even with no destination. Because nothing is shared, put.gd doesn't check it for private details, so look at what you paste.
+The picture is a PNG of the pixels only. put.gd saves no file, uploads nothing and adds nothing to History, so it works even with no destination. Because nothing is shared, put.gd doesn't check it for private details. Look at what you paste.
 
 !!! note "In nightly builds for now"
     **Copy image from region** arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
@@ -35,7 +35,9 @@ The picture is a PNG of the pixels only. put.gd saves no file, uploads nothing a
 
 put.gd reads QR, Micro QR, Data Matrix and Aztec codes. It never opens a link it finds here.
 
-Check what you paste, because recognition can make mistakes, especially with unusual fonts, small type and columns side by side. Text too faint or too small for a person to read is left out. Emoji are copied as emoji.
+Recognition can make mistakes, especially with unusual fonts, small type and columns side by side, so check what you paste. Text too faint or too small for a person to read is left out. Emoji are copied as emoji.
+
+A paragraph takes about half a second. If put.gd can't read everything in about 16 seconds, you get what it read so far and the notification says the text was cut. Select a smaller area to read the rest.
 
 !!! warning "Your clipboard manager may keep the text"
     put.gd doesn't mark the copy as private. If you use a clipboard manager, clear sensitive text there.
@@ -45,31 +47,33 @@ Check what you paste, because recognition can make mistakes, especially with unu
 !!! note "In nightly builds for now"
     The **Recognition engine** selector and optional PaddleOCR engine arrive in the next stable release (Stable 26.1201 uses Tesseract). See [stable or nightly](index.md#stable-or-nightly).
 
-In **Settings → Text & redaction → Text recognition**, **Recognition engine** chooses the engine used across **Copy text from region**, the editor's **Copy text** and **Quick redact** tools, the pre-upload [check for private details](sensitive-text.md), and **Copy text** in [History](history.md). QR codes and emoji work the same with either engine.
+put.gd has two engines for reading text. The one you choose is used everywhere put.gd reads text: here, in the editor, in [History](history.md) and in the [check for private details](sensitive-text.md).
 
-- **Tesseract (built-in)** is the default. It works out of the box, supports multiple languages and automatic script detection, and needs no download.
-- **PaddleOCR (higher accuracy)** uses the optional **PP-OCRv6 Tiny** model on your CPU inside the same confined `putgd-ocr` helper (no GPU access and no network access while reading text).
+- **Tesseract (built-in)** is the default. It needs no download and reads many languages and scripts.
+- **PaddleOCR (higher accuracy)** reads more accurately, on your computer's processor. It needs a 6 MB model download.
 
-When you choose **PaddleOCR (higher accuracy)**, a **Model** row appears below it. If you haven't downloaded the pack yet, it reads **Not downloaded (PP-OCRv6 Tiny, 6.02 MB)**; if the files are already on disk while ONNX Runtime is missing, it reads **Downloaded (PP-OCRv6 Tiny, 6.02 MB), waiting for ONNX Runtime**; if an earlier validated put.gd-managed **PP-OCRv5 Mobile English** install is present (passing folder safety checks with its `.putgd-pack-owner` marker), it reads **Update available (PP-OCRv6 Tiny, 6.02 MB)**:
+To switch to PaddleOCR:
 
-- **Download model** explicitly downloads the Apache-2.0 **PP-OCRv6 Tiny** pack (6.02 MB / 6,310,176 bytes) from pinned, commit-immutable upstream URLs to `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/` when `XDG_DATA_HOME` is an absolute path) and verifies every file's exact size and SHA-256 digest before installing it. If an earlier validated put.gd-managed **PP-OCRv5 Mobile English** pack is installed and passes folder safety checks (with no unexpected files), **Download model** atomically replaces it; if the filesystem doesn't support atomic replacement, put.gd preserves the old pack and you should click **Delete model**, then **Download model**. put.gd never downloads the model automatically in the background. When ready, the status line reads **Ready (PP-OCRv6 Tiny, 6.02 MB)** based on local file checks; put.gd verifies the files' SHA-256 integrity again when reading text.
-- **Cancel** stops an in-progress download and removes its temporary files. If the files have already been installed (including during final checksum verification), **Cancel** can't undo the installation; check the status line afterwards and choose **Delete model** if you want to remove it.
-- **Delete model** removes the downloaded model files from this computer. It also appears beside **Download model** for an outdated put.gd pack (**Update available (PP-OCRv6 Tiny, 6.02 MB)**) and for recoverable incomplete or damaged installations (**Model files are incomplete or damaged (6.02 MB)**) so you can clear them first, but not when the folder fails safety checks (**Model folder failed safety checks**), which put.gd refuses to delete automatically. Deletion is refused while a download, text recognition, the editor, or a sensitive-text check is active; cancel or finish that work first and try again.
-- **ONNX Runtime.** PaddleOCR needs a CPU-compatible ONNX Runtime library (`libonnxruntime`). The Ubuntu 24.04 / Linux Mint 22.3 DEB and the AppImage bundle it automatically; Debian 13 (`libonnxruntime1.21`), Ubuntu 26.04 (`libonnxruntime1.23`) and Fedora 44/45 (`onnxruntime`) recommend it, and Arch lists `onnxruntime-cpu` as an optional dependency. If it isn't installed, Settings disables **Download model** and shows an installation hint; once installed, reopening **Settings → Text & redaction** detects it without restarting put.gd.
-- **Language coverage.** **PP-OCRv6 Tiny** covers 34 languages — English (`eng`), Simplified Chinese (`chi_sim`), and 32 Latin-script languages whose alphabets are in its dictionary — and automatic script detection is off while PaddleOCR is selected. When **PaddleOCR (higher accuracy)** is selected, the language dropdowns in **Settings → Text & redaction → Text recognition** list those 34 covered languages directly without needing Tesseract language packages. Left on **Automatic**, **Language** uses your desktop language followed by English when your desktop locale is covered (for example **Automatic: German (deu), then English (eng)**, or **Automatic: English (eng)** on an English or uncovered locale). If you choose an uncovered language (such as Cyrillic, Arabic, Hebrew, Japanese, Korean, Greek, Indic and non-Latin Southeast Asian scripts, or Traditional Chinese — shown as **(not covered)** if saved from Tesseract) or leave **Language** on **Automatic** on an uncovered desktop locale, Settings shows a note explaining that those languages aren't covered; **Copy text** and the editor skip uncovered languages (or fail if no covered language is included), and **Check captures for sensitive text before uploading** pauses and asks instead of silently passing as clean.
-- **No automatic fallback.** If PaddleOCR can't run (because ONNX Runtime is missing, the model isn't downloaded or is outdated, incomplete, damaged or unsafe, or a selected language isn't supported), put.gd reports the problem instead of silently switching to Tesseract. Switch **Recognition engine** back to **Tesseract (built-in)** yourself to use Tesseract, uncovered scripts, or automatic script detection.
+1. Open **Settings → Text & redaction → Text recognition**.
+2. Set **Recognition engine** to **PaddleOCR (higher accuracy)**. The model starts downloading.
+3. Wait until **Model** reads **Ready**.
 
-## How long it takes
+PaddleOCR reads English, Simplified Chinese and most languages written in the Latin alphabet. For other scripts, switch back to **Tesseract (built-in)**. put.gd never switches engines on its own.
 
-With **Tesseract (built-in)** (the engine in Stable 26.1201 and the default in nightly), reading takes about half a second for a paragraph, several seconds for an area packed with text, and longer for a whole 4K screen. With **PaddleOCR (higher accuracy)** (nightly), reading runs a tiled neural pipeline on your CPU, so timing depends on image resolution and detected text boxes rather than character count. If put.gd can't read it all in about 16 seconds, you get what it read so far, and the notification says the text was cut. Select a smaller area to read the rest.
+??? note "Advanced: PaddleOCR model and ONNX Runtime"
+    - **ONNX Runtime.** PaddleOCR needs the ONNX Runtime library. The Ubuntu 24.04 and Linux Mint 22.3 DEB and the AppImage include it. On Debian 13, Ubuntu 26.04 and Fedora it is a recommended package, and on Arch it is the optional `onnxruntime-cpu`. Without it, Settings names the package to install and **Download model** stays off. Reopen **Settings → Text & redaction** after installing it; you don't need to restart put.gd.
+    - **Download model.** The download starts on its own only when you choose PaddleOCR in Settings. If you cancelled it, it failed, or the model files are damaged, click **Download model**. put.gd never downloads in the background, and it checks the files before using them.
+    - **Delete model** removes the model from your computer. It also appears when the files are outdated or damaged, so you can clear them and download again. It is refused while a download or text reading is in progress.
+    - **Cancel** stops a download in progress. If the model was already installed, check the **Model** line and use **Delete model** to remove it.
+    - **Uncovered languages.** If you pick a language PaddleOCR doesn't cover, Settings says so. Copy text skips that language, and the [check for private details](sensitive-text.md) asks you before uploading instead of passing the capture.
 
 ## Other languages
 
-With **PaddleOCR (higher accuracy)** selected in nightly builds, the downloaded **PP-OCRv6 Tiny** pack includes its own dictionary for all 34 covered languages (English, Simplified Chinese `chi_sim`, and covered Latin-script languages) — no separate Tesseract `.traineddata` files are needed, and **Settings → Text & redaction → Text recognition** lists those covered languages directly.
+With **PaddleOCR (higher accuracy)**, the languages it covers come with the model, and you choose them in **Settings → Text & redaction → Text recognition**.
 
-With **Tesseract (built-in)** (the engine in Stable 26.1201 and the default in nightly), English comes with put.gd, and put.gd also reads your desktop's language by default, if its data is installed.
+With **Tesseract (built-in)**, English comes with put.gd, and put.gd also reads your desktop's language if its data is installed. To add a language:
 
-1. Install your distribution's Tesseract package for the language. For German that is `tesseract-ocr-deu` on Ubuntu, Mint and Debian, `tesseract-langpack-deu` on Fedora, or `tesseract-data-deu` on Arch.
+1. Install your distribution's Tesseract package for it. For German that is `tesseract-ocr-deu` on Ubuntu, Mint and Debian, `tesseract-langpack-deu` on Fedora, or `tesseract-data-deu` on Arch.
 2. Open **Settings → Text & redaction → Text recognition**.
 3. Choose up to three: **Language**, **Second language** and **Third language**.
 
@@ -77,9 +81,9 @@ You can also put a language's `.traineddata` file in `~/.local/share/putgd/tessd
 
 ### Text in another script
 
-With **Tesseract (built-in)** and the languages left on **Automatic**, put.gd can often tell when lines are in another script, such as Chinese, Japanese, Korean, Russian, Arabic, Hebrew, Hindi, Thai or Greek, and reads them again in that language. It doesn't always manage: a page with only a little such text, or one whose script it can't tell, is read as before.
+With **Tesseract (built-in)** and the languages left on **Automatic**, put.gd can often tell when lines are in another script, such as Chinese, Japanese, Korean, Russian, Arabic, Hebrew, Hindi, Thai or Greek, and reads them again in that language. A page with only a little such text may be read as before.
 
-The AppImage carries those languages. The DEB and RPM recommend their packages, so apt and dnf install them unless you turned recommended packages off. If the language is missing, the notification of the copied text names it, for example "(Chinese data is missing)".
+The AppImage carries those languages. The DEB and RPM recommend their packages, so apt and dnf install them unless you turned recommended packages off. If a language is missing, the notification names it, for example "(Chinese data is missing)".
 
 If you often read pages in another language, choose it in **Settings**. It is then used from the start, and the automatic check is off.
 
@@ -98,4 +102,4 @@ Select an image in [History](history.md) and choose **Copy text**. This reads th
 
 ## If it won't run
 
-The button and the tray entry say why. The usual reasons are missing English data (for Tesseract), missing ONNX Runtime or a model that isn't downloaded or updated yet (for PaddleOCR in nightly builds), or an old kernel. See [troubleshooting](troubleshooting.md#copy-text-doesnt-work).
+The button and the tray entry say why. The usual reasons are missing English data for Tesseract, missing ONNX Runtime or model for PaddleOCR, or an old kernel. See [troubleshooting](troubleshooting.md#copy-text-doesnt-work).

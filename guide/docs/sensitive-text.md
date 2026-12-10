@@ -31,20 +31,29 @@ For a kind set to **Warn**, nothing uploads yet. A small panel says what it foun
 
 The panel has no title bar: drag it by its body. If another window hides it, click **Show** on put.gd's notification, where your desktop's notifications have buttons.
 
-If put.gd couldn't finish checking — for example if recognition failed or timed out, a chosen language has no data installed, or (in nightly builds) **PaddleOCR (higher accuracy)** is selected without ONNX Runtime, a valid downloaded **PP-OCRv6 Tiny** model, or coverage for a selected language, or for your desktop language when **Language** is set to **Automatic** — it asks you anyway with the title **Couldn't finish checking this capture** and the reason. It never uploads a capture it couldn't check without asking.
+After an upload it covered, the notification says what, such as "Covered 1 card number." With **Keep a local copy** on, both the covered image and the original, with `-original` in its name, stay on this computer.
+
+If put.gd couldn't finish checking, for example because recognition timed out or a language's data is missing, it asks you anyway with **Couldn't finish checking this capture** and the reason. It never uploads a capture it couldn't check without asking.
 
 !!! note "In nightly builds for now"
     Choosing **PaddleOCR (higher accuracy)** as the [recognition engine](copy-text.md#recognition-engine) for the pre-upload check arrives in the next stable release (Stable 26.1201 uses Tesseract). See [stable or nightly](index.md#stable-or-nightly).
 
 ## Report a false alarm
 
-If the panel flagged something that isn't sensitive, select **Not sensitive** on its "Check the image before uploading" line. put.gd saves a false-alarm report for diagnostics and says "Report saved for diagnostics." Nothing uploads or changes: the panel stays open, and you still choose what happens to the capture. **Not sensitive** is also beside **Quick redact** in the editor that **Open in editor** opens.
+If the panel flagged something that isn't sensitive, select **Not sensitive** on its "Check the image before uploading" line. put.gd saves a report on this computer and says "Report saved for diagnostics." The panel stays open, and you still choose what happens to the capture. **Not sensitive** is also beside **Quick redact** in the editor.
 
-The report stays on this computer, in put.gd's state folder next to its logs (normally `~/.local/state/putgd/false-alarms/`). It holds the capture as it was checked, the capture with the suggested covers, the text put.gd read and which rule matched. It leaves out your destination settings, saved keys and the words on your redaction list. The pictures and text aren't redacted, though: whatever was on your screen is in the report as it was. Reports are removed after 14 days, or sooner when they pass 50 MB, like the logs, and **Clear logs…** in [Settings → Advanced](settings.md#advanced) deletes them. A [diagnostics package](troubleshooting.md#get-help) you create includes them.
+Two kinds of false alarm come up most:
 
-A page in a script put.gd isn't reading, such as Chinese, Russian or Hebrew on an English system, can come back as random-looking letters that the check mistakes for a key. Choosing that language in **Settings → Text & redaction → Text recognition** — directly from PaddleOCR's covered list for Simplified Chinese in nightly builds, or after installing its data with **Tesseract (built-in)** (the only engine in Stable 26.1201, and needed for scripts outside PaddleOCR's coverage such as Russian or Hebrew) — can help (see [other languages](copy-text.md#other-languages)). A row of menu words run together, such as a news site's trending links, can also be taken for a key now and then. Choose **Upload anyway** when nothing in the capture is secret. IP address checks skip `127.0.0.1` and `0.0.0.0`.
+- **Text in another script**, such as Chinese, Russian or Hebrew on an English system, can read as random letters that look like a key. Choose that language in **Settings → Text & redaction → Text recognition** (see [other languages](copy-text.md#other-languages)).
+- **Menu words run together**, such as a news site's row of trending links, can look like a key now and then.
 
-After an upload it covered, the notification says what, such as "Covered 1 card number." With **Keep a local copy** on, both the covered image and the original, with `-original` in its name, stay on this computer.
+When nothing in the capture is secret, choose **Upload anyway**.
+
+??? note "What a false-alarm report holds"
+    - It holds the capture as checked, the capture with the suggested covers, the text put.gd read and which rule matched. The pictures and text are not redacted.
+    - It leaves out your destination settings, saved keys and the words on your redaction list.
+    - Reports sit next to put.gd's logs, normally in `~/.local/state/putgd/false-alarms/`. They are removed after 14 days, or sooner when they pass 50 MB.
+    - **Clear logs…** in [Settings → Advanced](settings.md#advanced) deletes them. A [diagnostics package](troubleshooting.md#get-help) you create includes them.
 
 ## What is checked
 
@@ -52,7 +61,7 @@ Region, window, monitor, desktop and [scrolling](scrolling.md) captures, images 
 
 Not checked: **Capture region & edit**, recordings, other kinds of file, and retries of an earlier upload. A capture that only saves on this computer isn't read either.
 
-The check uses the languages chosen in **Settings → Text & redaction → Text recognition** (and, in nightly builds, the chosen [recognition engine](copy-text.md#recognition-engine)). With **Tesseract (built-in)** (the engine in Stable 26.1201 and the default in nightly), it takes about a quarter to half a second for a region on our test machines, and longer for a screen full of small text.
+The check uses the languages and [recognition engine](copy-text.md#recognition-engine) chosen in **Settings → Text & redaction → Text recognition**. It takes under half a second for a typical region, and longer for a screen full of small text. IP address checks skip `127.0.0.1` and `0.0.0.0`.
 
 ## Your own words and patterns
 

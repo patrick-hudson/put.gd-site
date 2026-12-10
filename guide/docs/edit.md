@@ -1,6 +1,6 @@
 # Edit before uploading
 
-By the end of this page you will have hidden private details, added marks to an image and uploaded only the finished result.
+Hide private details, add marks to an image, and upload only the finished result.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.avif 1609w, /_site/shots/edit-light@2x.avif 3218w">
@@ -57,12 +57,12 @@ You can also drag a mark with any drawing tool. To draw a new mark on top of one
 **Quick redact**, a menu in the **Redact** tool's side panel, finds private text for you and covers it with ordinary Redact marks:
 
 - **Email addresses**, **Phone numbers**, **IP addresses** and **Card numbers**.
-- **Keys and tokens**: keys from about 25 services, passwords in connection addresses and in commands such as `mysql -p…`, a password shown beside its label in a form or a password manager, Wi-Fi passphrases, session cookies, webhook addresses and the values of settings named like secrets. Hover over it to see the list.
+- **Keys and tokens**: keys from about 25 services, passwords in commands and forms, session cookies, webhook addresses and similar secrets. Hover over it to see the full list.
 - **My username and name**: your login name and real name, as a terminal prompt or a home folder path shows them.
 - **My redaction list**: the words and patterns you keep in [**Settings → Text & redaction → My redaction list**](sensitive-text.md#your-own-words-and-patterns).
 - **All of these**, and **Remove suggestions**, which takes away every suggestion still there and leaves marks you drew.
 
-The result says how many it added, such as "Added 3 suggested redactions". Move, resize or delete a suggestion with **Select** (++v++). One ++ctrl+z++ undoes the whole run. Quick redact and the editor's **Copy text** tool use the languages chosen in **Settings → Text & redaction → Text recognition** (and, in nightly builds, the chosen [recognition engine](copy-text.md#recognition-engine)).
+The result says how many it added, such as "Added 3 suggested redactions". Move, resize or delete a suggestion with **Select** (++v++). One ++ctrl+z++ undoes the whole run. Quick redact uses the languages and [recognition engine](copy-text.md#recognition-engine) chosen in **Settings → Text & redaction → Text recognition**.
 
 !!! note "In nightly builds for now"
     Choosing **PaddleOCR (higher accuracy)** as the [recognition engine](copy-text.md#recognition-engine) for Quick redact and the editor's **Copy text** tool arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
@@ -87,7 +87,7 @@ To zoom, press ++ctrl+1++ for 100%, which is the best way to check the edges of 
 
 If you quit put.gd during an edit, History lists the edit as interrupted. It never uploads by itself.
 
-**Too large for the destination** (nightly). When the edited PNG is over the destination's size limit, **Upload** sends nothing and you keep editing. The notice gives the image's size and the limit, and offers **Upload to … instead** for a saved destination that takes it, beside **Keep editing** and **Save a copy…**. The **Upload to** list beside **Upload** shows the destinations that would take it; choosing one there only changes where **Upload** goes.
+**Too large for the destination** (nightly). When the edited PNG is over the destination's size limit, **Upload** sends nothing and you keep editing. The notice gives the size and the limit, and offers **Upload to … instead** for a saved destination that takes it, **Keep editing** and **Save a copy…**. The **Upload to** list beside **Upload** shows the destinations that would take it.
 
 To edit a page longer than your screen, see [Capture a scrolling page](scrolling.md#edit-it-first).
 

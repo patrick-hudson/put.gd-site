@@ -1,6 +1,6 @@
 # SFTP
 
-Upload captures and files to a folder on your own server over SFTP, using your system's OpenSSH client and your existing `~/.ssh/config`, SSH agent or key files. By the end of this walkthrough you will have prepared an SSH key and upload folder, configured SFTP in put.gd and verified your server's host key.
+Upload to a folder on your own server over SFTP. put.gd uses your system's `ssh`, so your `~/.ssh/config`, SSH agent and keys work as they do in a terminal. You will prepare a key and a folder, add the server in put.gd and check its host key.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/sftp-light.avif 1368w, /_site/shots/sftp-light@2x.avif 2736w">
@@ -10,119 +10,118 @@ Upload captures and files to a folder on your own server over SFTP, using your s
 </picture>
 
 !!! note "Before you start"
-    - **OpenSSH client:** put.gd connects through your own `ssh` client, so `~/.ssh/config`, host aliases, jump hosts (`ProxyJump`), SSH agent, FIDO security keys and `known_hosts` work just as they do in a terminal. The DEB, RPM and Arch packages install OpenSSH automatically; with the AppImage, install `openssh-client` (Debian/Ubuntu/Mint), `openssh-clients` (Fedora) or `openssh` (Arch) if `ssh` isn't already installed.
-    - **SFTP subsystem required:** Your server must have OpenSSH's `sftp` subsystem enabled. Servers that offer only SCP or a shell without SFTP aren't supported.
-    - **Shareable links are optional:** If you want put.gd to copy a public URL for each upload, serve your upload folder over **HTTPS** with a web server such as Nginx or Caddy. Without a **Link address**, uploads still work and put.gd copies nothing to your clipboard (History offers **Copy path**).
+    - **OpenSSH client.** The DEB, RPM and Arch packages install it. With the AppImage, install `openssh-client` (Debian, Ubuntu, Mint), `openssh-clients` (Fedora) or `openssh` (Arch) if `ssh` is missing.
+    - **SFTP on the server.** The server must offer SFTP. Servers with only SCP or a shell don't work.
+    - **Links are optional.** To get a link for each upload, your web server must serve the upload folder over HTTPS. Without one, uploads still work.
 
-## Step 1: Set up an SSH key (recommended)
+## Step 1: Set up an SSH key
 
-If you already sign in to your server with an SSH key in your agent or `~/.ssh/config`, skip to Step 2. Otherwise, create a dedicated Ed25519 key:
+If you already sign in to the server with a key from your agent or `~/.ssh/config`, skip to Step 2.
 
-1. Open a terminal on your computer and generate a key pair:
+1. Make a key, and give it a passphrase when asked:
 
     ```bash
     ssh-keygen -t ed25519 -f ~/.ssh/id_putgd -C "put.gd uploads"
     ```
 
-    Enter a strong passphrase when prompted (recommended).
-
-2. Before connecting for the first time, get your server's SSH host key fingerprints from your hosting panel or server administrator (on the server, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` for an Ed25519 key, or inspect the matching `/etc/ssh/ssh_host_*_key.pub` file for the key type `ssh` presents).
-3. Copy the public key to your server's `~/.ssh/authorized_keys` (add `-p 2222` if your server uses a non-default SSH port):
+2. Copy it to the server. Add `-p 2222` if the server uses another port:
 
     ```bash
     ssh-copy-id -i ~/.ssh/id_putgd.pub alice@files.example.com
     ```
 
-    When `ssh-copy-id` displays the server's host key type and fingerprint on first connect, confirm it matches the fingerprint for that same key type from step 2 before typing `yes`.
+    On the first connection, check the fingerprint it shows against the one from your server's administrator or hosting panel before you type `yes`.
 
-4. Confirm the private key is readable only by you (`ssh` refuses keys with open permissions):
+3. Make the key readable only by you:
 
     ```bash
     chmod 600 ~/.ssh/id_putgd
     ```
 
-5. Test the login once in your terminal (`ssh -i ~/.ssh/id_putgd alice@files.example.com`, adding `-p 2222` if your server uses a non-default port) and again verify the host key fingerprint if prompted. Adding the key to your desktop SSH agent or an entry in `~/.ssh/config` lets put.gd sign in without typing a key path or passphrase in Settings.
+4. Sign in once from a terminal to check it works: `ssh -i ~/.ssh/id_putgd alice@files.example.com`.
 
-## Step 2: Prepare the server folder and HTTPS URL (optional)
+Adding the key to your SSH agent, or to `~/.ssh/config`, lets put.gd sign in without a key path or passphrase.
 
-1. On your server, create a directory writable by your SSH user—for example `mkdir -p ~/shots` inside your home directory, or have a server administrator create a web directory (such as `/srv/www/shots`) and grant ownership to your SSH user:
+## Step 2: Prepare the folder
+
+1. On the server, create a folder your SSH user can write to:
 
     ```bash
     mkdir -p ~/shots
     ```
 
-    (You can also skip creating it now and click **Create folder** when put.gd's test offers it, as long as your SSH user has permission to create the folder in its parent directory.)
+    You can also skip this and click **Create folder** when put.gd's test offers it.
 
-2. If you want shareable links, configure your web server (Nginx, Caddy, Apache, etc.) to serve that upload folder over **HTTPS**—for example at `https://files.example.com/shots/`.
-    - **Link address** must start with `https://` and have no user name, password, query string or fragment.
-    - Leave directory listing turned off on your web server so visitors cannot browse the upload folder. Anyone who knows or guesses a file's exact URL can still open it; for private files, use [encrypted links](encrypted-links.md) or add your own web server access controls.
+2. For links, serve that folder over **HTTPS** with Nginx, Caddy or Apache, for example at `https://files.example.com/shots/`. Leave directory listing off so visitors can't browse the folder.
 
 ## Step 3: Configure put.gd
 
-1. Open put.gd, go to **Destinations**, click **Add destination**, and choose **SFTP**.
-2. **Shortcut:** You can paste a full address into **Server**, such as `sftp://alice@files.example.com:2222/srv/www/shots` or `alice@files.example.com:/srv/www/shots`, to fill **Server**, **User** and **Folder on server** at once.
-3. Verify each field:
+1. In put.gd, open **Destinations**, click **Add destination** and choose **File servers → SFTP**.
+2. Fill in the form:
 
     | Server setup | put.gd field | What to enter |
     | --- | --- | --- |
-    | Hostname, `host:port`, `[ipv6]:port`, or `~/.ssh/config` alias | **Server** | For example `files.example.com`, `files.example.com:2222` or an SSH host alias |
-    | SSH login name | **User** | Optional—leave empty to use the user `ssh` would (from `~/.ssh/config` or your Linux user) |
-    | Remote upload directory | **Folder on server** | Full path such as `/srv/www/shots`, or a relative path like `shots` (starts in your login folder) |
-    | Public HTTPS URL for that folder | **Link address** | Optional `https://` URL such as `https://files.example.com/shots/` (under **Links**) |
-    | Private key file (if not in agent/config) | **SSH key** | Optional—type a path (such as `~/.ssh/id_putgd`) or click **Choose…** (under **Sign-in**) |
-    | Passphrase for an encrypted key | **Key passphrase** | Optional—only if the key isn't already unlocked in your SSH agent |
-    | SSH password | **Password** | Optional—only for servers using password authentication |
+    | Host name, `host:port` or SSH alias | **Server** | Such as `files.example.com:2222` |
+    | SSH login name | **User** | Optional. Empty uses the user `ssh` would |
+    | Upload folder | **Folder on server** | Such as `/srv/www/shots`, or `shots` inside your home folder |
+    | HTTPS address of that folder | **Link address** | Optional, such as `https://files.example.com/shots/` |
+    | Key file, if not in your agent or config | **SSH key** | Optional. Type a path or click **Choose…** |
 
-4. Check the preview line under **Folder on server**—it shows how `ssh` will connect, such as `Connects to files.example.com:2222 as alice with key id_ed25519 (agent)`.
-5. If you entered a **Key passphrase** or **Password**, choose **System keychain** or **This session only** under **Keep secrets in** and click **Save to keychain** (or **Use for this session**). A new SFTP destination starts with **Use for this session**.
-6. Click **Test upload** (or **Test upload and link** if you entered a **Link address**).
-7. Once the test passes, click **Make default**.
+3. Check the line under **Folder on server**. It shows how put.gd will connect, such as `Connects to files.example.com:2222 as alice with key id_ed25519 (agent)`.
+4. Click **Test upload**, or **Test upload and link** if you entered a **Link address**.
+5. When the test passes, click **Make default**.
+
+You can paste a whole address into **Server**, such as `sftp://alice@files.example.com:2222/srv/www/shots`, to fill **Server**, **User** and **Folder on server** at once.
 
 ## The first connection
 
-If your own `known_hosts` doesn't recognize the server yet, the test fetches the server's host key and displays its fingerprint, such as `ED25519 SHA256:lKD1cde7…`:
+If your `known_hosts` doesn't know the server yet, the test shows the server's key fingerprint, such as `ED25519 SHA256:lKD1cde7…`.
 
-1. On the server (or from your server's administrator), verify the fingerprint for the exact key type put.gd displays—for example, for an `ED25519` key (or replace with the matching `/etc/ssh/ssh_host_*_key.pub` file for RSA or ECDSA):
+1. Check it on the server, or ask its administrator. For an `ED25519` key:
 
     ```bash
     ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
     ```
 
-2. Confirm the fingerprint matches exactly, click **Trust key** in put.gd, and run the test again.
+2. If it matches exactly, click **Trust key** in put.gd and test again.
 
-put.gd stores keys you trust in its own private file and never modifies your `~/.ssh/known_hosts`. If your own `known_hosts` already lists the server, that file decides, just like in a terminal.
+put.gd keeps keys you trust in its own file and never changes your `~/.ssh/known_hosts`. If your `known_hosts` already lists the server, it decides, as in a terminal.
 
 !!! warning "A changed key can mean someone is intercepting the connection"
-    If put.gd reports that the server's key changed, confirm with your server's administrator that the host key was legitimately rotated. If your own `known_hosts` lists the server, remove or update the old entry there (see [Troubleshooting](troubleshooting.md)); click **Trust new key** only when your own `known_hosts` does not list the server.
-
-If **Folder on server** doesn't exist yet, the test offers **Create folder**. Regular uploads never create missing folders by themselves.
-
-## Signing in
-
-Leave **SSH key**, **Key passphrase** and **Password** empty to rely on your SSH agent and `~/.ssh/config`. Otherwise:
-
-- **SSH key** passes that private key to `ssh` with `IdentitiesOnly=yes`, limiting authentication to the keys your settings name—this key plus any `IdentityFile` or certificate entries in `~/.ssh/config`—instead of trying unrelated keys from your SSH agent. If you accidentally pick the `.pub` file and the matching private key sits beside it, put.gd selects the private key automatically.
-- **Key passphrase** and **Password** are kept separate so a passphrase never answers a password prompt and a password never answers a passphrase prompt. Click **Clear** beside either field to remove just that stored secret.
-- **FIDO security keys** (`-sk` keys) work as in a terminal: touch the key when it blinks.
-- **One-time codes (OTP / keyboard-interactive)** aren't supported; sign in with an SSH key instead.
+    If put.gd says the server's key changed, confirm with the server's administrator that it was changed on purpose. If your `known_hosts` lists the server, update the entry there (see [Troubleshooting](troubleshooting.md)). Click **Trust new key** only when your `known_hosts` doesn't list the server.
 
 ## Without a link address
 
-Uploads still work with **Link address** left empty. Nothing is copied to your clipboard, the notification says where the file landed (such as `Saved to files.example.com:/srv/www/shots/shot.png`), and **Copy path** in [History](history.md) copies that same `host:/path`.
+Uploads still work. Nothing is copied, the notification says where the file landed, such as `Saved to files.example.com:/srv/www/shots/shot.png`, and **Copy path** in [History](history.md) copies that path.
 
-With a **Link address** whose web server serves `.html` files as web pages over HTTPS, SFTP also supports [encrypted links](encrypted-links.md).
+With a **Link address** whose server opens `.html` files as web pages over HTTPS, SFTP also supports [encrypted links](encrypted-links.md). Anyone who knows or guesses a file's address can open it; use encrypted links or your web server's access rules for private files.
 
 ## Common mistakes
 
-- **Shell startup output breaks SFTP:** If your server's `~/.bashrc` or `~/.profile` prints text (like a banner or `echo`) on non-interactive logins, OpenSSH's SFTP stream breaks. Guard banner commands so they only run in interactive shells.
-- **Private key permissions too open:** `ssh` refuses private keys accessible to group or other users. Run `chmod 600 /path/to/your/key`.
-- **PuTTY `.ppk` key selected:** Convert it to OpenSSH format first with `puttygen key.ppk -O private-openssh -o key`.
-- **Server asks for a one-time code or keyboard-interactive password:** Switch to SSH key authentication instead.
-- **Missing folder on upload:** Run **Test upload** and click **Create folder**, or create the directory on the server with write permissions for your SSH user.
+- **Text printed at login breaks SFTP.** If your server's `~/.bashrc` or `~/.profile` prints a banner or runs `echo`, make it do so only in interactive shells.
+- **Key permissions too open.** `ssh` refuses a key others can read. Run `chmod 600` on it.
+- **PuTTY `.ppk` key.** Convert it first: `puttygen key.ppk -O private-openssh -o key`.
+- **Server asks for a one-time code.** put.gd can't answer those. Sign in with an SSH key.
+- **Missing folder.** Run the test and click **Create folder**. Normal uploads never create folders.
 
 ## Good to know
 
-- **Names.** An upload never replaces an existing file on the server. A taken name follows **When a name exists** under **Settings → Save & share → File names**.
-- **Cancelling.** Cancelling an upload removes the partial file already written on the server, or tells you which file path to check if removal couldn't be confirmed.
-- **Deleting.** **Delete from destination…** in [History](history.md) verifies the server's recorded host key and confirms the file hasn't changed before removing it.
-- **Keychain unlocking.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
+- **Names.** An upload never replaces a file on the server. A taken name follows **When a name exists** under **Settings → Save & share → File names**.
+- **Cancelling** an upload removes the part already written, or tells you which file to check.
+- **Deleting.** **Delete from destination…** in [History](history.md) checks the server's key and that the file hasn't changed before it removes it.
+- **Saved secrets.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
+
+## Advanced
+
+??? note "Passwords, passphrases and key choice"
+    Leave **SSH key**, **Key passphrase** and **Password** empty to use your SSH agent and `~/.ssh/config`. Otherwise:
+
+    - **SSH key** makes `ssh` try only that key and the keys your `~/.ssh/config` names, not every key in your agent. If you pick the `.pub` file by mistake, put.gd uses the private key beside it.
+    - **Key passphrase** is for a key that isn't unlocked in your agent. **Password** is for servers that sign in with a password. put.gd keeps them apart, so one never answers the other's prompt. **Clear** beside either removes it.
+    - To save a passphrase or password, choose under **Keep secrets in** and click **Save to keychain** or **Use for this session**. A new SFTP destination starts with **Use for this session**.
+    - **FIDO security keys** (`-sk` keys) work: touch the key when it blinks.
+    - Host aliases, jump hosts and `known_hosts` from your `~/.ssh/config` all apply.
+
+??? note "Address forms and the link rule"
+    - **Server** takes a host name, `host:port`, `[ipv6]:port` or an alias from `~/.ssh/config`. It also takes `alice@files.example.com:/srv/www/shots`.
+    - **Link address** must start with `https://` and have no user name, password, `?` or `#`.

@@ -1,6 +1,6 @@
 # Share with encrypted links
 
-An encrypted link opens your file only for people who have the link. put.gd encrypts the file on your computer before it uploads, so your storage, its CDN and their logs only ever see scrambled data under a random name. By the end of this page you will have turned it on for a destination and shared your first encrypted link.
+An encrypted link opens your file only for people who have the link. put.gd encrypts the file on your computer before it uploads, so your storage, its CDN and their logs only ever see scrambled data under a random name.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 1368w, /_site/shots/encrypted-light@2x.avif 2736w">
@@ -24,7 +24,7 @@ Encrypted links are off until you turn them on, one destination at a time.
 3. Click **Test upload and link** in the card. A destination needs one passed test before it can encrypt, even one whose uploads already work.
 4. When the test passes, set **Encrypted links** to **On**, or to **On with a passphrase**. For a passphrase, type it in **Passphrase** and click **Save passphrase**.
 
-From then on, uploads to that destination are encrypted. Encrypted links need sharing that creates a link: with **Keep private**, **Encrypt** can't be turned on. If the test fails, the card says why, for example when the destination's links aren't https or it serves web pages as downloads. Fix that and test again.
+From then on, uploads to that destination are encrypted. With sharing set to **Keep private**, **Encrypt** can't be turned on, because there is no link to share. If the test fails, the card says why, for example when the links aren't https. Fix that and test again.
 
 Changing where the destination uploads, or storing new keys for it, needs a new test before it encrypts again.
 
@@ -54,8 +54,8 @@ Something meant to be encrypted is never uploaded unencrypted. If put.gd can't e
 | Amazon S3, Cloudflare R2, Backblaze B2, [Google Cloud Storage](destinations-gcs.md) (nightly) | Yes. Files up to 2 GB with public links, up to 64 MB with expiring links. |
 | WebDAV, and SFTP with a **Link address** | Yes, when the web server opens `.html` files as web pages. |
 | Custom uploader | Files up to 64 MB, when the test shows the page opening. |
-| [Dropbox](destinations-dropbox.md) (nightly) | No: its share links open Dropbox's viewer page instead of serving web pages directly. |
-| [Google Drive](destinations-gdrive.md) (nightly) | No: its share links open Google's viewer page instead of serving web pages directly. |
+| [Dropbox](destinations-dropbox.md) (nightly) | No: its share links open Dropbox's own viewer. |
+| [Google Drive](destinations-gdrive.md) (nightly) | No: its share links open Google's own viewer. |
 | Nextcloud | No: its share links download web pages instead of opening them. |
 | Proton Drive | No: Proton already encrypts your files end to end. |
 | SFTP without a **Link address** | No: an encrypted file opens only from its link. |
@@ -70,7 +70,7 @@ A file over 64 MB uploads as the page plus a `.bin` file beside it, which needs 
 An encrypted link must arrive over `https`. Over plain `http`, someone on the network path could swap the page for one that reads the key. So:
 
 - **Test upload and link** refuses a destination whose test link isn't `https`, unless it's an address on this computer.
-- If a destination answers an encrypted upload, or an album, with a plain `http` link that isn't on this computer, for example a custom uploader that returns an `http://` address, put.gd doesn't give the link out. Nothing is copied and the notice says why. For an encrypted upload the key is forgotten at once, so what was uploaded can't be opened.
+- If a destination returns a plain `http` link for an encrypted upload or an album, put.gd doesn't give the link out, unless the address is on this computer. Nothing is copied and the notice says why. For an encrypted upload the key is forgotten at once, so what was uploaded can't be opened.
 - A page opened over plain `http` from another computer says "This browser decrypts only on secure pages. Ask for an https link." and decrypts nothing.
 
 !!! note "In nightly builds for now"

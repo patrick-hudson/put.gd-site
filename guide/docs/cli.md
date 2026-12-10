@@ -1,6 +1,6 @@
 # Command line
 
-`putgd-cli` lets your scripts do what the tray does. By the end of this page you will have started a capture from a terminal and read the reply. What you start here appears in History like any other capture.
+`putgd-cli` lets your scripts do what the tray does. What you start from it appears in History like any other capture.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.avif 1368w, /_site/shots/history-light@2x.avif 2736w">
@@ -39,14 +39,14 @@ squashfs-root/usr/bin/putgd-cli capabilities
 
 ## Capture, record and upload the clipboard
 
-`action` can be `region`, `window`, `monitor`, `desktop`, `repeat`, `clipboard`, `edit`, `scroll`, `text` or `record`. `scroll` starts a [scrolling capture](scrolling.md), and sent again while one runs it is **Done**. `text` [copies the text](copy-text.md) in a region you select and stores nothing.
+`action` can be `region`, `window`, `monitor`, `desktop`, `repeat`, `clipboard`, `edit`, `scroll`, `text` or `record`. `scroll` starts a [scrolling capture](scrolling.md); sent again while one runs, it is **Done**. `text` [copies the text](copy-text.md) in a region you select and stores nothing.
 
 ```bash
 putgd-cli action.invoke '{"action":"clipboard"}'
 putgd-cli action.invoke '{"action":"record","mode":"toggle"}'
 ```
 
-`monitor` captures the monitor the pointer is on, and `repeat` captures your last region again. `region`, `window`, `monitor`, `desktop`, `repeat`, `edit` and `text` also take `delaySeconds` of 3, 5 or 10. The reply still comes at once, and `operation.cancel` stops the countdown:
+`monitor` captures the monitor the pointer is on, and `repeat` captures your last region again. `region`, `window`, `monitor`, `desktop`, `repeat`, `edit` and `text` also take `delaySeconds` of 3, 5 or 10. The reply comes at once, and `operation.cancel` stops the countdown:
 
 ```bash
 putgd-cli action.invoke '{"action":"window","delaySeconds":5}'
@@ -62,7 +62,7 @@ Give absolute paths. Both commands upload right away to your capture destination
 putgd-cli upload.files '{"paths":["/home/you/photo.png","/home/you/folder"]}'
 ```
 
-Add `profileId` to pick another destination. If any path is refused, nothing uploads and the reply names it.
+Add `profileId` to pick another destination. A file too large for the destination is left out, the rest upload, and the reply lists it under `skipped`. If any path is refused for another reason, or every file is too large, nothing uploads and the reply names the refused paths.
 
 `putgd --upload` is what the [file manager entry](file-manager.md) runs. It starts put.gd if needed, reports problems in a notification, and exits once put.gd has its own copy of the files:
 
@@ -146,20 +146,20 @@ putgd-cli diagnostics.bundle --since 7d
 `history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`.
 
 !!! note "In nightly builds for now"
-    `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) **PP-OCRv6 Tiny** model pack (6.02 MB, 34 covered languages listed in `paddle.pack.languages`, cleanly replacing a validated put.gd-managed retired `ppocrv5-mobile-en` pack) and arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
+    `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) model and arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 The [full method list](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
 
 ## Read the reply
 
-Each command prints one JSON object. Check `ok`. When it is `false`, `error.code` and `error.message` say why. For example, `session_unavailable` means put.gd isn't running in this session.
+Each command prints one JSON object. Check `ok`. When it is `false`, `error.code` and `error.message` say why: `session_unavailable`, for example, means put.gd isn't running in this session.
 
 !!! warning "Exit 0 doesn't mean the upload finished"
-    It means the request was accepted. Follow the `operationId` with `operation.inspect` until you see the outcome. If a command times out, check `operation.recent` before trying again, because the first request may still finish.
+    It means the request was accepted. Follow the `operationId` with `operation.inspect` until you see the outcome. If a command times out, check `operation.recent` before you try again: the first request may still finish.
 
 ## MCP for agents
 
-An optional MCP server gives agents the same actions as typed tools, including `upload_files`. It needs Python 3.12 or newer and `uv`, never starts put.gd for you, and comes from a checkout of the [desktop repository](https://github.com/patrick-hudson/put.gd-desktop). From the top of that checkout:
+An optional MCP server gives agents the same actions as typed tools, including `upload_files`. It comes from a checkout of the [desktop repository](https://github.com/patrick-hudson/put.gd-desktop), needs Python 3.12 or newer and `uv`, and never starts put.gd for you. From the top of that checkout:
 
 ```bash
 uv sync --project tools/mcp --locked

@@ -20,13 +20,15 @@ This works on x86_64 Linux.
     curl -fsSL https://app.put.gd/install | sh
     ```
 
-The installer picks the package for your system: Ubuntu 24.04 or 26.04, Linux Mint 22, Debian 13, Fedora 44 or 45, or Arch and Arch-based distributions such as EndeavourOS, CachyOS and Omarchy. On anything else it installs the AppImage.
+It picks the right package for Ubuntu 24.04 or 26.04, Linux Mint 22, Debian 13, Fedora 44 or 45, and Arch-based systems such as EndeavourOS, CachyOS and Omarchy. Anywhere else, it installs the AppImage.
 
-It checks the download against the release's checksums before it installs anything, and asks for your password only to run `apt`, `dnf` or `pacman`. On Arch it adds put.gd's signed repository, and pacman checks the package. On Omarchy it first asks to run Omarchy's own system update. On an Arch-based system that hasn't caught up with the OpenSSL version the package needs yet, it installs the AppImage instead and says why.
+??? note "What the installer does"
+    - It checks the download against the release's checksums before it installs anything.
+    - It asks for your password only to run `apt`, `dnf` or `pacman`.
+    - On Arch it adds put.gd's signed repository. On Omarchy it first asks to run Omarchy's own system update. If your Arch-based system hasn't caught up with the OpenSSL version the package needs, it installs the AppImage instead and says why.
+    - On Fedora it also installs the H.264 encoder that recording needs. If the `fedora-cisco-openh264` repository is turned off, it prints the commands for you to run.
 
-On Fedora it also installs the H.264 encoder that recording needs. If the `fedora-cisco-openh264` repository is turned off, it prints the commands for you to run.
-
-To install the AppImage without a password, run this instead. The file goes to `~/.local/bin/putgd.AppImage`, and you start put.gd by running that file.
+To install the AppImage without a password, run this instead. put.gd goes to `~/.local/bin/putgd.AppImage`; run that file to start it.
 
 ```bash
 curl -fsSL https://app.put.gd/install | sh -s -- --appimage
@@ -34,15 +36,11 @@ curl -fsSL https://app.put.gd/install | sh -s -- --appimage
 
 ## Stable or nightly
 
-The installer gives you the stable release, 26.1201. See [what's new](whats-new.md) in it.
+The installer gives you the stable release, 26.1201 ([what's new](whats-new.md)). A nightly build comes out every day with everything finished since. The pictures show the stable release, so a nightly can look a little different. Pictures in a section about a nightly feature show nightly 26.1209.
 
-A nightly build comes out every day with everything finished since. The pictures in this guide show the stable release, so a nightly can look a little different. Pictures inside a section about a nightly feature show nightly 26.1209.
+Until the next stable release, these need a nightly:
 
-Until the next stable release, you need a nightly for:
-
-- The [Dropbox](destinations-dropbox.md) destination.
-- The [Google Cloud Storage](destinations-gcs.md) destination.
-- The [Google Drive](destinations-gdrive.md) destination.
+- The [Dropbox](destinations-dropbox.md), [Google Cloud Storage](destinations-gcs.md) and [Google Drive](destinations-gdrive.md) destinations.
 - The [Imgur](destinations-imgur.md), [Catbox and Litterbox](destinations-catbox.md) and [Uguu](destinations-uguu.md) destinations, and [Other uploads](destinations-imgur.md#other-uploads) for an image-only destination.
 - Backblaze B2 through its [S3-compatible API](destinations-s3.md#s3-compatible-services) as an S3 destination.
 - [Albums](albums.md): several files behind one link.
@@ -63,67 +61,66 @@ To change channel later, see [Keeping it updated](updating.md#switch-between-nig
 
 ## Or download it yourself
 
-Each package comes as a stable release and a nightly build.
+If you'd rather not run the installer, each package comes as a stable release and a nightly build.
 
-=== "Ubuntu and Mint"
+??? note "Download a package"
+    === "Ubuntu and Mint"
 
-    1. Download the package for your release:
-        - Ubuntu 24.04 or Linux Mint 22: [stable](https://app.put.gd/dl/stable/ubuntu24.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu24.04)
-        - Ubuntu or Kubuntu 26.04: [stable](https://app.put.gd/dl/stable/ubuntu26.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu26.04)
-    2. Open a terminal in your download folder.
-    3. Install the package:
+        1. Download the package for your release:
+            - Ubuntu 24.04 or Linux Mint 22: [stable](https://app.put.gd/dl/stable/ubuntu24.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu24.04)
+            - Ubuntu or Kubuntu 26.04: [stable](https://app.put.gd/dl/stable/ubuntu26.04) or [nightly](https://app.put.gd/dl/nightly/ubuntu26.04)
+        2. Open a terminal in your download folder.
+        3. Install the package:
 
-        ```bash
-        sudo apt install ./putgd-*.deb
-        ```
+            ```bash
+            sudo apt install ./putgd-*.deb
+            ```
 
-=== "Debian"
+    === "Debian"
 
-    1. Download the package for Debian 13: [stable](https://app.put.gd/dl/stable/debian13) or [nightly](https://app.put.gd/dl/nightly/debian13).
-    2. Open a terminal in your download folder.
-    3. Install the package:
+        1. Download the package for Debian 13: [stable](https://app.put.gd/dl/stable/debian13) or [nightly](https://app.put.gd/dl/nightly/debian13).
+        2. Open a terminal in your download folder.
+        3. Install the package:
 
-        ```bash
-        sudo apt install ./putgd-*.deb
-        ```
+            ```bash
+            sudo apt install ./putgd-*.deb
+            ```
 
-=== "Fedora"
+    === "Fedora"
 
-    1. Download the package for your Fedora release. Fedora 44: [stable](https://app.put.gd/dl/stable/fedora44) or [nightly](https://app.put.gd/dl/nightly/fedora44). Fedora 45: [stable](https://app.put.gd/dl/stable/fedora45) or [nightly](https://app.put.gd/dl/nightly/fedora45).
-    2. Open a terminal in your download folder.
-    3. Install the package:
+        1. Download the package for your release:
+            - Fedora 44: [stable](https://app.put.gd/dl/stable/fedora44) or [nightly](https://app.put.gd/dl/nightly/fedora44)
+            - Fedora 45: [stable](https://app.put.gd/dl/stable/fedora45) or [nightly](https://app.put.gd/dl/nightly/fedora45)
+        2. Open a terminal in your download folder.
+        3. Install the package:
 
-        ```bash
-        sudo dnf install ./putgd-*.rpm
-        ```
+            ```bash
+            sudo dnf install ./putgd-*.rpm
+            ```
 
-    4. Replace Fedora's placeholder with Cisco's H.264 encoder, which recording needs. The package can't do this for you:
+        4. Install Cisco's H.264 encoder, which recording needs. The package can't do this for you:
 
-        ```bash
-        sudo dnf install openh264 gstreamer1-plugin-openh264
-        ```
+            ```bash
+            sudo dnf install openh264 gstreamer1-plugin-openh264
+            ```
 
-        If the `fedora-cisco-openh264` repository is turned off, first run `sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1`.
+            If the `fedora-cisco-openh264` repository is turned off, first run `sudo dnf config-manager setopt fedora-cisco-openh264.enabled=1`.
 
-=== "Arch"
+    === "Arch"
 
-    Use the [one-line installer](#install-with-one-line). It adds put.gd's signed pacman repository, so put.gd then updates with the rest of your system:
+        Use the [one-line installer](#install-with-one-line). It adds put.gd's signed repository, so put.gd updates with the rest of your system when you run `sudo pacman -Syu`.
 
-    ```bash
-    sudo pacman -Syu
-    ```
+    === "AppImage"
 
-=== "AppImage"
+        For any distribution with glibc 2.39 or newer.
 
-    For any distribution with glibc 2.39 or newer.
+        1. Download the AppImage: [stable](https://app.put.gd/dl/stable/appimage) or [nightly](https://app.put.gd/dl/nightly/appimage).
+        2. Open a terminal in your download folder.
+        3. Make the file executable and start it:
 
-    1. Download the AppImage: [stable](https://app.put.gd/dl/stable/appimage) or [nightly](https://app.put.gd/dl/nightly/appimage).
-    2. Open a terminal in your download folder.
-    3. Make the file executable and start it:
-
-        ```bash
-        chmod +x putgd-*.AppImage && ./putgd-*.AppImage
-        ```
+            ```bash
+            chmod +x putgd-*.AppImage && ./putgd-*.AppImage
+            ```
 
 ??? note "Check a download yourself"
     Download the checksums for the [stable](https://app.put.gd/dl/stable/checksums) or [nightly](https://app.put.gd/dl/nightly/checksums) release into the same folder as `SHA256SUMS`, then run:
@@ -138,9 +135,7 @@ After a package install, start put.gd from your applications menu or run `putgd`
 
 ## On GNOME, log out once
 
-On GNOME 50, put.gd captures through an extension for GNOME Shell.
-
-put.gd sets the extension up itself, whichever way you installed it.
+On GNOME 50, put.gd captures through a GNOME Shell extension. put.gd sets it up itself, however you installed it.
 
 1. Start put.gd.
 2. When it asks, log out and back in.
@@ -148,8 +143,6 @@ put.gd sets the extension up itself, whichever way you installed it.
 
 ## Right-click upload
 
-The packages also add **Upload with put.gd** to your file manager's right-click menu. See [Upload from your file manager](file-manager.md).
-
-Files only picks up the entry when it starts, and it keeps running after you close its last window. If the entry is missing, log out and back in.
+The packages also add **Upload with put.gd** to your file manager's right-click menu. If Files doesn't show it, log out and back in: Files keeps running after you close its last window, and picks up the entry only when it starts. See [Upload from your file manager](file-manager.md).
 
 [Next: your first capture](quickstart.md)

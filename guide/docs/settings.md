@@ -40,7 +40,7 @@ These rows control [uploading from your file manager](file-manager.md).
 !!! note "In nightly builds for now"
     **Send an anonymous version count** arrives with the next nightly build and reaches Stable with the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
-**Send an anonymous version count** (on by default) sends app.put.gd one small count a day for the public page [app.put.gd/versions](https://app.put.gd/versions): this put.gd version and five yes-or-no answers (first count this week, first this month, first ever, updated since the last count, and counted last month). It sends no ID of any kind, no settings, and nothing about your system, desktop or language, and app.put.gd keeps no request and no IP address. **What the count sends** shows the same list.
+**Send an anonymous version count** (on by default) sends app.put.gd one small count a day for the public page [app.put.gd/versions](https://app.put.gd/versions). It holds this put.gd version and five yes-or-no answers, such as whether this is the first count this week. It sends no ID, no settings and nothing about your system, and app.put.gd keeps no request and no IP address. **What the count sends** shows the full list.
 
 - Turn it off here, or start put.gd with `PUTGD_VERSION_COUNT=0` in its environment.
 - An administrator can turn it off for every user of a computer by creating the empty file `/etc/putgd/version-count-off`.
@@ -79,7 +79,7 @@ Where captures go, whether they get a link, and what the files are called.
 
 - **Destination** is your [default destination](destinations.md#choose-the-default-destination), or **No destination**.
 - **Sharing** is **Destination default**, **Create a share link** or **Keep private**.
-- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. Files uploaded together, such as a folder uploaded file by file, copy one list. In nightly builds, with the first choice, they each copy their own link as they finish instead, so the clipboard ends with the last one.
+- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. Files uploaded together, such as a folder uploaded file by file, copy one list. In nightly builds, the first choice copies each link as it finishes instead, so the clipboard ends with the last one.
 - **Link format** (nightly) is **Plain link**, **Markdown** or **HTML**. Markdown shows a picture inline when the destination gives a direct link to the image, and anything else as a named link, ready for an issue or a chat. History's **Copy link** always copies the bare link; **Copy as Markdown** is in a row's menu.
 - **Different output for some actions** holds your exceptions, and reads **None** until you add one. Open it, click **Add an exception…** and pick an action, then set its **Destination** and **Sharing**.
 
@@ -92,7 +92,12 @@ Where captures go, whether they get a link, and what the files are called.
 
 **Local copies** has **Keep a local copy**, off by default, which saves files to the **Save to** folder, normally `put.gd` in Documents. **Different folders by file type** gives images, recordings, clipboard text and other files their own folders.
 
-Under **File names**, **Naming** is **Keep original names**, **Random names** or **Custom template**. Random names are a long UUID unless you set **Random name** to **Random characters**: then choose the **Length**, from 4 to 64 (12 by default), and whether to **Include capital letters** and **Include numbers**. Shorter names repeat sooner, and put.gd picks a new one if a name is taken. Open **Custom file-name pattern** to write templates for screen captures, clipboard images, clipboard text and copied files. Templates can use `{name}`, `{ext}`, `{yyyy}`, `{MM}`, `{dd}`, `{HH}`, `{mm}`, `{ss}` and `{uuid}`. The pattern row is hidden while **Random names** is chosen, and your templates are kept. **When a name exists** applies to uploads; local files always get a suffix.
+**File names:**
+
+- **Naming** is **Keep original names**, **Random names** or **Custom template**.
+- **Random name** is a long UUID unless you choose **Random characters**. Then set the **Length**, from 4 to 64 (12 by default), and whether to **Include capital letters** and **Include numbers**. Shorter names repeat sooner; put.gd picks a new one if a name is taken.
+- **Custom file-name pattern** holds templates for screen captures, clipboard images, clipboard text and copied files. They can use `{name}`, `{ext}`, `{yyyy}`, `{MM}`, `{dd}`, `{HH}`, `{mm}`, `{ss}` and `{uuid}`. The row is hidden while **Random names** is chosen, and your templates are kept.
+- **When a name exists** decides what an upload does when its name is taken, such as **Add a unique suffix** (the default) or **Skip duplicate names**. Local copies always get a suffix.
 
 ## Text & redaction
 
@@ -108,7 +113,8 @@ The languages put.gd reads (and, in nightly builds, the recognition engine), you
 !!! note "In nightly builds for now"
     **Recognition engine** and its optional PaddleOCR **Model** controls arrive in the next stable release (the screenshot above shows Stable 26.1201). See [stable or nightly](index.md#stable-or-nightly).
 
-- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), Quick redact and the sensitive-text check: **Language**, **Second language** and **Third language**. In nightly builds, it also holds **Recognition engine** (**Tesseract (built-in)** by default, or optional **PaddleOCR (higher accuracy)** with on-demand **Download model**, **Cancel** and **Delete model** controls for the 6.02 MB **PP-OCRv6 Tiny** pack; see [Recognition engine](copy-text.md#recognition-engine)). When **PaddleOCR (higher accuracy)** is selected, the language dropdowns list the 34 languages covered by **PP-OCRv6 Tiny** directly without needing Tesseract language packages.
+- **Text recognition** holds the languages for [Copy text](copy-text.md#other-languages), Quick redact and the sensitive-text check: **Language**, **Second language** and **Third language**.
+- **Recognition engine** (nightly) is **Tesseract (built-in)**, the default, or **PaddleOCR (higher accuracy)**, which downloads a 6 MB model. See [Recognition engine](copy-text.md#recognition-engine).
 - **My redaction list** holds your [own words and patterns](sensitive-text.md#your-own-words-and-patterns): **Words and phrases**, one per line, and **Regular expressions**.
 - **Sensitive text** has **Check captures for sensitive text before uploading**, off by default. While it is on, each kind, such as **Card numbers** or **Keys and tokens**, is **Off**, **Warn** or **Redact automatically**, and **Apply to all kinds** sets them all at once. See [Check for private details](sensitive-text.md).
 
