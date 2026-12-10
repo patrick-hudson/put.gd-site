@@ -37,6 +37,9 @@ These rows control [uploading from your file manager](file-manager.md).
 
 **Check for updates once a day**, **Channel**, **Status** with **Check now**, and **Other channel** on a package are covered in [Keeping it updated](updating.md). Nothing installs automatically.
 
+!!! note "In nightly builds for now"
+    **Send an anonymous version count** arrives with the next nightly build and reaches Stable with the next stable release. See [stable or nightly](index.md#stable-or-nightly).
+
 **Send an anonymous version count** (on by default) sends app.put.gd one small count a day for the public page [app.put.gd/versions](https://app.put.gd/versions): this put.gd version and five yes-or-no answers (first count this week, first this month, first ever, updated since the last count, and counted last month). It sends no ID of any kind, no settings, and nothing about your system, desktop or language, and app.put.gd keeps no request and no IP address. **What the count sends** shows the same list.
 
 - Turn it off here, or start put.gd with `PUTGD_VERSION_COUNT=0` in its environment.
