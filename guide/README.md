@@ -362,3 +362,135 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
   <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="The About put.gd window: the app icon, its version, Build details and a link to the put.gd website.">
 </picture>
 ```
+
+**album** — The Album window: the title Earth from far away, Unfinished album · not shared yet, three NASA photos with captions, and at the bottom To demo.put.gd, Encrypt, 3 items · 535 KB and Share album.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 761w, /_site/shots/album-dark@2x.avif 1522w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 761w, /_site/shots/album-light@2x.webp 1522w">
+  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 761w, /_site/shots/album-dark@2x.webp 1522w" width="761" height="556" loading="lazy" alt="The Album window: the title Earth from far away, Unfinished album · not shared yet, three NASA photos with captions, and at the bottom To demo.put.gd, Encrypt, 3 items · 535 KB and Share album.">
+</picture>
+```
+
+**didnt-start** — History in a nightly build: the newest row, Selected file, says Didn't start · old-invoice.pdf was moved or deleted, above today's captures.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.avif 1368w, /_site/shots/didnt-start-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.avif 1368w, /_site/shots/didnt-start-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.webp 1368w, /_site/shots/didnt-start-light@2x.webp 2736w">
+  <img src="/_site/shots/didnt-start-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.webp 1368w, /_site/shots/didnt-start-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History in a nightly build: the newest row, Selected file, says Didn&#x27;t start · old-invoice.pdf was moved or deleted, above today&#x27;s captures.">
+</picture>
+```
+
+**imgur** — The Destinations page with a new Imgur destination: what Imgur takes, Account set to Anonymous, Upload with, and Other uploads.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-light.avif 1368w, /_site/shots/imgur-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-dark.avif 1368w, /_site/shots/imgur-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-light.webp 1368w, /_site/shots/imgur-light@2x.webp 2736w">
+  <img src="/_site/shots/imgur-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-dark.webp 1368w, /_site/shots/imgur-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Imgur destination: what Imgur takes, Account set to Anonymous, Upload with, and Other uploads.">
+</picture>
+```
+
+**imgur-other** — The Imgur destination scrolled to Other uploads, with Go to set to demo.put.gd, and How uploads reach Imgur with Test upload and link and Check browser.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-light.avif 1368w, /_site/shots/imgur-other-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-dark.avif 1368w, /_site/shots/imgur-other-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-light.webp 1368w, /_site/shots/imgur-other-light@2x.webp 2736w">
+  <img src="/_site/shots/imgur-other-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-dark.webp 1368w, /_site/shots/imgur-other-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Imgur destination scrolled to Other uploads, with Go to set to demo.put.gd, and How uploads reach Imgur with Test upload and link and Check browser.">
+</picture>
+```
+
+**catbox** — The Destinations page with a new Catbox destination: a note on what Catbox does with your files, Uploads set to Anonymous, and Test connection.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-light.avif 1368w, /_site/shots/catbox-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-dark.avif 1368w, /_site/shots/catbox-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-light.webp 1368w, /_site/shots/catbox-light@2x.webp 2736w">
+  <img src="/_site/shots/catbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-dark.webp 1368w, /_site/shots/catbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Catbox destination: a note on what Catbox does with your files, Uploads set to Anonymous, and Test connection.">
+</picture>
+```
+
+**litterbox** — The Destinations page with a new Litterbox destination: Expiry with Delete after set to 24 hours, and Test connection.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-light.avif 1368w, /_site/shots/litterbox-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.avif 1368w, /_site/shots/litterbox-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-light.webp 1368w, /_site/shots/litterbox-light@2x.webp 2736w">
+  <img src="/_site/shots/litterbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.webp 1368w, /_site/shots/litterbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Litterbox destination: Expiry with Delete after set to 24 hours, and Test connection.">
+</picture>
+```
+
+**uguu** — The Destinations page with a new Uguu destination: a note that links are public and put.gd can't delete files, the Server address https://files.example.com and Test connection.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-light.avif 1368w, /_site/shots/uguu-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-dark.avif 1368w, /_site/shots/uguu-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-light.webp 1368w, /_site/shots/uguu-light@2x.webp 2736w">
+  <img src="/_site/shots/uguu-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-dark.webp 1368w, /_site/shots/uguu-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Uguu destination: a note that links are public and put.gd can&#x27;t delete files, the Server address https://files.example.com and Test connection.">
+</picture>
+```
+
+**gcs** — The Destinations page with a new Google Cloud Storage destination: Bucket, Folder in bucket, who can open files and the service account key.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-light.avif 1368w, /_site/shots/gcs-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-dark.avif 1368w, /_site/shots/gcs-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-light.webp 1368w, /_site/shots/gcs-light@2x.webp 2736w">
+  <img src="/_site/shots/gcs-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gcs-dark.webp 1368w, /_site/shots/gcs-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Google Cloud Storage destination: Bucket, Folder in bucket, who can open files and the service account key.">
+</picture>
+```
+
+**gdrive** — The Destinations page with a new Google Drive destination, signed out: Sign in with Google and the upload folder.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-light.avif 1368w, /_site/shots/gdrive-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-dark.avif 1368w, /_site/shots/gdrive-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-light.webp 1368w, /_site/shots/gdrive-light@2x.webp 2736w">
+  <img src="/_site/shots/gdrive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-dark.webp 1368w, /_site/shots/gdrive-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Google Drive destination, signed out: Sign in with Google and the upload folder.">
+</picture>
+```
+
+**dropbox** — The Destinations page with a new Dropbox destination, signed out: Sign in with Dropbox and the upload folder.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-light.avif 1368w, /_site/shots/dropbox-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-dark.avif 1368w, /_site/shots/dropbox-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-light.webp 1368w, /_site/shots/dropbox-light@2x.webp 2736w">
+  <img src="/_site/shots/dropbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-dark.webp 1368w, /_site/shots/dropbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Dropbox destination, signed out: Sign in with Dropbox and the upload folder.">
+</picture>
+```
+
+**hotkeys-nightly** — Settings → Hotkeys in a nightly build: the actions grouped in the Screen capture, Copy to clipboard, Upload and Albums cards.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-light.avif 1368w, /_site/shots/hotkeys-nightly-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-dark.avif 1368w, /_site/shots/hotkeys-nightly-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-light.webp 1368w, /_site/shots/hotkeys-nightly-light@2x.webp 2736w">
+  <img src="/_site/shots/hotkeys-nightly-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-dark.webp 1368w, /_site/shots/hotkeys-nightly-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Hotkeys in a nightly build: the actions grouped in the Screen capture, Copy to clipboard, Upload and Albums cards.">
+</picture>
+```
+
+**save-share-nightly** — Settings → Save & share in a nightly build: Capture output with Destination, Sharing, After uploading, Link format and Different output for some actions.
+
+```html
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-light.avif 1368w, /_site/shots/save-share-nightly-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-dark.avif 1368w, /_site/shots/save-share-nightly-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-light.webp 1368w, /_site/shots/save-share-nightly-light@2x.webp 2736w">
+  <img src="/_site/shots/save-share-nightly-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-dark.webp 1368w, /_site/shots/save-share-nightly-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Save &amp; share in a nightly build: Capture output with Destination, Sharing, After uploading, Link format and Different output for some actions.">
+</picture>
+```

@@ -17,9 +17,22 @@ By the end of this page you will have uploaded a file or folder with a right-cli
 There is no confirmation step. The upload starts right away.
 
 - **Destination.** It goes to your capture destination, or to your only destination if you have not chosen one. If put.gd cannot tell which to use, Settings opens on **Destinations**. See [Set up a destination](destinations.md).
-- **Link.** The link is copied, as for a [capture](capture.md). Several files uploaded together copy their links once, as one list. Uploads set to **Keep private** create no link and leave your clipboard alone.
+- **Link.** The link is copied, as for a [capture](capture.md). With several files, each copies its own link as it finishes, so your clipboard ends with the last one and a clipboard manager keeps every one. To get one list instead, set **After uploading** in [Settings → Save & share](settings.md#save-share). Uploads set to **Keep private** create no link and leave your clipboard alone.
 - **Notification.** You get one when it finishes or fails, unless **Show desktop notifications** is off.
-- **History.** The upload appears in [History](history.md).
+- **History.** Each file gets its own row in [History](history.md), so four selected images are four rows.
+
+## Choose files from put.gd
+
+**Upload files…** does the same without a file manager. Find it behind the arrow beside **Upload clipboard** on the action bar, or under **Files & albums** in the tray.
+
+1. Choose **Upload files…**.
+2. Select one file or several in the file chooser.
+3. Confirm your choice. The files upload at once, exactly as **Upload with put.gd** uploads them; there is no second confirmation. **Cancel** uploads nothing.
+
+**Upload encrypted files…**, beside it, uploads only as [encrypted links](encrypted-links.md), wherever your file manager would show **Upload encrypted with put.gd**.
+
+!!! note "In nightly builds for now"
+    **Upload files…**, one History row per file and the partial uploads below arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Encrypted uploads
 
@@ -68,7 +81,12 @@ If you used the AppImage before installing the DEB or RPM, its old menu entries 
 
 ## What is refused
 
-put.gd checks your selection first. If anything is refused, a notification names it and nothing uploads.
+put.gd checks your selection before it sends anything.
+
+- **Some files don't fit.** A file too large for the destination, or over **Largest file**, is left out and the rest upload. The notice says, for example, "4 of 5 files uploaded" and names the file that wasn't sent.
+- **Nothing can upload.** The notice says **Upload didn't start** and why, such as a selected file that was moved or deleted, every file too large, or too many files at once. Nothing is sent, and History keeps a **Didn't start** row so you can see what happened. This isn't counted as a failure.
+
+The reasons include:
 
 - **Empty files.**
 - **Files over the size limit.** That is **Largest file** under **Settings → Advanced**, or the most your destination accepts. A folder uploaded as a `.zip` is checked before it is zipped, so one whose `.zip` would fit can still be refused.

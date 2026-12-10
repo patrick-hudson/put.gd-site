@@ -36,13 +36,18 @@ curl -fsSL https://app.put.gd/install | sh -s -- --appimage
 
 The installer gives you the stable release, 26.1201. See [what's new](whats-new.md) in it.
 
-A nightly build comes out every day with everything finished since. The pictures in this guide show the stable release; a nightly can look a little different.
+A nightly build comes out every day with everything finished since. The pictures in this guide show the stable release, so a nightly can look a little different. Pictures inside a section about a nightly feature show nightly 26.1209.
 
 Until the next stable release, you need a nightly for:
 
 - The [Dropbox](destinations-dropbox.md) destination.
 - The [Google Cloud Storage](destinations-gcs.md) destination.
 - The [Google Drive](destinations-gdrive.md) destination.
+- The [Imgur](destinations-imgur.md), [Catbox and Litterbox](destinations-catbox.md) and [Uguu](destinations-uguu.md) destinations, and [Other uploads](destinations-imgur.md#other-uploads) for an image-only destination.
+- Backblaze B2 through its [S3-compatible API](destinations-s3.md#s3-compatible-services) as an S3 destination.
+- [Albums](albums.md): several files behind one link.
+- [Copy image from region](copy-text.md#copy-an-image-instead), [Upload files…](file-manager.md#choose-files-from-putgd) and [Capture scrolling region & edit](scrolling.md#edit-it-first).
+- [Upload didn't start](troubleshooting.md#upload-didnt-start) notices and History's **Didn't start** rows, one History row per uploaded file, and the "4 of 5 files uploaded" notice.
 - The optional [PaddleOCR](copy-text.md#recognition-engine) (**PP-OCRv6 Tiny**) text recognition engine.
 
 To install the nightly:

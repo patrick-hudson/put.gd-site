@@ -15,6 +15,15 @@ Copy the words out of something you can see but can't select, such as an error i
 
 Nothing is saved or uploaded, and nothing is added to History. put.gd reads the area on your computer, and the text never goes into its logs or settings.
 
+## Copy an image instead
+
+**Copy image from region** puts a picture of the area on your clipboard, to paste into a chat, an issue or a document, without leaving a file or an upload behind. Choose it in the tray under **Copy from region**, from the arrow beside **Copy text** in the put.gd window, or give it a key in [hotkeys](settings.md#hotkeys). Drag a rectangle; ++esc++ cancels.
+
+The picture is a PNG of the pixels only. put.gd saves no file, uploads nothing and adds nothing to History, so it works even with no destination. Because nothing is shared, put.gd doesn't check it for private details, so look at what you paste.
+
+!!! note "In nightly builds for now"
+    **Copy image from region** arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
+
 ## What you get
 
 | put.gd found | On your clipboard | The notification says |

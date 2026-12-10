@@ -31,13 +31,18 @@ STEP_KINDS = {
     # The sensitive text panel: an image with a made-up key and card number uploaded from the
     # clipboard with the check on, then cancelled.
     'sensitive': ({'filename'}, {'window'}),
+    # The Album window with an unfinished album of story images, a title and captions; discarded after.
+    'album': ({'images'}, {'window'}),
+    # An upload refused before anything was sent (a selected file that's gone): a Didn't start row.
+    'refusal': ({'filename'}, set()),
     # Not a story step: the frame a record step keeps of its floating bar, named by the step's `bar`.
     'record-bar': (set(), {'viewer', 'area'}),
 }
 VARIANTS = ('desktop', 'mobile')
 SETTINGS_PAGES = ('General', 'Capture', 'Output', 'Text', 'Shortcuts', 'Advanced', 'Errors')
 ENCRYPT_MODES = ('off', 'on')
-PROVIDERS = ('proton-drive', 'backblaze-b2', 'custom-http', 'cloudflare-r2', 'nextcloud', 'sftp')
+PROVIDERS = ('proton-drive', 'backblaze-b2', 'custom-http', 'cloudflare-r2', 'nextcloud', 'sftp', 'imgur', 'catbox',
+             'litterbox', 'uguu', 'gcs', 'google-drive', 'dropbox')
 ANNOTATION_FIELDS = {'arrow': {'from', 'to'}, 'line': {'from', 'to'}, 'rectangle': {'rect'}, 'ellipse': {'rect'},
                      'highlight': {'rect'}, 'blur': {'rect'}, 'text': {'at', 'text'}, 'step': {'at'}, 'pen': {'points'}}
 
@@ -220,6 +225,18 @@ def validate_shots(cfg, media_ids=None):
             errors.append(f'{where}: filename must be a plain lowercase .png name')
         if kind == 'settings' and not all(isinstance(step.get(k, {}), dict) for k in ('preferences', 'restore')):
             errors.append(f'{where}: preferences and restore must be objects')
+        if kind == 'album' and not (isinstance(step['images'], list) and 1 <= len(step['images']) <= 6
+                                    and all(media_ids is None or m in media_ids for m in step['images'])):
+            errors.append(f'{where}: images must list 1-6 media ids from media.json')
+        if kind == 'album' and not all(isinstance(c, str) and len(c) <= 200 for c in step.get('captions', [])):
+            errors.append(f'{where}: captions must be short strings')
+        if kind == 'refusal' and not re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,60}\.[a-z0-9]{1,5}', str(step['filename'])):
+            errors.append(f'{where}: filename must be a plain lowercase file name')
+        if kind == 'destination' and 'scroll' in step and step['scroll'] != 'end' and not (
+                isinstance(step['scroll'], int) and not isinstance(step['scroll'], bool) and 0 < step['scroll'] <= 700):
+            errors.append(f'{where}: scroll must be 1-700 pixels or "end"')
+        if kind == 'destination' and 'otherUploads' in step and not (isinstance(step['otherUploads'], str) and NAME.match(step['otherUploads'])):
+            errors.append(f'{where}: otherUploads must be a destination id')
         if kind == 'file-upload' and not re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,60}\.(jpg|png)', str(step['filename'])):
             errors.append(f'{where}: filename must be a plain lowercase .jpg or .png name')
     names = set()

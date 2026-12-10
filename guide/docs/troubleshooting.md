@@ -113,9 +113,24 @@ The file manager may not have loaded the entry yet, or it may sit in a submenu; 
 - **PCManFM and PCManFM-Qt** load their entries at the first file menu they show. Restart one that has already shown a menu.
 - **With the AppImage**, check that **Settings → General → File manager → File manager menu** is on.
 
+## Upload didn't start
+
+**Upload didn't start** means put.gd refused the upload before sending anything, because of what you chose or a limit. It isn't a failure: nothing goes into **Failed uploads**, the tray shows no failure badge, and History keeps a **Didn't start** row that says why. The usual reasons:
+
+- **A copied or selected file was moved or deleted** since you chose it. Copy or select it again from where it is now.
+- **The clipboard is empty**, or holds nothing put.gd uploads.
+- **Something is over a limit**, such as **Largest file**, **Files in a batch** or the clipboard text limit, under **Settings → Advanced → Resource limits**.
+- **The destination doesn't take the file**: it's too large, or of a type the destination refuses, such as anything but an image on [Imgur](destinations-imgur.md). The notice names a saved destination that would take it. On an image-only destination, **Choose what happens** opens its [Other uploads](destinations-imgur.md#other-uploads) choice.
+- **Too little disk space** to queue the upload.
+
+When only some of several files can't go, the rest still upload and the notice says, for example, "4 of 5 files uploaded".
+
+!!! note "In nightly builds for now"
+    The **Upload didn't start** notice and **Didn't start** rows arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
+
 ## The file manager upload was refused
 
-A notification names the problem and every file affected. Nothing was uploaded.
+A notification names the problem and every file affected.
 
 - **No local path:** the location has no path on this computer. Network locations through GVfs need the `gvfs-fuse` package.
 - **Empty file:** put.gd won't upload a file of 0 bytes.

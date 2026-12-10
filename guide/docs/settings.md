@@ -69,8 +69,16 @@ Where captures go, whether they get a link, and what the files are called.
 
 - **Destination** is your [default destination](destinations.md#choose-the-default-destination), or **No destination**.
 - **Sharing** is **Destination default**, **Create a share link** or **Keep private**.
-- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. Files uploaded together, such as a folder uploaded file by file, always copy their links once, as one list.
+- **After uploading** is **Copy each link as it finishes** or **Copy a list when uploads finish**. With the first, files uploaded together, such as a folder uploaded file by file, each copy their own link as they finish, so the clipboard ends with the last one; with the second they copy one list.
+- **Link format** (nightly) is **Plain link**, **Markdown** or **HTML**. Markdown copies a picture so it shows inline, and anything else as a named link, ready for an issue or a chat. History's **Copy link** always copies the bare link; **Copy as Markdown** is in a row's menu.
 - **Different output for some actions** holds your exceptions, and reads **None** until you add one. Open it, click **Add an exception…** and pick an action, then set its **Destination** and **Sharing**.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-light.avif 1368w, /_site/shots/save-share-nightly-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-dark.avif 1368w, /_site/shots/save-share-nightly-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-light.webp 1368w, /_site/shots/save-share-nightly-light@2x.webp 2736w">
+  <img src="/_site/shots/save-share-nightly-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/save-share-nightly-dark.webp 1368w, /_site/shots/save-share-nightly-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Save &amp; share in a nightly build: Capture output with Destination, Sharing, After uploading, Link format and Different output for some actions.">
+</picture>
 
 **Local copies** has **Keep a local copy**, off by default, which saves files to the **Save to** folder, normally `put.gd` in Documents. **Different folders by file type** gives images, recordings, clipboard text and other files their own folders.
 
@@ -110,6 +118,15 @@ The languages put.gd reads (and, in nightly builds, the recognition engine), you
 ++esc++ cancels. The **×** in the field turns the hotkey off.
 
 **Capture region**, **Capture window** and **Capture desktop** start as ++ctrl+shift+1++, ++ctrl+shift+2++ and ++ctrl+shift+3++. The other actions, including **Repeat last region** and **Capture monitor**, read **Not set** until you give them a key.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-light.avif 1368w, /_site/shots/hotkeys-nightly-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-dark.avif 1368w, /_site/shots/hotkeys-nightly-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-light.webp 1368w, /_site/shots/hotkeys-nightly-light@2x.webp 2736w">
+  <img src="/_site/shots/hotkeys-nightly-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/hotkeys-nightly-dark.webp 1368w, /_site/shots/hotkeys-nightly-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Hotkeys in a nightly build: the actions grouped in the Screen capture, Copy to clipboard, Upload and Albums cards.">
+</picture>
+
+In nightly builds the page groups the actions into four cards, **Screen capture**, **Copy to clipboard**, **Upload** and **Albums**, and adds keys for **Capture region (encrypted)**, **Copy image from region**, **Capture scrolling region & edit**, **Upload files…**, **Upload encrypted files…**, **Make an album** and **Make an album from images…**. None of them has a key until you set one.
 
 A row with no status line works as you set it. Otherwise it reports the problem, such as **Conflict** or **Unsupported hotkey**. Your desktop holds these hotkeys, so choose another combination.
 

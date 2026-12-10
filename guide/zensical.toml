@@ -20,6 +20,7 @@ nav = [
   { "Check for private details" = "sensitive-text.md" },
   { "Record the screen" = "record.md" },
   { "Share with encrypted links" = "encrypted-links.md" },
+  { "Make an album" = "albums.md" },
   { "Destinations" = [
     { "Set up a destination" = "destinations.md" },
     { "Amazon S3 and compatible" = "destinations-s3.md" },
@@ -31,6 +32,9 @@ nav = [
     { "Proton Drive" = "destinations-proton.md" },
     { "Nextcloud and WebDAV" = "destinations-nextcloud.md" },
     { "SFTP" = "destinations-sftp.md" },
+    { "Uguu" = "destinations-uguu.md" },
+    { "Catbox and Litterbox" = "destinations-catbox.md" },
+    { "Imgur" = "destinations-imgur.md" },
     { "Custom uploader" = "destinations-custom.md" },
   ] },
   { "History" = "history.md" },

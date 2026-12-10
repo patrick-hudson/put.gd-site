@@ -12,7 +12,7 @@ Connect a Backblaze B2 bucket so that put.gd uploads files there and copies a li
 !!! note "Before you start"
     - You need a [Backblaze](https://www.backblaze.com/) account with **B2 Cloud Storage** enabled. Backblaze includes 10 GB of free storage.
     - **Public vs. Private buckets on new accounts:** Backblaze allows **Public** buckets only after your account has payment history. New free accounts without billing history can still create a **Private** bucket and use **Private bucket: links that expire** in put.gd.
-    - Always use put.gd's dedicated **Backblaze B2** destination (native B2 API). Uploads through the generic S3 destination fail because B2's S3 API lacks conditional writes.
+    - Use put.gd's dedicated **Backblaze B2** destination (native B2 API). In nightly builds B2's S3 API also works as an [S3-compatible service](destinations-s3.md#s3-compatible-services), with one small gap the S3 page explains.
 
 ## Step 1: Create a B2 bucket
 
@@ -89,7 +89,7 @@ Both public and private B2 buckets support [encrypted links](encrypted-links.md)
 
 ## Common mistakes
 
-- **Using the S3 destination for B2:** Always pick **Backblaze B2** under **Add destination**. B2's S3-compatible endpoint rejects put.gd's conditional writes.
+- **Using the S3 destination for B2 on the stable release:** pick **Backblaze B2** under **Add destination**. The stable release can't upload through B2's S3-compatible endpoint; nightly builds can (see [S3-compatible services](destinations-s3.md#s3-compatible-services)).
 - **Public bucket refused on a free account:** Backblaze blocks making a bucket public until your account has payment history. Leave the bucket **Private** and select **Private bucket: links that expire** in put.gd.
 - **Link mode doesn't match bucket type:** If your bucket is **Private** in Backblaze, pick **Private bucket: links that expire** in put.gd (and vice versa).
 - **Missing `shareFiles` capability:** If you created a custom-capability key via CLI or API for a private bucket, make sure `shareFiles` is included alongside `listBuckets`, `listFiles`, `readFiles`, `writeFiles` and `deleteFiles`.
