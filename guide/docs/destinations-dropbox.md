@@ -1,6 +1,6 @@
 # Dropbox
 
-Connect your Dropbox account so that put.gd uploads files to its dedicated Dropbox App folder and optionally creates a share link for each upload. By the end of this walkthrough you will have signed in with Dropbox, picked an upload folder and tested an upload in put.gd.
+Upload to your Dropbox and get a share link for each file.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-light.avif 1368w, /_site/shots/dropbox-light@2x.avif 2736w">
@@ -12,32 +12,50 @@ Connect your Dropbox account so that put.gd uploads files to its dedicated Dropb
 !!! note "In nightly builds for now"
     Dropbox arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
-## Before you start
+## Set it up
 
-- You need a Dropbox account (personal or Dropbox Business/team).
-- **App folder isolation by design:** Official put.gd packages use an **App folder** application (`/Apps/put.gd`), so Dropbox restricts every file operation to that single folder. put.gd cannot see, read or modify any other files in your Dropbox.
-- **Least-privilege permissions:** Sign-in uses browser OAuth2 with PKCE (`S256`) and no App secret, requesting only five permissions: `account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read` and `sharing.write`. put.gd never requests `files.content.read`.
+1. In put.gd, open **Destinations**, click **Add destination** and choose **Cloud drives → Dropbox**.
+2. Click **Sign in with Dropbox…**.
+3. In your browser, sign in to Dropbox and allow access.
+4. Back in put.gd, under **Where files go**, keep **App folder (/Apps/put.gd)** or click **New folder…** to make a subfolder.
+5. Under **Links**, keep **Create a share link**, or choose **Keep private (upload only)**.
+6. Click **Test upload and link**.
+7. When the test passes, click **Make default**.
 
-## Step 1: Sign in with Dropbox
+If the browser didn't open, click **Try opening browser again**.
 
-Official put.gd packages include a built-in Dropbox App key so **Sign in with Dropbox…** works right away. If you built put.gd from source without a built-in App key—or prefer to use your own Dropbox App Console application—switch to the second tab.
+put.gd only ever sees its own folder in your Dropbox, `/Apps/put.gd`. It can't read your other files.
 
-=== "Official package"
+## Links
 
-    1. Open put.gd, go to **Destinations**, click **Add destination**, and choose **Cloud drives → Dropbox**.
-    2. Optional: if you only want to stay signed in until put.gd closes, scroll to **Credentials** and set **Credential storage** to **This session only** before signing in.
-    3. Under **Account**, click **Sign in with Dropbox…**.
-    4. Your browser opens Dropbox's sign-in and consent screen using PKCE (`S256`) and a local loopback callback (`http://127.0.0.1:45821/callback` through `45824/callback`, using the first free port). Sign in and approve access to `/Apps/put.gd`.
-        - While put.gd waits, you can click **Open browser again** (or **Try opening browser again** if your browser didn't launch) or **Cancel sign-in**.
-    5. Once approved, put.gd shows **Signed in as** with your Dropbox account, loads subfolders inside `/Apps/put.gd`, and changes the button to **Sign in again…**.
+- **Create a share link** (default): anyone with the link can view the file in Dropbox. The link is copied as set in [**Settings → Save & share → After uploading**](settings.md#save-share).
+- **Keep private (upload only)**: no link, and your clipboard stays as it was.
 
-=== "Bring your own App key"
+A choice in [**Settings → Save & share → Sharing**](settings.md#save-share), for all captures or one action, overrides the destination. In [History](history.md) you can **Create share link**, **Finish share link**, **Inspect link** or **Revoke link…** without deleting the file.
 
-    Use this on source builds without a built-in App key, or if you want files to upload into your own Dropbox app's App folder.
+## Common mistakes
 
+- **Your Dropbox team blocks public links.** Set **Links** to **Keep private (upload only)**, or ask your Dropbox admin.
+- **You deleted or renamed the upload folder in Dropbox.** Click the refresh button beside **Upload folder** and pick a folder. Failed uploads retry to the old folder, so upload them again.
+- **"A file with that name already exists."** Dropbox never overwrites. In [**Settings → Save & share → File names**](settings.md#save-share), choose **Add a unique suffix** or **Skip duplicate names**.
+- **You signed in as a different Dropbox account.** put.gd resets **Upload folder** to **App folder (/Apps/put.gd)**, so uploads can't land in the wrong account.
+
+## Good to know
+
+- **Signing out.** **Sign out** disconnects put.gd from Dropbox. To stay signed in only until put.gd closes, set **Credential storage** to **This session only** under **Credentials** before you sign in. See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
+- **Deleting.** **Delete from destination…** in [History](history.md) leaves the file alone if it changed in Dropbox since the upload. Deleted files stay in Dropbox's **Deleted files** for your plan's recovery time.
+- **Encrypted links and albums** aren't available: Dropbox links open Dropbox's own viewer.
+- **File sizes.** Up to 350 GiB per file.
+- **The test** uploads a small file, checks its link opens without signing in, then removes both. If it can't confirm the clean-up, look in `/Apps/put.gd` for a leftover `putgd-test-…` file.
+
+## Advanced: use your own App key
+
+Official packages have this built in. You only need your own App key on a source build without one, or if you want uploads in your own Dropbox app's folder.
+
+??? note "Create a Dropbox app and connect it"
     1. Open the [Dropbox App Console](https://www.dropbox.com/developers/apps) and click **Create app**.
-    2. Choose **Scoped access** for the API and **App folder** for the type of access (not **Full Dropbox**), enter an app name (for example `putgd-uploads`), and click **Create app**.
-    3. Open the **Settings** tab, scroll to **OAuth 2 → Redirect URIs**, and add all four exact loopback callback URIs (one at a time):
+    2. Choose **Scoped access** and **App folder** (not **Full Dropbox**), name the app and click **Create app**.
+    3. On the **Settings** tab, under **OAuth 2 → Redirect URIs**, add each of these exactly:
 
         ```text
         http://127.0.0.1:45821/callback
@@ -46,73 +64,21 @@ Official put.gd packages include a built-in Dropbox App key so **Sign in with Dr
         http://127.0.0.1:45824/callback
         ```
 
-    4. Open the **Permissions** tab, check only these five least-privilege scopes, and click **Submit** at the bottom of the page:
-        - `account_info.read` — show your connected Dropbox account and isolate sessions per account
-        - `files.metadata.read` — list subfolders inside the App folder and verify uploaded files
-        - `files.content.write` — upload files, create subfolders and delete files from History
-        - `sharing.read` — inspect and verify share links
-        - `sharing.write` — create and revoke public share links
+    4. On the **Permissions** tab, tick `account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read` and `sharing.write`. Click **Submit**.
+    5. Back on **Settings**, copy the **App key**. put.gd doesn't use the App secret.
+    6. In put.gd's Dropbox destination, expand **Use your own App key** under **Account**. Builds without a built-in key show the **App key** field already.
+    7. Paste the key into **App key** under **Credentials**, then click **Save to keychain** or **Use for this session**.
+    8. Click **Sign in with Dropbox…**.
 
-        Leave `files.content.read` **unchecked**—put.gd never requests or needs it.
+??? note "If sign-in with your own App key fails"
+    - **Redirect URI mismatch:** add all four addresses above exactly, with `http://127.0.0.1`, no `localhost` and no trailing slash.
+    - **Missing permissions:** tick all five permissions and click **Submit** before you sign in. Then click **Sign in again…** in put.gd.
+    - **Looking for the App secret:** there isn't one to enter. Paste only the **App key**.
 
-    5. Return to the **Settings** tab and copy the **App key**. Ignore **App secret**—put.gd uses public-client PKCE (`S256`) and never asks for or accepts an App secret.
-    6. In put.gd, open **Destinations → Add destination → Cloud drives → Dropbox**. On official builds, expand **Use your own App key** under **Account** first (the **App key** field is already visible on builds without a built-in App key).
-    7. Fill in the **Credentials** card using your Dropbox App Console values:
-
-        | Dropbox App Console value | put.gd field | What to enter |
-        | --- | --- | --- |
-        | **App key** (from **Settings**) | **App key** | Paste your public-client App key (masked; stored only in keychain or session memory, never in settings) |
-        | **App secret** | *(not used)* | Leave unused—no App secret is used or accepted |
-        | Storage preference | **Credential storage** | **System keychain** (default) or **This session only** |
-
-    8. Click **Save to keychain** (or **Use for this session**).
-    9. Under **Account**, click **Sign in with Dropbox…** and approve access in your browser. Uploads go into your custom app's dedicated App folder.
-
-    !!! warning "App folder access and saving permissions"
-        - Always configure your Dropbox app with **App folder** access (not **Full Dropbox**). put.gd checks App key syntax, not the app's Dropbox access type.
-        - Click **Submit** on the **Permissions** tab *before* signing in. Unsaved permission checkboxes aren't granted during OAuth sign-in.
-
-## Step 2: Choose an upload folder and link mode
-
-1. Under **Where files go**, choose where uploads land in **Upload folder**:
-    - Keep **App folder (/Apps/put.gd)** to upload to the App folder root (or the root of your custom app's App folder).
-    - Or pick an existing subfolder, or click **New folder…** (enter a folder name such as `Screenshots` and click **Create folder**) to organize uploads into a subfolder. Click the refresh icon beside **Upload folder** if you added or renamed a subfolder in Dropbox.
-2. Under **Links**, choose what happens after each upload:
-    - **Create a share link** (default): creates a public Dropbox share link after upload and copies it according to [**Settings → Save & share → After uploading**](settings.md#save-share).
-    - **Keep private (upload only)**: uploads the file into your App folder with no share link and leaves your clipboard unchanged. This applies when [**Settings → Save & share → Sharing**](settings.md#save-share) is set to **Destination default**; an explicit **Create a share link** setting there (or on a per-action exception) still creates a link.
-3. Click **Test upload and link** (shown as **Test upload** in private mode).
-4. Once the test passes, click **Make default**.
-
-## Links
-
-- **Create a share link** (default): creates a public Dropbox share link after the upload finishes (anyone with the link can view the file in Dropbox) and copies it per [**Settings → Save & share → After uploading**](settings.md#save-share).
-- **Keep private (upload only)**: uploads into your App folder without creating a share link and leaves your clipboard untouched when [**Settings → Save & share → Sharing**](settings.md#save-share) is **Destination default** (an explicit **Create a share link** setting there or on an action exception still creates a link).
-
-You can override sharing globally or per capture action in [Settings → Save & share](settings.md#save-share). In [History](history.md), use **Create share link**, **Finish share link** (when an upload arrived without its link), **Inspect link** or **Revoke link…** (disables the Dropbox share link while keeping the file in your App folder).
-
-## Credentials and signing out
-
-- **System keychain** saves your Dropbox tokens and any custom App key across restarts; **This session only** keeps them in memory until put.gd closes. See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
-- Each destination binds its session to the signed-in Dropbox account and App key. Signing in again as a **different Dropbox account** resets **Upload folder** to **App folder (/Apps/put.gd)** so uploads can't land in the wrong account's folder.
-- **Sign out** revokes your Dropbox token and clears your local session while keeping any custom App key so signing back in stays one click away (**Clear** removes the custom App key; **Remove destination…** erases both). If another saved Dropbox destination shares that same Dropbox account and App key—or uses the same Dropbox account while its saved credentials are locked or unavailable—put.gd conservatively skips remote revocation so the other destination stays connected, meaning Dropbox access may remain active even after local sign-out. If remote revocation fails (for example offline), local sign-out or removal still completes. When you want to revoke access in Dropbox manually under **Settings → Connected apps**, sign out or remove any other destination sharing that same Dropbox account and App key first (or proceed only if you accept that it will lose access until you sign in again).
-
-## What the test does
-
-- **Test upload and link** (share-link mode): uploads a small test file into your chosen folder, creates and verifies a public share link, checks that it opens anonymously without signing in, attempts to revoke the test share link (only after verifying the link belongs to that test file), and attempts to delete the test file using Dropbox's atomic revision check (`parent_rev`).
-- **Test upload** (private mode): skips share-link creation and anonymous link checking; uploads a small test file and attempts to delete it with Dropbox's atomic revision check (`parent_rev`).
-- If test link revocation or file deletion can't be confirmed (for example if link identity couldn't be verified or a network drop interrupted cleanup), check your Dropbox App folder for any leftover `putgd-test-*` file and check its shared links in Dropbox.
-
-## Common mistakes
-
-- **Redirect URI mismatch with a custom App key:** Register all four exact loopback URLs (`http://127.0.0.1:45821/callback` through `http://127.0.0.1:45824/callback`) under **OAuth 2 → Redirect URIs** in the Dropbox App Console. Do not use `localhost`, `https://` or a trailing slash.
-- **Missing scopes after editing permissions:** After checking all five required scopes (`account_info.read`, `files.metadata.read`, `files.content.write`, `sharing.read`, `sharing.write`) on the **Permissions** tab, click **Submit** before signing in, then click **Sign in with Dropbox…** (or **Sign in again…** if already signed in) in put.gd.
-- **Looking for an App secret field:** Dropbox public-client PKCE uses no App secret. Paste only the **App key** into put.gd's **App key** field.
-- **Dropbox team blocks public links:** Some Dropbox Business teams disable public ("anyone with the link") sharing. Switch **Links** to **Keep private (upload only)** (and keep [**Settings → Save & share → Sharing**](settings.md#save-share) and any per-action exceptions on **Destination default** or **Keep private**, rather than **Create a share link**), or ask your Dropbox team admin about external link sharing.
-- **Selected subfolder deleted or renamed in Dropbox:** Click the refresh icon beside **Upload folder**, then pick **App folder (/Apps/put.gd)**, choose another subfolder, or click **New folder…**.
-- **File with the same name already exists:** Dropbox uploads are create-only and never overwrite an existing file. Under [**Settings → Save & share → File names → When a name exists**](settings.md#save-share), choose **Add a unique suffix** or **Skip duplicate names**.
-
-## Good to know
-
-- **Encrypted links and albums.** Unavailable: Dropbox share links open Dropbox's viewer page rather than serving raw HTML directly, so [encrypted links](encrypted-links.md) and albums can't open there.
-- **Deleting.** **Delete from destination…** in [History](history.md) uses Dropbox's server-side atomic conditional deletion (`parent_rev`): if the file was modified externally, Dropbox rejects the delete and put.gd leaves the file alone. Deleted files stay in Dropbox's **Deleted files** recovery window per your plan, and share links stop working. Re-adding a removed destination for the same Dropbox account, App folder path and App key restores new deletions, share-link actions and **Unlock saved credentials**.
-- **File sizes.** Up to 350 GiB per file. Files up to 150 MiB upload in one request; larger files upload in resumable 4 MiB-aligned chunks.
+??? note "How sign-in and signing out work"
+    - Sign-in uses Dropbox's browser sign-in with PKCE and no App secret. put.gd asks only for the five permissions above, never `files.content.read`.
+    - Tokens and any custom App key stay in your system keychain, or in memory with **This session only**.
+    - **Sign out** keeps a custom App key so you can sign back in. **Clear** removes it; **Remove destination…** removes both.
+    - If another saved Dropbox destination uses the same Dropbox account, **Sign out** leaves Dropbox access on so that one keeps working. If Dropbox can't be reached, put.gd still signs out locally. To remove access yourself, use **Settings → Connected apps** in your Dropbox account.
+    - A retried or deleted upload must use the same Dropbox account and App key it was uploaded with.
+    - If an interrupted upload left a file of the same size and content at that path, put.gd keeps it as **Upload status unknown** rather than assume it is its own. Check `/Apps/put.gd`.
