@@ -10,9 +10,10 @@
 # - there is no API Gateway or load balancer; function URLs have no access logs;
 # - the function's role has no CloudWatch Logs permission and there is no log group, so nothing
 #   the runtime or the code writes is stored;
-# - the cache behavior forwards no viewer cookie or query string and one viewer header, the body's
-#   SHA-256 that origin access control needs to sign a POST; the function reads only the method and
-#   the body.
+# - the cache behavior has no origin request policy, so no viewer header, cookie or query string
+#   is forwarded; the function reads only the method and the body. Origin access control reads the
+#   app's x-amz-content-sha256 (the body's SHA-256) itself to sign the POST: CloudFront refuses
+#   that header in an origin request policy, so it never needs forwarding.
 
 resource "aws_dynamodb_table" "version_counts" {
   name         = "putgd-version-counts"
@@ -144,28 +145,6 @@ resource "aws_cloudfront_cache_policy" "version_count" {
     query_strings_config {
       query_string_behavior = "none"
     }
-  }
-}
-
-# Origin access control signs a POST to a function URL with the body's SHA-256, which the app
-# sends as x-amz-content-sha256. That header, derived from the body, is the only one forwarded.
-resource "aws_cloudfront_origin_request_policy" "version_count" {
-  name    = "putgd-version-count"
-  comment = "Version count: only the body's SHA-256 for origin access control"
-
-  cookies_config {
-    cookie_behavior = "none"
-  }
-
-  headers_config {
-    header_behavior = "whitelist"
-    headers {
-      items = ["x-amz-content-sha256"]
-    }
-  }
-
-  query_strings_config {
-    query_string_behavior = "none"
   }
 }
 
