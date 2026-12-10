@@ -16,9 +16,7 @@ Record an area of your screen, with your voice if you like, tidy up the clip, th
 5. Click **Stop recording**. The **Review recording** window opens.
 6. Trim or cover what you need, then click **Upload**, **Save a copy…** or **Discard…**.
 
-## Choosing the area
-
-You drag the area on every supported desktop. GNOME needs the put.gd Shell extension for this; see [GNOME](desktops.md#gnome). On Budgie and Hyprland the area has to sit on one monitor.
+GNOME needs the put.gd Shell extension to select the area; see [GNOME](desktops.md#gnome). On Budgie and Hyprland the area has to sit on one monitor.
 
 ## The floating bar
 
@@ -30,27 +28,17 @@ You drag the area on every supported desktop. GNOME needs the put.gd Shell exten
 | **Animated GIF** | Short silent clips: at most 60 seconds, scaled to fit 1280 pixels. |
 | **Animated WebP — silent** | The same limits as GIF, in a smaller file. |
 
-**System audio** records the sound your computer plays. **Microphone** records your voice. Tick both to get both. GIF and WebP have no sound.
-
-The format and sound lock when recording begins. The review window can still change the format.
-
-While recording, the bar shows the time. Use **Pause** and **Resume**, then **Stop recording**. Your hotkey also starts and stops the recording. **Cancel** closes the bar; once recording, it becomes **Discard…** and asks first.
-
-If the bar has no room outside the recorded area, it shrinks to a small handle in the corner, and the handle appears in the clip.
+**System audio** records the sound your computer plays. The format and sound lock when recording begins. While recording, the bar has **Pause** and **Resume**, and your hotkey also stops the recording. If the bar has no room outside the area, it shrinks to a small handle that appears in the clip.
 
 ## Record your voice
 
-Tick **Microphone** on the bar. The meter beside it moves with your voice, so you can check it before you start. put.gd opens the microphone only while the box is ticked, and remembers your choice.
+Tick **Microphone** on the bar. The meter beside it moves with your voice, so you can check it before you start. put.gd opens the microphone only while the box is ticked.
 
-- **Which microphone.** put.gd uses your system's default. To pick another, go to **Settings → Capture → Screen recording → Microphone**.
-- **No microphone.** If none can be opened, the box reads **No microphone** and is greyed out. Hover over it for the reason. Plug one in while the bar is showing and it is offered within a second or two.
-- **Unplugged while recording.** The recording carries on, silent from there.
+To use another microphone than your system's default, choose it in [**Settings → Capture**](settings.md#capture). If the box reads **No microphone**, see [Troubleshooting](troubleshooting.md#the-recording-bar-says-no-microphone). Unplugging it while recording leaves the rest of the clip silent.
 
 ## Show your clicks
 
-Turn on **Settings → Capture → Screen recording → Draw a ring at each click**. Each click then draws a ring at the pointer in the clip, so a viewer can see what you pressed.
-
-On KDE Plasma you also see the rings on screen while recording. Where a desktop can't report clicks, the switch says why, and recordings start without rings.
+Turn on **Draw a ring at each click** in [**Settings → Capture**](settings.md#capture). Each click then draws a ring at the pointer in the clip. Where a desktop can't report clicks, the switch says why.
 
 ## The review window
 
@@ -66,34 +54,34 @@ Stopping always opens this private review. A clip that needs no changes can go s
 | To | Do this |
 | --- | --- |
 | Play or pause | ++space++. Click the timeline to move the playhead |
-| Step one frame | ++comma++ and ++period++, or the arrow keys |
-| Skim | Move the pointer along the timeline while paused. ++s++ turns skimming off |
 | Trim the ends | Drag the bracket at either end, or press ++i++ and ++o++ at the playhead |
 | Cut out the middle | Drag across the timeline, then click **Cut** or press ++c++ |
 | Cover part of the picture | Click **Redact** (++x++) or **Blur** (++b++), then drag a box on the picture |
-| Zoom the timeline | ++ctrl++ and the scroll wheel, or ++equal++ and ++minus++. ++shift+z++ fits the clip |
-| Undo | ++ctrl+z++, up to 200 steps |
-| Stop snapping | ++n++, or hold ++ctrl++ while you drag |
+| Undo | ++ctrl+z++ |
 
-- **Cuts** stay on the timeline, hatched, and playback skips them. Select one and choose **Restore** to put it back, or **Play across** to see the join.
-- **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. Drag its bar on the timeline, or set **Shows from** and **Until** in the side panel, to change when it shows.
-- **Edits**, in the side panel, lists every trim, cut and cover. Click one to go to it.
-- The preview is silent. The sound stays in the file.
+**Edits**, in the side panel, lists every trim, cut and cover. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
 
-**Format** switches between MP4, WebM, GIF and WebP, and turning off the sound there removes it from the file. GIF and WebP count only the time you keep, so a cut can bring a long clip under their limit.
+??? note "More review keys and controls"
+    | To | Do this |
+    | --- | --- |
+    | Step one frame | ++comma++ and ++period++, or the arrow keys |
+    | Skim | Move the pointer along the timeline while paused. ++s++ turns skimming off |
+    | Zoom the timeline | ++ctrl++ and the scroll wheel, or ++equal++ and ++minus++. ++shift+z++ fits the clip |
+    | Stop snapping | ++n++, or hold ++ctrl++ while you drag |
+
+    - Undo goes back up to 200 steps.
+    - **Cuts** stay on the timeline, hatched, and playback skips them. Select one and choose **Restore** to put it back, or **Play across** to see the join.
+    - **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. Drag its bar on the timeline, or set **Shows from** and **Until** in the side panel, to change when it shows.
+    - Turning off the sound in **Format** removes it from the file.
 
 !!! warning "Blur can sometimes be undone"
-    Use **Redact**, not blur, for passwords, names and anything else private. Before you upload sensitive footage, use **Save a copy…** and watch the saved file, especially the frames next to each cut and at each cover's start and end.
+    Use **Redact**, not blur, for passwords, names and anything else private. Before you upload sensitive footage, use **Save a copy…** and watch the saved file, especially around each cut and cover.
 
-When you are done:
-
-- **Upload** (++ctrl+enter++) closes the window and uploads in the background. The result appears in [History](history.md).
-- **Save a copy…** writes a file and keeps the window open, so you can still upload.
-- **Discard…** asks first, then deletes the recording and your edits. Copies you saved stay.
+When you are done, **Upload** (++ctrl+enter++) uploads in the background and the result appears in [History](history.md). **Save a copy…** keeps the window open, so you can still upload.
 
 ## If recording will not start
 
-Recording needs an H.264 encoder. When none works, put.gd tells you what to install instead of starting.
+Recording needs an H.264 encoder. When none works, put.gd tells you what to install.
 
 === "Ubuntu, Kubuntu, Mint and Debian"
 
@@ -101,7 +89,7 @@ Recording needs an H.264 encoder. When none works, put.gd tells you what to inst
 
 === "Fedora"
 
-    Fedora installs a placeholder library. Replace it with Cisco's:
+    Replace Fedora's placeholder library with Cisco's:
 
     ```bash
     sudo dnf install openh264 gstreamer1-plugin-openh264
@@ -115,7 +103,7 @@ Recording needs an H.264 encoder. When none works, put.gd tells you what to inst
 
 === "Arch"
 
-    The package brings an encoder with it. Install `gst-plugin-va` as well to encode with your graphics card.
+    The package brings an encoder. Add `gst-plugin-va` to encode with your graphics card.
 
 === "AppImage"
 

@@ -17,81 +17,63 @@ Hide private details, add marks to an image, and upload only the finished result
 ## Edit an image you already have
 
 - **From the tray.** Choose **Edit image**, then **Edit clipboard image** or **Edit an image file…**.
-- **From the window.** Open the arrow beside **Capture region & edit**, or right-click the button, for the same two choices. You can also drop a PNG or JPEG file on the button.
-- **From History.** Select an item and choose **Edit…**, or open its **⋯** menu and choose **Edit image…**. This needs **Keep a local copy** to have been on when you captured it. The result is a new item, and the original stays as it was.
+- **From the window.** Open the arrow beside **Capture region & edit**, or drop a PNG or JPEG file on the button.
+- **From History.** Select an item and choose **Edit…**. This needs **Keep a local copy** to have been on when you captured it.
 
 ## Tools
 
 | Tool | Key | What it does |
 | --- | --- | --- |
 | **Select** | ++v++ | Moves or resizes a mark. ++delete++ removes it |
-| **Crop** | ++c++ | Keeps the area you drag. Choose **Apply crop** or press ++enter++; ++esc++ cancels |
+| **Crop** | ++c++ | Keeps the area you drag. ++enter++ applies it |
 | **Arrow** | ++a++ | Draws an arrow |
 | **Line** | ++l++ | Draws a straight line |
 | **Rectangle** | ++r++ | Draws an outlined box |
 | **Ellipse** | ++e++ | Draws an outlined oval |
 | **Pen** | ++p++ | Draws freehand |
-| **Highlight** | ++h++ | Marks text like a highlighter pen. The text stays readable on light and dark pages |
+| **Highlight** | ++h++ | Marks text like a highlighter pen |
 | **Text** | ++t++ | Adds one line of text |
 | **Step number** | ++n++ | Drops a numbered disc at each click, counting up from 1 |
-| **Redact** | ++x++ | Covers an area with solid black and removes those pixels from the image |
-| **Blur** | ++b++ | Blurs an area, with a slider for strength. **Pixelate** draws square blocks instead |
+| **Redact** | ++x++ | Covers an area with solid black and removes those pixels |
+| **Blur** | ++b++ | Blurs or pixelates an area |
 | **Style** | ++s++ | Puts the image on a backdrop. See [Style your screenshots](style.md) |
-| **Copy text** | ++g++ | Reads the text in the image so you can copy it. See [Copy text from the screen](copy-text.md#in-the-editor) |
+| **Copy text** | ++g++ | Reads the text in the image. See [Copy text from the screen](copy-text.md#in-the-editor) |
 
-Hold ++shift++ to keep a line or arrow level, upright or at 45°, and to draw a square or a circle.
+Hold ++shift++ to keep a line level or at 45°, or to draw a square or a circle. ++ctrl+z++ undoes, and ++ctrl+1++ zooms to 100% so you can check the edges of a redaction. **Keyboard help** in the side panel lists more keys.
 
-**Highlight** snaps to lines of text: click a word, double-click a whole line, or drag along one. Hold ++shift++ and click to add a word, or hold ++alt++ to draw a free box.
-
-For **Step number**, change **Next number** in the side panel to start somewhere else. Deleting a step leaves the other numbers as they are.
-
-You can also drag a mark with any drawing tool. To draw a new mark on top of one, hold ++ctrl++. **Keyboard help** in the side panel lists more keys.
+??? note "Highlight, Step number and drawing over marks"
+    - **Highlight** snaps to lines of text: click a word, double-click a whole line, or drag along one. Hold ++shift++ and click to add a word, or hold ++alt++ to draw a free box.
+    - For **Step number**, change **Next number** in the side panel to start somewhere else. Deleting a step leaves the other numbers as they are.
+    - Any drawing tool can drag an existing mark. To draw a new mark on top of one, hold ++ctrl++.
 
 !!! warning "Blur and Pixelate are not private"
-    They only change how the image looks, and can leave enough detail to guess the text.
-    Use **Redact** for passwords, tokens, names and anything else private. Redact changes only
-    this edited image, so your original file and any earlier uploads stay as they were.
+    They can leave enough detail to guess the text. Use **Redact** for passwords, tokens, names and anything else private.
 
 ## Quick redact
 
-**Quick redact**, a menu in the **Redact** tool's side panel, finds private text for you and covers it with ordinary Redact marks:
+**Quick redact**, a menu in the **Redact** tool's side panel, finds private text and covers it with ordinary Redact marks. It looks for **Email addresses**, **Phone numbers**, **IP addresses**, **Card numbers**, **Keys and tokens**, **My username and name** and [**My redaction list**](sensitive-text.md#your-own-words-and-patterns), or **All of these**.
 
-- **Email addresses**, **Phone numbers**, **IP addresses** and **Card numbers**.
-- **Keys and tokens**: keys from about 25 services, passwords in commands and forms, session cookies, webhook addresses and similar secrets. Hover over it to see the full list.
-- **My username and name**: your login name and real name, as a terminal prompt or a home folder path shows them.
-- **My redaction list**: the words and patterns you keep in [**Settings → Text & redaction → My redaction list**](sensitive-text.md#your-own-words-and-patterns).
-- **All of these**, and **Remove suggestions**, which takes away every suggestion still there and leaves marks you drew.
-
-The result says how many it added, such as "Added 3 suggested redactions". Move, resize or delete a suggestion with **Select** (++v++). One ++ctrl+z++ undoes the whole run. Quick redact uses the languages and [recognition engine](copy-text.md#recognition-engine) chosen in **Settings → Text & redaction → Text recognition**.
+Adjust a suggestion with **Select** (++v++), or undo the whole run with one ++ctrl+z++. Quick redact reads text with the languages and [recognition engine](copy-text.md#recognition-engine) set in [**Settings → Text & redaction**](settings.md#text-redaction).
 
 !!! note "In nightly builds for now"
     Choosing **PaddleOCR (higher accuracy)** as the [recognition engine](copy-text.md#recognition-engine) for Quick redact and the editor's **Copy text** tool arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 !!! warning "Quick redact only suggests"
-    Recognition can miss text, and a page with no matches can still hold some. Check the image yourself before you upload.
+    Recognition can miss text. Check the image yourself before you upload.
 
 To have every capture checked before it uploads, see [Check for private details before uploading](sensitive-text.md).
 
-## Undo and zoom
-
-To undo, press ++ctrl+z++. To redo, press ++ctrl+shift+z++ or ++ctrl+y++.
-
-To zoom, press ++ctrl+1++ for 100%, which is the best way to check the edges of a redaction. Press ++ctrl+0++ to fit the window, or hold ++ctrl++ and scroll.
-
 ## Finish your edit
 
-- **Upload** (++ctrl+enter++) sends only the edited image to the destination shown at the bottom of the window. Your link, local copy and [History](history.md) entry work as they do for any [capture](capture.md). Pressing ++enter++ alone never uploads.
-- **Save a copy…** (++ctrl+s++) writes the same edited PNG to a file you choose.
-- **Copy image** (++ctrl+shift+c++) puts the same edited image on your clipboard to paste somewhere else. It uploads nothing and adds nothing to History.
-- **Cancel** closes the editor. Once you have made changes, the button reads **Discard…** and asks you first. Nothing is uploaded, and copies you already saved stay.
+- **Upload** (++ctrl+enter++) sends only the edited image. Your link and [History](history.md) entry work as for any [capture](capture.md). ++enter++ alone never uploads.
+- **Save a copy…** (++ctrl+s++) writes the edited PNG to a file.
+- **Copy image** (++ctrl+shift+c++) puts the edited image on your clipboard. It uploads nothing.
+- **Cancel** closes the editor. After changes it reads **Discard…** and asks first.
 
-If you quit put.gd during an edit, History lists the edit as interrupted. It never uploads by itself.
-
-**Too large for the destination** (nightly). When the edited PNG is over the destination's size limit, **Upload** sends nothing and you keep editing. The notice gives the size and the limit, and offers **Upload to … instead** for a saved destination that takes it, **Keep editing** and **Save a copy…**. The **Upload to** list beside **Upload** shows the destinations that would take it.
+If the edited image is too large for the destination (nightly), **Upload** sends nothing and the notice offers a saved destination that takes it. An edit interrupted by quitting put.gd never uploads by itself.
 
 To edit a page longer than your screen, see [Capture a scrolling page](scrolling.md#edit-it-first).
 
 ## Limits
 
-- Images above 24 megapixels are refused.
-- The finished image is always a PNG.
+Images above 24 megapixels are refused. The finished image is always a PNG.

@@ -11,7 +11,7 @@ Jump to: [Capturing](#capturing) · [Uploads and links](#uploads-and-links) · [
   <img src="/_site/shots/error-log-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-dark.webp 1368w, /_site/shots/error-log-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Error log: two upload errors to demo.put.gd, both Resolved, with the action filter, a search box and Open problems only.">
 </picture>
 
-Missed a notification? Open [**Settings → Error log**](settings.md#error-log). It keeps every error with the full message and a button for what to do next.
+Missed a notification? Open [**Settings → Error log**](settings.md#error-log). It keeps every error with its full message, and some offer a button for what to do next.
 
 ## Capturing
 
@@ -77,7 +77,7 @@ put.gd stopped before sending anything. History keeps a **Didn't start** row tha
 - **The destination refuses that kind of file**, such as anything but an image on [Imgur](destinations-imgur.md).
 - **The disk is nearly full.**
 
-When only some files can't go, the rest still upload.
+When only some files are too big for the destination, put.gd leaves those out and uploads the rest. Any other problem stops the whole batch: fix the selection and try again.
 
 !!! note "In nightly builds for now"
     The **Upload didn't start** notice and **Didn't start** rows arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
