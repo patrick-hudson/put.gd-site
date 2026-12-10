@@ -1,6 +1,6 @@
 # Make an album
 
-Put several pictures, recordings and other files behind one link, in the order you choose, each with an optional caption. It suits a step-by-step guide or a set of screenshots someone should see together. By the end of this page you will have made an album and shared its link.
+Put several pictures, recordings and other files behind one link, in your order, each with an optional caption. It suits a step-by-step guide or a set of screenshots someone should see together.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
@@ -12,7 +12,7 @@ Put several pictures, recordings and other files behind one link, in the order y
 !!! note "In nightly builds for now"
     Albums arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
-The person you send it to opens the link in any browser and sees one page with your title, the items one under another, and their captions. A click on a picture zooms in. There is no put.gd server and no account: the album is one file on your own destination.
+Whoever opens the link sees one page in their browser: your title, then the items one under another with their captions. A click on a picture zooms in. There is no put.gd server and no account: the album is one file on your own destination.
 
 ## Make one
 
@@ -38,7 +38,7 @@ An album you haven't shared yet is kept until you share or discard it, even if y
 
 - Up to 50 items and 64 MB in all. Over that, **Share album** is off and the window says what to remove.
 - The album keeps its own copy of every item, so deleting an item or its upload later doesn't change an album you already shared.
-- put.gd needs a copy of each file on this computer. A History item whose local copy was cleaned up can't go in; the reason is in its tooltip.
+- put.gd needs a copy of each file on this computer. A History item whose local copy was cleaned up can't go in. Its tooltip says why.
 
 A shared album never changes. To change one, choose **Edit as new album**: you get a copy to edit, and sharing it makes a new link.
 

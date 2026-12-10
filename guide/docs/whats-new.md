@@ -1,6 +1,6 @@
 # What's new in 26.1201
 
-This stable release follows 26.1124. It adds encrypted links, splits Settings → Capture into clearer pages, lets you report a false alarm from the private-details check, and brings shorter wording and many fixes. To get it, see [Keeping it updated](updating.md).
+This stable release follows 26.1124. It adds encrypted links, splits **Settings → Capture** into clearer pages, lets you report a false alarm from the private-details check, and brings shorter wording and many fixes. To get it, see [Keeping it updated](updating.md).
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 1368w, /_site/shots/encrypted-light@2x.avif 2736w">
@@ -13,9 +13,9 @@ This stable release follows 26.1124. It adds encrypted links, splits Settings �
 
 An [encrypted link](encrypted-links.md) opens only for people who have the link. put.gd encrypts the file on your computer and uploads it inside a small page that unlocks itself in the browser, so your bucket, its CDN and their logs see only scrambled data.
 
-- Turn it on per destination in its **Encrypted links** card, after one passed **Test upload and link**. The test checks that the destination's links can open the page safely, over https.
+- Turn it on per destination in its **Encrypted links** card once **Test upload and link** has passed. The test checks that the destination's links open the page safely, over https.
 - **On with a passphrase** asks for a passphrase as well, so a forwarded link alone opens nothing.
-- Choose for one upload with **Encrypt** in the editor and the recording review, or **Capture region (encrypted)** in the tray.
+- Encrypt a single upload with **Encrypt** in the editor and the recording review, or **Capture region (encrypted)** in the tray.
 - Your file manager gains **Upload encrypted with put.gd**, shown where your destination can encrypt. See [Upload from your file manager](file-manager.md#encrypted-uploads).
 
 It works on S3, Cloudflare R2, Backblaze B2, WebDAV, SFTP with a link address and custom uploaders. Proton Drive already encrypts end to end, and Nextcloud can't serve the page.
@@ -32,12 +32,12 @@ No setting changes. See [Settings](settings.md).
 
 ## Report a false alarm
 
-When the [private-details check](sensitive-text.md#report-a-false-alarm) flags something harmless, select **Not sensitive**. put.gd saves a false-alarm report on your computer for diagnostics and leaves the choice of what to upload to you.
+When the [private-details check](sensitive-text.md#report-a-false-alarm) flags something harmless, select **Not sensitive**. put.gd saves a false-alarm report on your computer for diagnostics. What to upload stays your choice.
 
 ## Shorter, plainer words
 
 - Tray, status, notification and error messages say what happened in fewer words.
-- Settings descriptions, titles, tooltips and dialogs are shorter, and the recording review reads more plainly.
+- Settings descriptions, titles, tooltips and dialogs are shorter. The recording review reads more plainly.
 - Sizes show as KB and MB everywhere, counted in 1024s.
 - **Add destination** and **Storage service** group the services into Object storage, Cloud drives and File servers.
 - The Proton Drive page shows what it is waiting for, such as **Loading your Proton account and folders…**.
@@ -76,11 +76,11 @@ This stable release follows 26.1105.3906. It adds new places to upload to, a che
 
 Turn on **Check captures for sensitive text before uploading** in **Settings → Text & redaction → Sensitive text**. put.gd then reads each capture before it uploads and looks for card numbers, keys and tokens, email addresses, phone numbers, IP addresses, your username and name, and your own words and patterns. For each kind you choose **Off**, **Warn** or **Redact automatically**.
 
-When it warns, a small panel shows a preview with the covers in place, never the text itself, and four buttons: **Redact and upload**, **Open in editor**, **Upload anyway** and **Cancel**. Kinds set to **Redact automatically** are covered and uploaded without asking. If the check can't finish, put.gd asks instead of uploading. See [Check for private details](sensitive-text.md).
+When it warns, a small panel shows a preview with the covers in place, never the text itself, and four buttons: **Redact and upload**, **Open in editor**, **Upload anyway** and **Cancel**. Kinds set to **Redact automatically** are covered and uploaded without asking. If the check can't finish, put.gd asks before uploading. See [Check for private details](sensitive-text.md).
 
 ### Quick redact covers much more
 
-The editor's [Quick redact](edit.md#quick-redact) now finds passwords in connection strings, commands, forms and diffs, secret settings, webhook addresses, 2FA secrets and QR codes that hold one, keys from many more providers, your username and name, and your own list. It also leaves hashes, dates, version numbers and other look-alikes alone far more often.
+The editor's [Quick redact](edit.md#quick-redact) now finds passwords in connection strings, commands, forms and diffs, secret settings, webhook addresses, 2FA secrets and QR codes that hold one, keys from many more providers, your username and name, and your own list. It leaves hashes, dates, version numbers and other look-alikes alone far more often.
 
 ### Capture style
 
@@ -92,7 +92,7 @@ The editor's [Quick redact](edit.md#quick-redact) now finds passwords in connect
 
 ### Unhinged mode
 
-**Unhinged mode**, under [Settings → Advanced](settings.md#advanced), lets text reading, recording and History previews use more of the processor, so they finish sooner while your other apps may slow down. It is off by default.
+**Unhinged mode**, under [Settings → Advanced](settings.md#advanced), lets text reading, recording and History previews use more of the processor. They finish sooner, and your other apps may slow down. It is off by default.
 
 ### More ways to capture
 
