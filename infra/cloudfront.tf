@@ -69,18 +69,6 @@ resource "aws_cloudfront_distribution" "site" {
     }
   }
 
-  # No origin request policy: no viewer header, cookie or query string reaches the function.
-  ordered_cache_behavior {
-    path_pattern               = "/api/v1/*"
-    target_origin_id           = "version-count"
-    viewer_protocol_policy     = "https-only"
-    allowed_methods            = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
-    cached_methods             = ["GET", "HEAD"]
-    compress                   = true
-    cache_policy_id            = aws_cloudfront_cache_policy.version_count.id
-    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
-  }
-
   ordered_cache_behavior {
     path_pattern               = "/update/*"
     target_origin_id           = "pkg"
@@ -104,6 +92,18 @@ resource "aws_cloudfront_distribution" "site" {
     cached_methods             = ["GET", "HEAD"]
     compress                   = false
     cache_policy_id            = data.aws_cloudfront_cache_policy.caching_optimized.id
+    response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
+  }
+
+  # No origin request policy: no viewer header, cookie or query string reaches the function.
+  ordered_cache_behavior {
+    path_pattern               = "/api/v1/*"
+    target_origin_id           = "version-count"
+    viewer_protocol_policy     = "https-only"
+    allowed_methods            = ["DELETE", "GET", "HEAD", "OPTIONS", "PATCH", "POST", "PUT"]
+    cached_methods             = ["GET", "HEAD"]
+    compress                   = true
+    cache_policy_id            = aws_cloudfront_cache_policy.version_count.id
     response_headers_policy_id = data.aws_cloudfront_response_headers_policy.security_headers.id
   }
 
