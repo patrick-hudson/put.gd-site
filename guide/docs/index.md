@@ -108,7 +108,7 @@ If you'd rather not run the installer, each package comes as a stable release an
 
     === "Arch"
 
-        Use the [one-line installer](#install-with-one-line). It adds put.gd's signed repository, so put.gd updates with the rest of your system when you run `sudo pacman -Syu`.
+        Use the [one-line installer](#install-with-one-line). It adds put.gd's signed repository, so put.gd updates with the rest of your system when you run `sudo pacman -Syu`. On Omarchy, run `omarchy update` instead; see [Keeping it updated](updating.md).
 
     === "AppImage"
 

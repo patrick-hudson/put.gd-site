@@ -40,7 +40,7 @@ If put.gd couldn't finish checking, for example because recognition timed out or
 
 ## Report a false alarm
 
-If the panel flagged something that isn't sensitive, select **Not sensitive** on its "Check the image before uploading" line. put.gd saves a report on this computer and says "Report saved for diagnostics." The panel stays open, and you still choose what happens to the capture. **Not sensitive** is also beside **Quick redact** in the editor.
+If the panel flagged something that isn't sensitive, select **Not sensitive** on its "Check the image before uploading" line. put.gd saves a report on this computer and says "Report saved for diagnostics." The report holds the capture and the text read from it, unredacted, so it can include anything else that was on screen. The panel stays open, and you still choose what happens to the capture. **Not sensitive** is also beside **Quick redact** in the editor.
 
 Two kinds of false alarm come up most:
 

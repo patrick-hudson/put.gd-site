@@ -113,6 +113,8 @@ The reply was lost, so the file may or may not have arrived. History shows **Upl
 1. On a [custom uploader](destinations-custom.md), [Uguu](destinations-uguu.md), [Catbox or Litterbox](destinations-catbox.md) or [Imgur](destinations-imgur.md), look on the host first. put.gd can't check there, so a retry can leave a second copy.
 2. In History, click **Retry upload** on the item. On other destinations, put.gd checks what arrived before it uploads again.
 
+On Dropbox, a file of the same size and content already at that path keeps the item unknown after the retry. Check your Dropbox App folder.
+
 Don't clear temporary files first; the retry needs them.
 
 ### An encrypted upload was refused
@@ -132,7 +134,7 @@ See [Share with encrypted links](encrypted-links.md).
 
 ### Dropbox sign-in, folder or sharing fails
 
-1. **Signed out or access expired:** in **Destinations**, open Dropbox and click **Sign in with Dropbox…** (or **Sign in again…**).
+1. **Signed out or access expired:** in **Destinations**, open Dropbox and click **Sign in with Dropbox…** (or **Sign in again…**). Use the same Dropbox account and App key the upload used.
 2. **Credentials locked:** click **Unlock saved credentials** in **Destinations** or **Settings → Error log**.
 3. **Folder deleted or renamed:** click the refresh button beside **Upload folder**, pick a folder, then upload again. A retry still goes to the old folder.
 
@@ -149,6 +151,8 @@ More on the [Dropbox page](destinations-dropbox.md#common-mistakes).
 1. **Signed out or access expired:** in **Destinations**, open Google Drive and click **Sign in with Google…** (or **Sign in again…**). If it says credentials are locked, click **Unlock saved credentials** first.
 2. **Private upload refused:** the folder is shared with anyone or your organization. Pick an unshared folder, **My Drive (root)**, or **New folder…**.
 3. **No share link:** fix the cause, then click **Finish share link** in History. Nothing uploads again.
+
+Folder deleted in Drive? Pick another folder under **Upload folder** and upload again. A retry still goes to the old folder.
 
 More on the [Google Drive page](destinations-gdrive.md#common-mistakes).
 
@@ -226,7 +230,7 @@ For anything else, make a diagnostics package:
 5. To keep the package on this computer, untick **Also upload to … and copy a link** if it appears, then click **Save package**.
 6. Attach the file to [a new issue](https://github.com/patrick-hudson/put.gd-desktop/issues).
 
-The package never holds credentials, tokens, signed links, file contents, screenshots or clipboard text. The one exception is a [false-alarm report](sensitive-text.md#report-a-false-alarm) you saved: it is a picture of your screen, so look through the preview before you attach the package to a public issue.
+The package never holds credentials, tokens, signed links, file contents, screenshots or clipboard text. The one exception is a [false-alarm report](sensitive-text.md#report-a-false-alarm) you saved: it holds a picture of your screen and the text read from it, unredacted. Look through the preview before you attach the package to a public issue.
 
 ## Advanced
 

@@ -46,7 +46,7 @@ A choice in [**Settings → Save & share → Sharing**](settings.md#save-share),
 - **Deleting.** **Delete from destination…** in [History](history.md) leaves the file alone if it changed in Dropbox since the upload. Deleted files stay in Dropbox's **Deleted files** for your plan's recovery time.
 - **Encrypted links and albums** aren't available: Dropbox links open Dropbox's own viewer.
 - **File sizes.** Up to 350 GiB per file.
-- **The test** uploads a small file and removes it. With **Create a share link**, it also checks the link opens without signing in, then removes the link. If it can't confirm the clean-up, look in `/Apps/put.gd` for a leftover `putgd-test-…` file.
+- **The test** uploads a small file and removes it. With **Create a share link**, it also checks the link opens without signing in, then removes the link. If it can't confirm the clean-up, look in your App folder (`/Apps/put.gd`, or your own app's folder) for a leftover `putgd-test-…` file.
 
 ## Advanced: use your own App key
 
@@ -82,4 +82,4 @@ Official packages have this built in. You only need your own App key on a source
     - If another saved Dropbox destination uses the same Dropbox account, **Sign out** leaves Dropbox access on so that one keeps working. If Dropbox can't be reached, put.gd still signs out locally. To remove access yourself, use **Settings → Connected apps** in your Dropbox account.
     - A retried or deleted upload must use the same Dropbox account and App key it was uploaded with.
     - Re-adding a removed destination for the same account, App folder path and App key brings back deleting and link actions in History.
-    - If an interrupted upload left a file of the same size and content at that path, put.gd keeps it as **Upload status unknown** rather than assume it is its own. Check `/Apps/put.gd`.
+    - If an interrupted upload left a file of the same size and content at that path, put.gd keeps it as **Upload status unknown** rather than assume it is its own. Check your app's folder.

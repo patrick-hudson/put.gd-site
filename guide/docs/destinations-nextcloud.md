@@ -70,8 +70,8 @@ With **Link address** empty, put.gd copies the WebDAV address of the file, which
 
 ## Good to know
 
-- **Names.** put.gd never uploads over a file that exists. Under **Settings → Save & share → File names**, choose **Add a unique suffix** or **Skip duplicate names**.
-- **Deleting.** **Delete from destination…** in [History](history.md) leaves a file alone if it changed on the server since the upload. Nextcloud moves deleted files to its trash bin when the Deleted files app is on.
+- **Names.** put.gd asks the server never to upload over a file that exists. Some WebDAV servers ignore this; see the note below. Under **Settings → Save & share → File names**, choose **Add a unique suffix** or **Skip duplicate names**.
+- **Deleting.** **Delete from destination…** in [History](history.md) leaves a file alone if it changed on the server since the upload, unless your WebDAV server ignores that check (see below). Nextcloud moves deleted files to its trash bin when the Deleted files app is on.
 - **Encrypted links.** Not on Nextcloud, whose share pages download web pages instead of opening them. On WebDAV, they work when your server opens `.html` files as web pages over HTTPS. See [encrypted links](encrypted-links.md).
 - **Saved passwords.** See [unlocking saved credentials](destinations-s3.md#unlocking-saved-credentials).
 

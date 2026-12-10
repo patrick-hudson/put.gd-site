@@ -13,7 +13,7 @@ Upload to your own Amazon S3 bucket, or another S3-compatible service, and get a
     - You need an [Amazon Web Services (AWS)](https://aws.amazon.com/) account. S3 bills for storage and bandwidth; light screenshot use costs a few cents a month.
     - For a custom domain such as `https://i.example.com`, plan to put **Amazon CloudFront** in front of the bucket. S3 alone doesn't serve HTTPS on your own domain, and put.gd needs `https://`.
     - On Cloudflare R2, Backblaze B2 or Google Cloud Storage, use their own destinations: [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md) (nightly).
-    - On MinIO, Wasabi or another S3-compatible service, skip the AWS steps and see [S3-compatible services](#s3-compatible-services).
+    - On MinIO, Wasabi or another S3-compatible service, skip the AWS steps: follow [S3-compatible services](#s3-compatible-services), then [Step 4: Configure put.gd](#step-4-configure-putgd).
 
 ## Step 1: Create an S3 bucket
 

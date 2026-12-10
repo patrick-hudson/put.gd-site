@@ -38,7 +38,7 @@ If you already sign in to the server with a key from your agent or `~/.ssh/confi
     chmod 600 ~/.ssh/id_putgd
     ```
 
-4. Sign in once from a terminal to check it works: `ssh -i ~/.ssh/id_putgd alice@files.example.com`.
+4. Sign in once from a terminal to check it works: `ssh -i ~/.ssh/id_putgd alice@files.example.com`. Add `-p 2222` if the server uses another port.
 
 A key with a passphrase needs unlocking. Either add it to your SSH agent with `ssh-add ~/.ssh/id_putgd`, or type the passphrase into put.gd in Step 3.
 

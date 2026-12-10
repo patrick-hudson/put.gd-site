@@ -55,7 +55,7 @@ A delay gives you time to open a menu, hover over a button or hold a key before 
 
 1. Open **Capture delay** at the bottom of the put.gd window, in the tray menu, or in **Settings → Capture**. All three show the same choice.
 2. Choose **3 seconds**, **5 seconds** or **10 seconds**.
-3. Start a region, window, monitor or desktop capture, **Repeat last region**, **Capture region & edit**, **Copy text from region** or **Copy image from region**.
+3. Start a region, window, monitor or desktop capture, **Repeat last region**, **Capture region & edit**, **Copy text from region** or **Copy image from region** (nightly).
 
 A small pill at the top of the screen counts down. It never appears in the picture. Click it to cancel. The delay stays until you set it back to **None**.
 
