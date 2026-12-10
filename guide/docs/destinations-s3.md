@@ -13,6 +13,7 @@ Upload to your own Amazon S3 bucket, or another S3-compatible service, and get a
     - You need an [Amazon Web Services (AWS)](https://aws.amazon.com/) account. S3 bills for storage and bandwidth; light screenshot use costs a few cents a month.
     - For a custom domain such as `https://i.example.com`, plan to put **Amazon CloudFront** in front of the bucket. S3 alone doesn't serve HTTPS on your own domain, and put.gd needs `https://`.
     - On Cloudflare R2, Backblaze B2 or Google Cloud Storage, use their own destinations: [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md) (nightly).
+    - On MinIO, Wasabi or another S3-compatible service, skip the AWS steps and see [S3-compatible services](#s3-compatible-services).
 
 ## Step 1: Create an S3 bucket
 
@@ -189,7 +190,7 @@ put.gd reads saved keys once when it starts. If your keyring is locked, your des
 
 If the keys aren't loaded, click **Unlock saved credentials** on the destination. Uploads and hotkeys never unlock the keyring themselves.
 
-**Current key** shows only the first four characters of a saved access key ID. The eye button in **Secret access key** shows or hides the key you typed.
+**Current key** shows only the first four characters of a saved access key ID. The eye button in **Secret access key** shows the key you typed, or the saved key once it's unlocked. Hiding it clears a saved key from the form.
 
 ## S3-compatible services
 
