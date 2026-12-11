@@ -121,14 +121,14 @@ resource "aws_cloudfront_origin_access_control" "version_count" {
   signing_protocol                  = "sigv4"
 }
 
-# GET (the page's totals) cached five minutes; POST is never cached. No header, cookie or query
+# GET (the page's totals) cached 15 minutes; POST is never cached. No header, cookie or query
 # string is in the key, and with no origin request policy none is forwarded either.
 resource "aws_cloudfront_cache_policy" "version_count" {
   name        = "putgd-version-count"
-  comment     = "Version count totals: 5 minutes, nothing from the viewer"
+  comment     = "Version count totals: 15 minutes, nothing from the viewer"
   min_ttl     = 0
-  default_ttl = 300
-  max_ttl     = 300
+  default_ttl = 900
+  max_ttl     = 900
 
   parameters_in_cache_key_and_forwarded_to_origin {
     enable_accept_encoding_gzip   = false

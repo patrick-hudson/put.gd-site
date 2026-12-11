@@ -452,6 +452,14 @@ code { font: 400 0.88em/1 var(--mono); }
 .versions-body h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
 .versions-body h3 { margin-top: 0; font-size: 15px; }
 .versions-when { font-weight: 400; color: var(--text-muted); }
+.versions-progress {
+  display: inline-flex; align-items: center; padding: 1px 7px;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+  color: var(--text-muted); font-size: 12px; line-height: 18px; font-weight: 400;
+  vertical-align: 1px; white-space: nowrap;
+}
+.versions-body h2 .versions-progress { margin-left: 4px; }
+.versions-progress[hidden] { display: none; }
 .versions-state, .versions-note, .versions-counted p { margin-top: 12px; max-width: 72ch; color: var(--text-secondary); }
 .versions-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
 .versions-stats > div { padding: 16px 20px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }

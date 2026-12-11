@@ -39,15 +39,15 @@
 <section class="hero wrap" aria-labelledby="versions-title">
   <h1 id="versions-title">Versions</h1>
   <p class="lede">How many put.gd installs checked in, by version. Small numbers: put.gd is new.</p>
-  <p class="status"><span>Completed UTC days, weeks and months only · refreshed every 5 minutes</span></p>
+  <p class="status"><span>Includes today (UTC), this week and this month in progress · refreshed every 15 minutes</span></p>
 </section>
 
 <div class="wrap versions-body">
   <p class="versions-state" data-state>Loading the counts…</p>
   <noscript><p class="versions-state">This page reads the counts with JavaScript. The raw totals are at <a href="/api/v1/version-count">/api/v1/version-count</a>.</p></noscript>
 
-  <section aria-labelledby="yesterday-heading" data-section hidden>
-    <h2 id="yesterday-heading">Yesterday <span class="versions-when" data-yesterday></span></h2>
+  <section aria-labelledby="today-heading" data-section hidden>
+    <h2 id="today-heading"><span data-today-label>Today</span> <span class="versions-when" data-today></span> <span class="versions-progress" data-today-progress hidden>in progress</span></h2>
     <dl class="versions-stats">
       <div><dt>Installs that checked in</dt><dd data-stat="active">0</dd></div>
       <div><dt>Updated since their last count</dt><dd data-stat="updated">0</dd></div>
@@ -72,17 +72,17 @@
     <table class="versions-table versions-periods">
       <thead><tr><th scope="col"></th><th scope="col">Stable</th><th scope="col">Nightly</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Installs in the last full week, <span data-week></span></th><td data-period="week-stable">0</td><td data-period="week-nightly">0</td></tr>
-        <tr><th scope="row">Installs in the last full month, <span data-month></span></th><td data-period="month-stable">0</td><td data-period="month-nightly">0</td></tr>
-        <tr><th scope="row">… of them also counted the month before</th><td data-period="kept-stable">0</td><td data-period="kept-nightly">0</td></tr>
-        <tr><th scope="row">… of them new that month</th><td data-period="new-stable">0</td><td data-period="new-nightly">0</td></tr>
+        <tr><th scope="row"><span data-week-label>Installs this week</span>, <span data-week></span> <span class="versions-progress" data-week-progress hidden>in progress</span></th><td data-period="week-stable">0</td><td data-period="week-nightly">0</td></tr>
+        <tr><th scope="row"><span data-month-label>Installs this month</span>, <span data-month></span> <span class="versions-progress" data-month-progress hidden>in progress</span></th><td data-period="month-stable">0</td><td data-period="month-nightly">0</td></tr>
+        <tr><th scope="row" data-kept-label>… of them also counted last month</th><td data-period="kept-stable">0</td><td data-period="kept-nightly">0</td></tr>
+        <tr><th scope="row" data-new-label>… of them new this month</th><td data-period="new-stable">0</td><td data-period="new-nightly">0</td></tr>
       </tbody>
     </table>
   </section>
 
   <section aria-labelledby="days-heading" data-section hidden>
-    <h2 id="days-heading">Last 7 days</h2>
-    <p class="versions-note">Installs that checked in each day. An install counts once a day, so these add up to install-days, not people.</p>
+    <h2 id="days-heading">Recent days</h2>
+    <p class="versions-note">Installs that checked in each UTC day. An install counts once a day, so these add up to install-days, not people.</p>
     <table class="versions-table versions-days" data-days>
       <thead><tr><th scope="col">Day (UTC)</th><th scope="col">Stable</th><th scope="col">Nightly</th><th scope="col"><span class="visually-hidden">Bar</span></th></tr></thead>
       <tbody></tbody>
