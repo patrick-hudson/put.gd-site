@@ -2,7 +2,8 @@
 
 POST /api/v1/version-count with exactly
   {"version": "26.1209.8533-nightly", "week": bool, "month": bool, "new": bool, "updated": bool, "kept": bool}
-adds one to separate counters; GET returns the completed days, weeks and months for the page.
+adds one to separate counters; GET returns the current in-progress and recent completed days,
+weeks and months for the page.
 
 Privacy rules this file keeps, which tools/test_version_count.py checks:
 - It reads the method and the body of the request and nothing else: no headers, no source
@@ -152,27 +153,35 @@ def count(body, now):
 
 def rows(pk):
     answer = table().query(KeyConditionExpression='pk = :pk', ExpressionAttributeValues={':pk': pk})
-    return {item['sk']: {name: int(item[name]) for name in ('active', 'new', 'updated', 'kept') if name in item}
-            for item in answer.get('Items', [])}
+    result = {}
+    for item in answer.get('Items', []):
+        counters = {name: int(item[name]) for name in ('active', 'new', 'updated', 'kept')
+                    if name in item and int(item[name]) > 0}
+        if counters:
+            result[item['sk']] = counters
+    return result
 
 
 def summary(now, fetch=None):
-    """Completed periods only: never today, this week or this month, so no count shows when a ping happened."""
+    """Current in-progress UTC day, ISO week and month alongside recent completed periods."""
     today = datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date()
-    days = [today - datetime.timedelta(days=n) for n in range(1, 8)]
+    days = [today - datetime.timedelta(days=n) for n in range(0, 8)]
     this_week = today - datetime.timedelta(days=today.weekday())
-    weeks = [this_week - datetime.timedelta(weeks=n) for n in (1, 2)]
+    weeks = [this_week - datetime.timedelta(weeks=n) for n in (0, 1, 2)]
     first = today.replace(day=1)
-    months = []
+    months = [first]
     for _ in range(3):
         first = (first - datetime.timedelta(days=1)).replace(day=1)
         months.append(first)
     return {
         'generatedAt': datetime.datetime.fromtimestamp(now, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
         'latest': {channel: latest(channel, now, fetch) for channel in ('stable', 'nightly')},
-        'days': [{'day': day.isoformat(), 'versions': rows(f'D#{day.isoformat()}')} for day in days],
-        'weeks': [{'week': iso_week(week), 'channels': rows(f'W#{iso_week(week)}')} for week in weeks],
-        'months': [{'month': month.strftime('%Y-%m'), 'channels': rows(f'M#{month.strftime("%Y-%m")}')} for month in months],
+        'days': [{'day': day.isoformat(), 'inProgress': i == 0, 'versions': rows(f'D#{day.isoformat()}')}
+                 for i, day in enumerate(days)],
+        'weeks': [{'week': iso_week(week), 'inProgress': i == 0, 'channels': rows(f'W#{iso_week(week)}')}
+                  for i, week in enumerate(weeks)],
+        'months': [{'month': month.strftime('%Y-%m'), 'inProgress': i == 0, 'channels': rows(f'M#{month.strftime("%Y-%m")}')}
+                   for i, month in enumerate(months)],
     }
 
 
@@ -189,7 +198,7 @@ def handler(event, context, fetch=None):
         method = event['requestContext']['http']['method']
         now = time.time()
         if method == 'GET':
-            return reply(200, summary(now, fetch), 'public, max-age=300')
+            return reply(200, summary(now, fetch), 'public, max-age=900')
         if method != 'POST':
             return reply(405)
         raw = event.get('body') or ''

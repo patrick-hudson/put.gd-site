@@ -11,6 +11,7 @@ import importlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 import types
 import unittest
@@ -136,17 +137,53 @@ class Counting(unittest.TestCase):
         self.assertEqual({key: item['active'] for key, item in self.table.items.items()},
                          {('D#2026-12-10', '26.1209.8533-nightly'): 1, ('W#2026-W50', 'nightly'): 1, ('M#2026-12', 'nightly'): 1})
 
-    def test_summary_shows_completed_periods_only(self):
+    def test_summary_includes_in_progress_periods(self):
         self.send(ping(week=True, month=True, new=True))
         answer = version_count.handler({'requestContext': {'http': {'method': 'GET'}}}, None, FEED.__getitem__)
         summary = json.loads(answer['body'])
-        self.assertEqual(answer['headers']['cache-control'], 'public, max-age=300')
-        self.assertEqual(summary['days'][0]['day'], '2026-12-09')
-        self.assertNotIn('2026-12-10', [day['day'] for day in summary['days']])
-        self.assertTrue(all(not day['versions'] for day in summary['days']))
-        self.assertEqual([week['week'] for week in summary['weeks']], ['2026-W49', '2026-W48'])
-        self.assertEqual([month['month'] for month in summary['months']], ['2026-11', '2026-10', '2026-09'])
+        self.assertEqual(answer['headers']['cache-control'], 'public, max-age=900')
+        self.assertEqual([day['day'] for day in summary['days']],
+                         ['2026-12-10', '2026-12-09', '2026-12-08', '2026-12-07',
+                          '2026-12-06', '2026-12-05', '2026-12-04', '2026-12-03'])
+        self.assertTrue(summary['days'][0]['inProgress'])
+        self.assertTrue(all(day['inProgress'] is False for day in summary['days'][1:]))
+        self.assertEqual(summary['days'][0]['versions'], {'26.1209.8533-nightly': {'active': 1, 'new': 1}})
+        self.assertTrue(all(not day['versions'] for day in summary['days'][1:]))
+        self.assertEqual([week['week'] for week in summary['weeks']], ['2026-W50', '2026-W49', '2026-W48'])
+        self.assertEqual([week['inProgress'] for week in summary['weeks']], [True, False, False])
+        self.assertEqual(summary['weeks'][0]['channels'], {'nightly': {'active': 1, 'new': 1}})
+        self.assertEqual([month['month'] for month in summary['months']], ['2026-12', '2026-11', '2026-10', '2026-09'])
+        self.assertEqual([month['inProgress'] for month in summary['months']], [True, False, False, False])
+        self.assertEqual(summary['months'][0]['channels'], {'nightly': {'active': 1, 'new': 1}})
         self.assertEqual(summary['latest'], {'stable': '26.1201.7501', 'nightly': '26.1209.8533-nightly'})
+
+    def test_rows_filters_zero_and_nonpositive_counts(self):
+        self.table.items[('D#2026-12-10', '26.1209.8533-nightly')] = {
+            'pk': 'D#2026-12-10', 'sk': '26.1209.8533-nightly', 'active': 0,
+        }
+        self.table.items[('D#2026-12-10', '26.1201.7501')] = {
+            'pk': 'D#2026-12-10', 'sk': '26.1201.7501', 'active': 2, 'new': 0, 'updated': -1,
+        }
+        self.table.items[('W#2026-W50', 'nightly')] = {
+            'pk': 'W#2026-W50', 'sk': 'nightly', 'active': 0, 'new': 0,
+        }
+        self.table.items[('M#2026-12', 'stable')] = {
+            'pk': 'M#2026-12', 'sk': 'stable', 'active': -1,
+        }
+        summary = version_count.summary(NOW, FEED.__getitem__)
+        self.assertEqual(summary['days'][0]['versions'], {'26.1201.7501': {'active': 2}})
+        self.assertEqual(summary['weeks'][0]['channels'], {})
+        self.assertEqual(summary['months'][0]['channels'], {})
+
+    def test_post_reply_is_never_cached(self):
+        answer = version_count.handler(ping(), None, FEED.__getitem__)
+        self.assertEqual(answer['statusCode'], 204)
+        self.assertEqual(answer['headers']['cache-control'], 'no-store')
+
+    def test_versions_page_script(self):
+        run = subprocess.run(['node', '--test', str(ROOT / 'tools' / 'versions.test.js')],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
 
 
 FORBIDDEN = {
@@ -265,6 +302,13 @@ class NoIpAnywhere(unittest.TestCase):
         self.assertEqual(role_problems(self.infra), [])
         self.assertEqual(forwarding_problems(self.infra), [])
         self.assertEqual(handler_problems(self.source), [])
+
+    def test_cache_policy_is_15_minutes(self):
+        policy = next(body for text in self.infra.values() for kind, label, body in resources(text)
+                      if (kind, label) == ('aws_cloudfront_cache_policy', 'version_count'))
+        self.assertRegex(policy, r'\bmin_ttl\s*=\s*0\b')
+        self.assertRegex(policy, r'\bdefault_ttl\s*=\s*900\b')
+        self.assertRegex(policy, r'\bmax_ttl\s*=\s*900\b')
 
     def changed(self, name, text):
         return {**self.infra, name: code(text)}
