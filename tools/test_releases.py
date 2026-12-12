@@ -102,15 +102,22 @@ class FeedTest(unittest.TestCase):
             entry = feeds[channel]["release"]
             self.assertEqual(entry["assets"], original[channel]["release"]["assets"])
             self.assertEqual(entry["notesUrl"], site[channel]["html_url"])
-            self.assertTrue(entry["notesUrl"].startswith("https://github.com/putgd/"))
-            self.assertTrue(site[channel]["assets"][".AppImage"]["url"].startswith("https://github.com/putgd/"))
+            repo = "https://github.com/putgd/put.gd-desktop/releases"
+            self.assertEqual(entry["notesUrl"], f"{repo}/tag/{entry['tag']}")
+            prefix = f"{repo}/download/{entry['tag']}/"
+            for asset in site[channel]["assets"].values():
+                self.assertEqual(asset["url"], prefix + asset["name"])
+            self.assertEqual(site[channel]["checksums"], prefix + "SHA256SUMS")
 
     def test_transfer_does_not_rewrite_a_mismatched_asset(self):
         item = release("v26.1212.8641-nightly", "2026-12-12T03:00:00Z")
         image = next(a for a in item["assets"] if a["name"].endswith(".AppImage"))
-        image["browser_download_url"] = f"https://github.com/putgd/put.gd-desktop/releases/download/other/{image['name']}"
-        _, feeds = self.build([item])
-        self.assertEqual(feeds["nightly"]["release"]["assets"]["appimage"]["url"], image["browser_download_url"])
+        url = image["browser_download_url"].replace("/patrick-hudson/", "/putgd/")
+        for other in (url.replace(item["tag_name"], "other", 1), url.replace("/putgd/", "/putgd-other/"),
+                      url + ".other", url + "?query", url + "#fragment"):
+            image["browser_download_url"] = other
+            _, feeds = self.build([item])
+            self.assertEqual(feeds["nightly"]["release"]["assets"]["appimage"]["url"], other)
 
     def test_stable_is_null_without_a_stable_release(self):
         _, feeds = self.build(TODAY)

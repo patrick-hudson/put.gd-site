@@ -9,7 +9,8 @@ releases.json lists each channel's package assets by the key the page uses in da
 (ubuntu24.04, ubuntu26.04, debian13, fedora44, fedora45, archlinux, .AppImage) with the direct download URL and
 size, so the page never has to ask the GitHub API itself. It is internal to the site.
 
-The update feeds (public/update/v1/<channel>.json) are the versioned contract the app reads,
+The site checks but never deploys these feeds. The desktop package signer publishes /update/v1/.
+The local feeds (public/update/v1/<channel>.json) mirror the versioned contract the app reads,
 defined in put.gd-desktop issue #293 ("Update feed (contract v1)"). "release" is null while a
 channel has none; "sha256" comes from the release's SHA256SUMS and is omitted when that can't be
 read; the AppImage carries "zsync" only once the release ships an .AppImage.zsync.
