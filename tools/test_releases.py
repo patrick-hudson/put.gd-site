@@ -92,6 +92,33 @@ class FeedTest(unittest.TestCase):
             releases.check_feed(doc)
         return data, feeds
 
+    def test_transfer_preserves_v1_asset_urls_but_keeps_site_and_notes_canonical(self):
+        listing = [release("v26.1212.8641-nightly", "2026-12-12T03:00:00Z"),
+                   release("v26.1201.7501", "2026-12-01T03:00:00Z", prerelease=False)]
+        _, original = self.build(listing)
+        moved = json.loads(json.dumps(listing).replace("github.com/patrick-hudson/", "github.com/putgd/"))
+        site, feeds = self.build(moved)
+        for channel in ("stable", "nightly"):
+            entry = feeds[channel]["release"]
+            self.assertEqual(entry["assets"], original[channel]["release"]["assets"])
+            self.assertEqual(entry["notesUrl"], site[channel]["html_url"])
+            repo = "https://github.com/putgd/put.gd-desktop/releases"
+            self.assertEqual(entry["notesUrl"], f"{repo}/tag/{entry['tag']}")
+            prefix = f"{repo}/download/{entry['tag']}/"
+            for asset in site[channel]["assets"].values():
+                self.assertEqual(asset["url"], prefix + asset["name"])
+            self.assertEqual(site[channel]["checksums"], prefix + "SHA256SUMS")
+
+    def test_transfer_does_not_rewrite_a_mismatched_asset(self):
+        item = release("v26.1212.8641-nightly", "2026-12-12T03:00:00Z")
+        image = next(a for a in item["assets"] if a["name"].endswith(".AppImage"))
+        url = image["browser_download_url"].replace("/patrick-hudson/", "/putgd/")
+        for other in (url.replace(item["tag_name"], "other", 1), url.replace("/putgd/", "/putgd-other/"),
+                      url + ".other", url + "?query", url + "#fragment"):
+            image["browser_download_url"] = other
+            _, feeds = self.build([item])
+            self.assertEqual(feeds["nightly"]["release"]["assets"]["appimage"]["url"], other)
+
     def test_stable_is_null_without_a_stable_release(self):
         _, feeds = self.build(TODAY)
         self.assertEqual(feeds["stable"], {"schema": 1, "channel": "stable", "generatedAt": "2026-10-20T18:32:24Z", "release": None})
