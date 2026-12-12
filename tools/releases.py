@@ -26,6 +26,9 @@ import sys
 import urllib.request
 
 REPO = "patrick-hudson/put.gd-desktop"
+# v1 clients compare this path literally before following GitHub redirects.
+V1_DOWNLOADS = "https://github.com/patrick-hudson/put.gd-desktop/releases/download"
+ORG_DOWNLOADS = "https://github.com/putgd/put.gd-desktop/releases/download"
 KEYS = ["ubuntu24.04", "ubuntu26.04", "debian13", "fedora44", "fedora45", "archlinux", ".AppImage"]
 PACKAGE = re.compile(r"\.(deb|rpm|pkg\.tar\.zst|AppImage)$")
 STABLE = re.compile(r"v[0-9]{2}\.[0-9]{3,4}\.[0-9]+")
@@ -130,6 +133,11 @@ def feed(name, ch, sums, generated_at):
             if not asset:
                 continue
             entry = {"name": asset["name"], "url": asset["url"], "size": asset["size"]}
+            # Leave the website listing and notes canonical. Only translate
+            # the exact GitHub URL for this release and file, never a foreign URL.
+            path = f"{ch['tag']}/{asset['name']}"
+            if entry["url"] == f"{ORG_DOWNLOADS}/{path}":
+                entry["url"] = f"{V1_DOWNLOADS}/{path}"
             if asset["name"] in sums:
                 entry["sha256"] = sums[asset["name"]]
             if feed_key == "appimage" and ch.get("zsync"):

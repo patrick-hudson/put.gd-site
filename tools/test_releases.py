@@ -92,6 +92,26 @@ class FeedTest(unittest.TestCase):
             releases.check_feed(doc)
         return data, feeds
 
+    def test_transfer_preserves_v1_asset_urls_but_keeps_site_and_notes_canonical(self):
+        listing = [release("v26.1212.8641-nightly", "2026-12-12T03:00:00Z"),
+                   release("v26.1201.7501", "2026-12-01T03:00:00Z", prerelease=False)]
+        _, original = self.build(listing)
+        moved = json.loads(json.dumps(listing).replace("github.com/patrick-hudson/", "github.com/putgd/"))
+        site, feeds = self.build(moved)
+        for channel in ("stable", "nightly"):
+            entry = feeds[channel]["release"]
+            self.assertEqual(entry["assets"], original[channel]["release"]["assets"])
+            self.assertEqual(entry["notesUrl"], site[channel]["html_url"])
+            self.assertTrue(entry["notesUrl"].startswith("https://github.com/putgd/"))
+            self.assertTrue(site[channel]["assets"][".AppImage"]["url"].startswith("https://github.com/putgd/"))
+
+    def test_transfer_does_not_rewrite_a_mismatched_asset(self):
+        item = release("v26.1212.8641-nightly", "2026-12-12T03:00:00Z")
+        image = next(a for a in item["assets"] if a["name"].endswith(".AppImage"))
+        image["browser_download_url"] = f"https://github.com/putgd/put.gd-desktop/releases/download/other/{image['name']}"
+        _, feeds = self.build([item])
+        self.assertEqual(feeds["nightly"]["release"]["assets"]["appimage"]["url"], image["browser_download_url"])
+
     def test_stable_is_null_without_a_stable_release(self):
         _, feeds = self.build(TODAY)
         self.assertEqual(feeds["stable"], {"schema": 1, "channel": "stable", "generatedAt": "2026-10-20T18:32:24Z", "release": None})
