@@ -27,7 +27,7 @@
        {"kind": "step", "at": [0.33, 0.358], "number": 1, "size": 110, "color": "#FF5A36"},
        {"kind": "step", "at": [0.33, 0.447], "number": 2, "size": 110, "color": "#FF5A36"}
      ]},
-    {"id": "record", "kind": "record", "media": "sintel", "clip": {"start": 6, "seconds": 33},
+    {"id": "record", "kind": "record", "media": "sintel", "clip": {"start": 20, "seconds": 20},
      "area": [0.12, 0.14, 0.76, 0.72], "seconds": 6, "trim": [0.8, 5.2], "playheads": [1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], "bar": "record-bar"},
     {"id": "upload", "kind": "file-upload", "media": "blue-marble", "filename": "blue-marble.jpg"},
     {"id": "album", "kind": "album", "images": ["blue-marble", "earthrise", "saturn"], "title": "Earth from far away",

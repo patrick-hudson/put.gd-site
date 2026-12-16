@@ -3,10 +3,15 @@
 The current pictures show the Fedora 44 RPM from the v26.1216.8709 draft
 (commit `add9e4bf13bf939bb4ac9e459903829c4d44a755`, SHA-256
 `afad9b0a050935339e86efdbd39c3dbe99a70f1efb68a044368bcaf474ff692c`).
-We ran the story in a fresh Fedora 44 QEMU guest on GNOME 50.0 Wayland at
+We ran the story in fresh Fedora 44 QEMU guests on GNOME 50.0 Wayland at
 3840 × 2160 and 200% scale. A lab controller verified the installed build and
-drove the guest through SSH and its live display on the wall. The builder cropped
+drove each guest through SSH and its live display on the wall. The builder cropped
 and encoded the frames with the same tools used for physical captures.
+
+The recording bar and review show a 33-second source clip starting six seconds
+into the trailer. For History, we used the 20-second excerpt in `shots.json`
+so the recording thumbnail shows a scene. Check the thumbnail in Gallery
+before keeping the History pictures. Playback timing can vary between runs.
 
 ## Physical capture
 

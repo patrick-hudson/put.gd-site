@@ -524,20 +524,28 @@ class Story:
             time.sleep(1.0)
         else:
             raise StoryError('no sensitive text panel within 120 s')
-        self.log(f'  found {json.dumps(sensitive.get("found"))}')
-        time.sleep(2.0)
-        self.park()
-        self.anchors[step['id']] = {'window': self.locate()}
-        self.backdrop(self.themes[theme]["backdrop"].lstrip("#"))
-        self.park()
-        self.keep(step['id'], theme)
-        self.cli('operation.decide', {'id': op, 'choice': 'cancel', 'prompt': sensitive['prompt']})
-        deadline = time.monotonic() + 60
-        while time.monotonic() < deadline:
-            result = self.cli('operation.inspect', {'id': op})
-            if (result.get('state') or (result.get('operation') or {}).get('state')) in DONE_STATES:
-                break
-            time.sleep(1.0)
+        try:
+            self.log(f'  found {json.dumps(sensitive.get("found"))}')
+            time.sleep(2.0)
+            self.park()
+            box = self.locate()
+            if theme == 'dark':
+                self.anchors[step['id']] = {'window': box}
+            elif box != self.anchors[step['id']]['window']:
+                raise StoryError('sensitive text panel moved between themes')
+            self.backdrop(self.themes[theme]['backdrop'].lstrip('#'))
+            self.park()
+            self.keep(step['id'], theme)
+        finally:
+            self.cli('operation.decide', {'id': op, 'choice': 'cancel', 'prompt': sensitive['prompt']})
+            deadline = time.monotonic() + 60
+            while time.monotonic() < deadline:
+                result = self.cli('operation.inspect', {'id': op})
+                if (result.get('state') or (result.get('operation') or {}).get('state')) in DONE_STATES:
+                    break
+                time.sleep(1.0)
+            else:
+                raise StoryError('sensitive text panel did not close within 60 s')
 
     def main_window(self, view, size):
         self.cli('ui.show', {'view': view})
