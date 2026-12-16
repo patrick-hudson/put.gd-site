@@ -1,8 +1,8 @@
 # Site screenshots
 
-The current pictures show the Fedora 44 RPM from the v26.1216.8695 draft
-(commit `4b52f63cfe292fddf61b2432b153063eed6de9e9`, SHA-256
-`d030bf7cc83e740d36b106ca4c99561c4fdce61fc8b398ef046ea37b1f089eb3`).
+The current pictures show the Fedora 44 RPM from the v26.1216.8709 draft
+(commit `add9e4bf13bf939bb4ac9e459903829c4d44a755`, SHA-256
+`afad9b0a050935339e86efdbd39c3dbe99a70f1efb68a044368bcaf474ff692c`).
 We ran the story in a fresh Fedora 44 QEMU guest on GNOME 50.0 Wayland at
 3840 × 2160 and 200% scale. A lab controller verified the installed build and
 drove the guest through SSH and its live display on the wall. The builder cropped
@@ -16,7 +16,7 @@ transactions and arrange lab access with the coordinator first.
 
 ```sh
 python3 tools/shots/capture.py                      # f44, latest nightly
-python3 tools/shots/capture.py --host f44 --release v26.1216.8695
+python3 tools/shots/capture.py --host f44 --release v26.1216.8709
 ```
 
 Rerun it whenever the app's UI changes, then run `python3 tools/guide_pictures.py`

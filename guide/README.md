@@ -32,7 +32,7 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 - **Truth.** Check labels, shortcuts and defaults against the desktop tag recorded in
   `public/_site/shots/shots.json`. Check any later changes against the desktop's
   `nightly` branch before documenting them.
-- **Stable and nightly.** These pictures and instructions describe 26.1216.8695.
+- **Stable and nightly.** These pictures and instructions describe 26.1216.8709.
   Identify any features available only in nightly builds on their own pages.
 - **The app's internal design codename must never appear.** It is the word in the `SITE_CODENAME_GUARD`
   repository variable; the deploy refuses any file that names it, this folder included.
@@ -43,7 +43,7 @@ in the present tense, with plain words. Every page answers "how do I ..." and sh
 
 ## Pictures
 
-Every page starts with a picture when one fits. All pictures are real windows from the 26.1216.8695
+Every page starts with a picture when one fits. All pictures are real windows from the 26.1216.8709
 release draft, captured with `tools/shots/` in a Fedora 44 GNOME 50 Wayland guest and published under
 `/_site/shots/` in dark and light. Paste the block as is; change only the `alt` if a more specific
 description fits the page. They follow the reader's colour scheme. There are no pictures of KDE
@@ -142,14 +142,14 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**record** — Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing shown below.
+**record** — Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing controls above the timeline.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-light.avif 1488w, /_site/shots/record-light@2x.avif 2976w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.avif 1488w, /_site/shots/record-dark@2x.avif 2976w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-light.webp 1488w, /_site/shots/record-light@2x.webp 2976w">
-  <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing shown below.">
+  <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing controls above the timeline.">
 </picture>
 ```
 
@@ -347,14 +347,14 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 </picture>
 ```
 
-**about** — About put.gd shows version 26.1216.8695, a collapsed Build details section and the website link.
+**about** — About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.
 
 ```html
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.avif 528w, /_site/shots/about-light@2x.avif 1056w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.avif 528w, /_site/shots/about-dark@2x.avif 1056w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.webp 528w, /_site/shots/about-light@2x.webp 1056w">
-  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 26.1216.8695, a collapsed Build details section and the website link.">
+  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.">
 </picture>
 ```
 
@@ -362,10 +362,10 @@ needs no hand edit. `tools/test_userguide.py` fails while a block is out of date
 
 ```html
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 761w, /_site/shots/album-dark@2x.avif 1522w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 761w, /_site/shots/album-light@2x.webp 1522w">
-  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 761w, /_site/shots/album-dark@2x.webp 1522w" width="761" height="535" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 808w, /_site/shots/album-light@2x.avif 1616w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 808w, /_site/shots/album-dark@2x.avif 1616w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 808w, /_site/shots/album-light@2x.webp 1616w">
+  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 808w, /_site/shots/album-dark@2x.webp 1616w" width="808" height="688" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
 </picture>
 ```
 

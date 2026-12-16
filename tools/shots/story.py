@@ -498,41 +498,46 @@ class Story:
             self.host.put(local, path)
         self.patch({'preferences': {'sensitiveTextCheck': {'enabled': True, 'kinds': {'card': 'warn', 'key': 'warn'}}}})
         try:
-            self.focus_backdrop()
-            self.host.agent('send', 'backdrop', f'clip {path}')
-            time.sleep(1.0)
-            op = find_id(self.cli('action.invoke', {'action': 'clipboard', 'sensitiveText': 'prompt'}))
-            deadline, sensitive = time.monotonic() + 120, None
-            while time.monotonic() < deadline:
-                result = self.cli('operation.inspect', {'id': op})
-                sensitive = result.get('sensitive') or (result.get('operation') or {}).get('sensitive')
-                if sensitive and sensitive.get('prompt') is not None:
-                    break
-                state = result.get('state') or (result.get('operation') or {}).get('state')
-                if state in DONE_STATES:
-                    raise StoryError(f'the check found nothing to ask about: {json.dumps(result)[:400]}')
-                time.sleep(1.0)
-            else:
-                raise StoryError('no sensitive text panel within 120 s')
-            self.log(f'  found {json.dumps(sensitive.get("found"))}')
-            time.sleep(2.0)
-            self.park()
-            self.anchors[step['id']] = {'window': self.locate()}
+            # This prompt keeps the theme it opened with. Cancel and reopen for each picture.
             for theme in ('dark', 'light'):
                 self.set_theme(theme)
-                self.park()
-                self.keep(step['id'], theme)
-            self.set_theme('dark')
-            self.cli('operation.decide', {'id': op, 'choice': 'cancel', 'prompt': sensitive['prompt']})
-            deadline = time.monotonic() + 60
-            while time.monotonic() < deadline:
-                result = self.cli('operation.inspect', {'id': op})
-                if (result.get('state') or (result.get('operation') or {}).get('state')) in DONE_STATES:
-                    break
-                time.sleep(1.0)
+                self.sensitive_prompt(step, path, theme)
         finally:
+            self.set_theme('dark')
             self.patch({'preferences': {'sensitiveTextCheck': {'enabled': False, 'kinds': {'card': 'warn', 'key': 'warn'}}}})
         self.park()
+
+    def sensitive_prompt(self, step, path, theme):
+        self.focus_backdrop()
+        self.host.agent('send', 'backdrop', f'clip {path}')
+        time.sleep(1.0)
+        op = find_id(self.cli('action.invoke', {'action': 'clipboard', 'sensitiveText': 'prompt'}))
+        deadline, sensitive = time.monotonic() + 120, None
+        while time.monotonic() < deadline:
+            result = self.cli('operation.inspect', {'id': op})
+            sensitive = result.get('sensitive') or (result.get('operation') or {}).get('sensitive')
+            if sensitive and sensitive.get('prompt') is not None:
+                break
+            state = result.get('state') or (result.get('operation') or {}).get('state')
+            if state in DONE_STATES:
+                raise StoryError(f'the check found nothing to ask about: {json.dumps(result)[:400]}')
+            time.sleep(1.0)
+        else:
+            raise StoryError('no sensitive text panel within 120 s')
+        self.log(f'  found {json.dumps(sensitive.get("found"))}')
+        time.sleep(2.0)
+        self.park()
+        self.anchors[step['id']] = {'window': self.locate()}
+        self.backdrop(self.themes[theme]["backdrop"].lstrip("#"))
+        self.park()
+        self.keep(step['id'], theme)
+        self.cli('operation.decide', {'id': op, 'choice': 'cancel', 'prompt': sensitive['prompt']})
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            result = self.cli('operation.inspect', {'id': op})
+            if (result.get('state') or (result.get('operation') or {}).get('state')) in DONE_STATES:
+                break
+            time.sleep(1.0)
 
     def main_window(self, view, size):
         self.cli('ui.show', {'view': view})

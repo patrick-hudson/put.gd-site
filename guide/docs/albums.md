@@ -3,10 +3,10 @@
 Put several pictures, recordings and other files behind one link, in your order, each with an optional caption. It suits a step-by-step guide or a set of screenshots someone should see together.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 761w, /_site/shots/album-dark@2x.avif 1522w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 761w, /_site/shots/album-light@2x.webp 1522w">
-  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 761w, /_site/shots/album-dark@2x.webp 1522w" width="761" height="535" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 808w, /_site/shots/album-light@2x.avif 1616w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 808w, /_site/shots/album-dark@2x.avif 1616w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 808w, /_site/shots/album-light@2x.webp 1616w">
+  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 808w, /_site/shots/album-dark@2x.webp 1616w" width="808" height="688" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
 </picture>
 
 Whoever opens the link sees one page in their browser: your title, then the items one under another with their captions. A click on a picture zooms in. There is no put.gd server and no account: the album is one file on your own destination.
