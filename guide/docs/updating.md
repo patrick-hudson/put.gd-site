@@ -91,7 +91,7 @@ The old version stays beside the AppImage as a hidden file until the new one has
 
 ## Switch between nightly and stable
 
-Nightly builds carry [what's new since the last stable release](index.md#stable-or-nightly), so a stable release is usually older than the nightly you have.
+Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version.
 
 === "AppImage"
 

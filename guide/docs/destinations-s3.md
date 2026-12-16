@@ -209,7 +209,7 @@ For MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or another S3
 | **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
 
 ??? note "Backblaze B2 through its S3 API"
-    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap. See [stable or nightly](index.md#stable-or-nightly).
+    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap.
 
 ??? note "Garage and Zenko CloudServer"
     Garage and Zenko CloudServer accept conditional-write headers but ignore them. put.gd still checks each name before uploading, but if two apps upload the exact same name at the same moment, one can overwrite the other. If multiple apps upload to the same folder there, choose **Random names** (UUID style) under **Settings → Save & share → File names**. Also avoid `$ & , : = @` in file names or **Folder in bucket** on Garage.

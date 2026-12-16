@@ -61,7 +61,7 @@ Stopping always opens this private review. A clip that needs no changes can go s
 | Change when a drawing appears | Drag either end of its bar below the filmstrip, or edit **Shows from** and **Until** |
 | Undo | ++ctrl+z++ |
 
-**Edits**, in the side panel, lists each trim, cut, cover and drawing. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
+Click **Edits** above the timeline to list each trim, cut, cover and drawing. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
 
 ??? note "More review keys and controls"
     | To | Do this |
@@ -73,7 +73,7 @@ Stopping always opens this private review. A clip that needs no changes can go s
 
     - Undo goes back up to 200 steps.
     - **Cuts** stay on the timeline, hatched, and playback skips them. Select one and choose **Restore** to put it back, or **Play across** to see the join.
-    - **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. Drag its bar on the timeline, or set **Shows from** and **Until** in the side panel, to change when it shows.
+    - **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. To change when it appears, drag its bar on the timeline or set **Shows from** and **Until** above the timeline.
     - Turning off the sound in **Format** removes it from the file.
 
 !!! warning "Blur can sometimes be undone"

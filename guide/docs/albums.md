@@ -27,7 +27,7 @@ The link is copied like any upload's, and the album appears in History under **O
 
 ## The unfinished album
 
-An album you haven't shared yet is kept until you share or discard it, even if you close the window or restart put.gd. There is only one. While you have it, the **Make an album** button shows how many items it holds, the tray's menu reads **Continue album**, and History's action reads **Add to unfinished album**.
+An album you haven't shared yet is kept until you share or discard it, even if you close the window or restart put.gd. There is only one. While you have it, the **Album** button shows how many items it holds, the tray's menu reads **Continue album**, and History's action reads **Add to unfinished album**.
 
 **Discard album…** at the bottom of the window throws it away.
 
