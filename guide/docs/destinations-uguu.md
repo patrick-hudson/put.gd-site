@@ -6,11 +6,8 @@ Upload to your own [Uguu](https://github.com/nokonoko/Uguu) server, a small self
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-light.avif 1368w, /_site/shots/uguu-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-dark.avif 1368w, /_site/shots/uguu-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-light.webp 1368w, /_site/shots/uguu-light@2x.webp 2736w">
-  <img src="/_site/shots/uguu-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-dark.webp 1368w, /_site/shots/uguu-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Uguu destination: a note that links are public and put.gd can&#x27;t delete files, the Server address https://files.example.com and Test connection.">
+  <img src="/_site/shots/uguu-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/uguu-dark.webp 1368w, /_site/shots/uguu-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Uguu destination with an example server address and a Test connection button.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Uguu arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 There is no public Uguu service in put.gd. This is for an Uguu install that you, or someone you trust, runs.
 

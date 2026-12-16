@@ -16,9 +16,9 @@ import imaging
 from PIL import ImageStat
 
 MAGENTA = 'FF00FF'
-SETTINGS_RAIL = (100, 187, 38)  # (below the action bar's two rows) first row's centre from the window's corner, then the row pitch
+SETTINGS_RAIL = (100, 98, 38)  # first row's centre from the window's corner, then the row pitch
 SCROLLBAR = (7, 196)  # a page's scrollbar handle: in from the window's right edge, down from its top
-DESTINATION_ROW = (108, 200)  # the first destination's centre in the Destinations list
+DESTINATION_ROW = (108, 109)  # the first destination's centre in the Destinations list
 # Destination forms for the guide, as Settings creates them (the providers' own defaults), with example
 # values where a service refuses an empty field. None of them names a real account or server.
 PROVIDERS = {
@@ -65,7 +65,6 @@ REFERENCES = {'custom-http': 'putgd/http/{pid}', 'cloudflare-r2': 'putgd/r2/{pid
 # An SFTP destination signs in with the agent and key files until a password is stored, and Imgur,
 # Uguu and Litterbox keep no credentials: no keychain entry.
 CREDENTIALS = {p: {'mode': 'session', 'reference': None} for p in ('sftp', 'imgur', 'uguu', 'litterbox')}
-DEMO_KEY = '~/.ssh/putgd-site-demo'
 # The made-up secrets the sensitive text panel finds: AWS's documentation example keys and a
 # card number from Stripe's test cards. None of them works anywhere.
 SENSITIVE_LINES = ['$ cat .env', 'APP_ENV=staging', 'AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE',
@@ -388,8 +387,8 @@ class Story:
             fmt = 'webm'
         rect = [round(v / self.scale) for v in area]  # put.gd takes desktop coordinates
         request = {'target': {'kind': 'region', 'rect': rect}, 'format': fmt}
-        if step.get('microphone'):
-            request['audio'] = {'system': False, 'microphone': True}
+        # The demo clip is silent. Never record a live microphone or desktop audio.
+        request['audio'] = {'system': False, 'microphone': False}
         rid = self.prepare_recording(request)
         if step.get('bar'):
             # The floating bar, ready to record, beside the area it will record. A bar follows the
@@ -428,6 +427,11 @@ class Story:
         best = max(step['playheads'], key=contrast)
         self.cli('recording.review', {'id': rid, 'action': 'seek', 'time': round(best * us)})
         self.log(f'  showing the recording at {best} s')
+        width, height = self.cli('recording.inspect', {'id': rid})['canvas']
+        self.cli('recording.review', {'id': rid, 'action': 'armAnnotation', 'kind': 'arrow'})
+        points = [[round(width * .18), round(height * .72)], [round(width * .40), round(height * .49)]]
+        self.cli('recording.review', {'id': rid, 'action': 'placeAnnotation',
+                                      'annotation': {'points': points, 'color': '#ffb53c', 'size': 8}})
         time.sleep(1.0)
         self.anchors[step['id']] = {'window': window}
         for theme in ('dark', 'light'):
@@ -486,11 +490,11 @@ class Story:
             font = ImageFont.load_default(size=34)
         for i, line in enumerate(SENSITIVE_LINES):
             draw.text((36, 30 + 56 * i), line, fill='#e8e8e8', font=font)
-        path = f"{self.host.run_dir}/upload/{step['filename']}"
+        path = f"{self.host.run_dir}/sensitive/{step['filename']}"
         with tempfile.TemporaryDirectory() as tmp:
             local = os.path.join(tmp, step['filename'])
             image.save(local)
-            self.host.run(f'mkdir -p -m 700 {self.host.run_dir}/upload')
+            self.host.run(f'mkdir -p -m 700 {self.host.run_dir}/sensitive')
             self.host.put(local, path)
         self.patch({'preferences': {'sensitiveTextCheck': {'enabled': True, 'kinds': {'card': 'warn', 'key': 'warn'}}}})
         try:
@@ -545,7 +549,7 @@ class Story:
             self.park()
             box = self.locate(expect=size, tolerance=4 * scale)
             target = ((self.screen[0] - box[2]) // 2, 32 * scale + (self.screen[1] - 32 * scale - box[3]) // 2)
-            grip = (box[0] + 240 * scale, box[1] + 26 * scale)
+            grip = (box[0] + 330 * scale, box[1] + 26 * scale)
             self.drag(grip, (grip[0] + target[0] - box[0], grip[1] + target[1] - box[1]))
             time.sleep(1.0)
             self.park()
@@ -563,14 +567,31 @@ class Story:
         if view != 'list':
             self.cli('ui.history', {'action': 'clearSelection'})
             self.cli('ui.history', {'action': 'setView', 'view': view})
-        else:
+        if view != 'gallery':
             self.cli('ui.history', {'action': 'select', 'ids': [items[0]['id']]})
         time.sleep(2.0)
         self.anchors[step['id']] = {'window': box}
         for theme in ('dark', 'light'):
             self.set_theme(theme)
             self.park()
-            self.keep(step['id'], theme)
+            if step.get('captureMenu'):
+                before = self.grab()
+                # Click only the arrow on the main capture button. A changed layout
+                # must produce a visible popup before this frame can be used.
+                arrow = (box[0] + 685 * self.scale, box[1] + 32 * self.scale)
+                self.park(*arrow)
+                self.input.click(*arrow)
+                time.sleep(0.8)
+                self.park()
+                time.sleep(0.8)
+                frame = self.grab()
+                menu = imaging.changed_box(before, frame, min_run=8 * self.scale)
+                if not menu or menu[3] < 120 * self.scale or not imaging.inside(menu, box):
+                    raise StoryError(f'capture menu did not open inside History ({menu})')
+                self.keep(step['id'], theme, frame)
+                self.input.key('esc')
+            else:
+                self.keep(step['id'], theme)
         self.set_theme('dark')
         if view != 'list':
             self.cli('ui.history', {'action': 'setView', 'view': 'list'})
@@ -631,6 +652,8 @@ class Story:
         time.sleep(2.0)
 
     def destinations(self, step):
+        if step.get("window"):
+            self.main_window("destinations", step["window"])
         self.page(step, 'destinations')
 
     def settings(self, step):
@@ -661,17 +684,7 @@ class Story:
         provider's defaults and no account or bucket, moved to the top of the list and clicked."""
         provider = step['provider']
         label, defaults = PROVIDERS[provider]
-        if step.get('keyFile'):
-            # A throwaway key for the SSH key row, made for the shot and removed after it.
-            self.host.run(f'mkdir -p -m 700 ~/.ssh && rm -f {DEMO_KEY} {DEMO_KEY}.pub && '
-                          f'ssh-keygen -q -t ed25519 -N "" -C putgd-site-demo -f {DEMO_KEY}')
-            home = self.host.run('printf %s "$HOME"').strip()
-            defaults = dict(defaults, keyFile=DEMO_KEY.replace('~', home, 1))  # settings take an absolute path
-        try:
-            self._destination(step, provider, label, defaults)
-        finally:
-            if step.get('keyFile'):
-                self.host.run(f'rm -f {DEMO_KEY} {DEMO_KEY}.pub')
+        self._destination(step, provider, label, defaults)
 
     def _destination(self, step, provider, label, defaults):
         pid = f'shot-{provider}'
@@ -808,9 +821,11 @@ class Story:
         """The whole screen: History on an empty workspace over the stock wallpaper.
         The backdrop and everything else stay on the current workspace."""
         self.cli('ui.show', {'view': 'history'})
+        # Keep the deliberately refused file from the troubleshooting example out of the overview.
+        self.cli('ui.history', {'action': 'showCategory', 'category': 'images'})
         time.sleep(1.5)
         box = self.locate(expect=[v * self.scale for v in step['window']], tolerance=4 * self.scale)  # leaves the backdrop magenta
-        self.input.click(box[0] + 240 * self.scale, box[1] + 26 * self.scale)  # focus the window by its header
+        self.input.click(box[0] + 330 * self.scale, box[1] + 26 * self.scale)  # focus the window by its header
         time.sleep(0.5)
         self.input.key('super', 'shift', 'end')  # move-to-workspace-last; the view follows
         self.workspace_moved = True
@@ -825,6 +840,7 @@ class Story:
             self.keep(step['id'], theme)
         self.anchors[step['id']] = {'window': box, 'screen': [0, 0, self.screen[0], self.screen[1]]}
         self.leave_workspace()
+        self.cli('ui.history', {'action': 'showCategory', 'category': 'all'})
         self.set_theme('dark')  # also returns the backdrop on workspace 1 to its colour
 
     def file_manager(self, step):

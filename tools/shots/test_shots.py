@@ -112,6 +112,12 @@ class Config(unittest.TestCase):
         change(cfg)
         return config.validate_shots(cfg, self.media_ids)
 
+    def test_capture_menu_requires_history_list(self):
+        def menu(c):
+            return next(s for s in c['story'] if s['id'] == 'capture-menu')
+        self.assertTrue(self.errors_after(lambda c: menu(c).update(view='filmstrip')))
+        self.assertTrue(self.errors_after(lambda c: menu(c).update(captureMenu='false')))
+
     def test_settings_pages_scroll_and_encrypted_links(self):
         def step(c, sid):
             return next(s for s in c['story'] if s['id'] == sid)

@@ -6,7 +6,7 @@ Copy the words out of something you can see but can't select, such as an error i
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-light.avif 975w, /_site/shots/capture-light@2x.avif 1950w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.avif 975w, /_site/shots/capture-dark@2x.avif 1950w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-light.webp 975w, /_site/shots/capture-light@2x.webp 1950w">
-  <img src="/_site/shots/capture-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.webp 975w, /_site/shots/capture-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="A region being selected with put.gd. Copy text from region uses the same selector: drag over the text you want.">
+  <img src="/_site/shots/capture-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.webp 975w, /_site/shots/capture-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="A rectangular selection around Earth above the Moon, with the size beside the selection.">
 </picture>
 
 1. Choose **Copy from region → Copy text from region** in the tray menu, or **Copy text** at the top of the put.gd window. It has no key until you set one in [hotkeys](settings.md#hotkeys).
@@ -19,9 +19,6 @@ Nothing is saved or uploaded. put.gd reads the area on your computer and never l
 
 **Copy image from region**, in the tray under **Copy from region** or behind the arrow beside **Copy text**, puts a picture of the area on your clipboard with no file and no upload. put.gd doesn't check it for private details, so look at what you paste.
 
-!!! note "In nightly builds for now"
-    **Copy image from region** arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
-
 ## What you get
 
 The text comes first, then what each QR, Micro QR, Data Matrix or Aztec code holds, one per line. put.gd never opens a link it finds. If it finds nothing, the notification says **No text found** and your clipboard stays as it was.
@@ -33,28 +30,17 @@ Recognition can make mistakes with unusual fonts, small type and columns, so che
 
 ## Recognition engine
 
-!!! note "In nightly builds for now"
-    The **Recognition engine** selector and optional PaddleOCR engine arrive in the next stable release (Stable 26.1201 uses Tesseract). See [stable or nightly](index.md#stable-or-nightly).
-
 put.gd uses the engine you choose everywhere it reads text, including the [check for private details](sensitive-text.md).
 
-- **Tesseract (built-in)** is the default. It needs no download and reads many languages and scripts.
-- **PaddleOCR (higher accuracy)** reads more accurately. It needs a 6 MB model download, and reads English, Simplified Chinese and most languages written in the Latin alphabet.
+Open **Settings → Text & redaction → Text recognition** and choose **Recognition engine**.
 
-To switch to PaddleOCR:
+- **PaddleOCR (default)** reads English, Simplified Chinese and most Latin-script languages offline. The PP-OCRv6 Tiny model comes with put.gd. If PaddleOCR is unavailable, put.gd uses Tesseract and tells you in Settings.
+- **PaddleOCR only** keeps your choice even if the engine cannot start. Check [PaddleOCR problems](troubleshooting.md#paddleocr-problems) for help.
+- **Tesseract** supports more scripts and automatic script detection.
 
-1. Open **Settings → Text & redaction → Text recognition**.
-2. Set **Recognition engine** to **PaddleOCR (higher accuracy)**. The model starts downloading.
-3. Wait until **Model** reads **Ready**.
+If PaddleOCR doesn't cover a selected language, Settings warns you. Copy text skips that language, and the [check for private details](sensitive-text.md) asks before uploading.
 
-put.gd never switches engines on its own.
-
-??? note "Advanced: PaddleOCR model and ONNX Runtime"
-    - **ONNX Runtime.** PaddleOCR needs the ONNX Runtime library. The Ubuntu 24.04 and Linux Mint 22.3 DEB and the AppImage include it. On Debian 13, Ubuntu 26.04 and Fedora it is a recommended package, and on Arch it is the optional `onnxruntime-cpu`. Without it, Settings names the package to install and **Download model** stays off. Reopen **Settings → Text & redaction** after installing it; you don't need to restart put.gd.
-    - **Download model.** The download starts on its own only when you choose PaddleOCR in Settings. If you cancelled it, it failed, or the model files are damaged, click **Download model**. put.gd never downloads in the background, and it checks the files before using them.
-    - **Delete model** removes the model from your computer. It also appears when the files are outdated or damaged, so you can clear them and download again. It is refused while a download or text reading is in progress.
-    - **Cancel** stops a download in progress. If the model was already installed, check the **Model** line and use **Delete model** to remove it.
-    - **Uncovered languages.** If you pick a language PaddleOCR doesn't cover, Settings says so. Copy text skips that language, and the [check for private details](sensitive-text.md) asks you before uploading instead of passing the capture.
+**Model** shows the included pack. If you previously downloaded a copy, **Delete downloaded copy** removes only that copy.
 
 ## Other languages
 

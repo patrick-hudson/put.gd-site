@@ -6,11 +6,8 @@ Upload your screenshots to Imgur, anonymously or into your own Imgur account, an
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-light.avif 1368w, /_site/shots/imgur-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-dark.avif 1368w, /_site/shots/imgur-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-light.webp 1368w, /_site/shots/imgur-light@2x.webp 2736w">
-  <img src="/_site/shots/imgur-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-dark.webp 1368w, /_site/shots/imgur-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Imgur destination: what Imgur takes, Account set to Anonymous, Upload with, and Other uploads.">
+  <img src="/_site/shots/imgur-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-dark.webp 1368w, /_site/shots/imgur-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="An Imgur destination set to upload anonymously.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Imgur arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 !!! warning "Imgur may stop working without notice"
     Imgur doesn't give apps like put.gd access to its upload API, so put.gd uploads through imgur.com's own upload page in a browser on your computer. When Imgur changes that page, uploads can break until put.gd is updated. Expect this destination to be less reliable than the others.
@@ -30,7 +27,7 @@ Upload your screenshots to Imgur, anonymously or into your own Imgur account, an
     - **Signed in**: uploads go to your Imgur account. Click **Sign in** and sign in to Imgur in the window that opens. Google and Apple sign-in work too. The window closes by itself and the panel says **Signed in**.
 3. Under **Upload with**, leave **Browser** on **Automatic**, or pick one of the browsers put.gd found. **Automatic** uses your default browser when put.gd can drive it, otherwise the first supported browser it finds.
 4. Under **Other uploads**, choose where everything else goes (see [below](#other-uploads)).
-5. Click **Test upload and link**. put.gd uploads a small test image, opens its link, then deletes it.
+5. Under **Check and test**, click **Test upload and link**. put.gd uploads a small test image, opens its link, then deletes it.
 
 **Check browser** only checks that the browser is ready and signed in. It uploads nothing.
 
@@ -47,7 +44,7 @@ The tray's **Output** submenu shows your choice.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-light.avif 1368w, /_site/shots/imgur-other-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-dark.avif 1368w, /_site/shots/imgur-other-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-light.webp 1368w, /_site/shots/imgur-other-light@2x.webp 2736w">
-  <img src="/_site/shots/imgur-other-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-dark.webp 1368w, /_site/shots/imgur-other-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Imgur destination scrolled to Other uploads, with Go to set to demo.put.gd, and How uploads reach Imgur with Test upload and link and Check browser.">
+  <img src="/_site/shots/imgur-other-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/imgur-other-dark.webp 1368w, /_site/shots/imgur-other-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Other uploads section of the Imgur destination routes unsupported files to demo.put.gd.">
 </picture>
 
 ## When Imgur asks for a check

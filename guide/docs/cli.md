@@ -6,7 +6,7 @@
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.avif 1368w, /_site/shots/history-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.avif 1368w, /_site/shots/history-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.webp 1368w, /_site/shots/history-light@2x.webp 2736w">
-  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The History window, where captures and uploads started from a terminal appear with their links.">
+  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History with recent uploads in a list and a preview of the selected capture on the right.">
 </picture>
 
 1. Start put.gd in your desktop session. `putgd-cli` talks to the running app and never starts it.
@@ -144,9 +144,6 @@ putgd-cli diagnostics.bundle --since 7d
 | App | `desktop.setup`, `update.status`, `update.check`, `ui.quit` |
 
 `history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`.
-
-!!! note "In nightly builds for now"
-    `text.status`, `text.downloadModel`, `text.cancelModelDownload` and `text.deleteModel` manage the optional [PaddleOCR](copy-text.md#recognition-engine) model and arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 The [full method list](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
 

@@ -72,7 +72,7 @@ def environment(kind):
             fail('run directory path is too long for the put.gd socket')
         # The runtime dir is private, so name the session's sound server: the recording bar's microphone uses it.
         env.update(XDG_RUNTIME_DIR=str(runtime), PIPEWIRE_RUNTIME_DIR=RUNTIME, PULSE_SERVER=f'unix:{RUNTIME}/pulse/native',
-                   QT_QPA_PLATFORM='wayland')
+                   PUTGD_VERSION_COUNT='0', QT_QPA_PLATFORM='wayland')
     elif kind != 'session':
         fail(f'unknown environment {kind}')
     return env

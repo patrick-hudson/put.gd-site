@@ -229,10 +229,13 @@ class Build(unittest.TestCase):
         captions = re.findall(r'class="guide-caption__title"[^>]*>([^<]+)<', nav)
         self.assertEqual(captions, ["Object storage", "Cloud drives", "File servers", "Public hosts"])
         self.assertNotIn("md-nav__toggle", nav)  # nothing collapses or drills down
-        self.assertEqual(nav.count('class="guide-nightly"'), 7)
+        nightly = tomllib.loads((ROOT / "guide/zensical.toml").read_text())["project"]["extra"]["nightly"]
+        self.assertEqual(nav.count('class="guide-nightly"'), len(nightly))
+        for page in nightly:
+            href = page.removesuffix(".md") + ".html"
+            link = re.search(rf'href="/userguide/{re.escape(href)}"[^>]*>(.*?)</a>', nav, re.S)
+            self.assertIn("guide-nightly", link[1])
         self.assertRegex(nav, r'href="/userguide/capture.html" class="md-nav__link md-nav__link--active" aria-current="page"')
-        imgur = re.search(r'href="/userguide/destinations-imgur.html"[^>]*>(.*?)</a>', nav, re.S)[1]
-        self.assertIn("nightly", imgur)
 
     def test_no_relative_urls_remain(self):
         for path in self.pages:

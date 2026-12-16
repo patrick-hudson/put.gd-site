@@ -3,10 +3,10 @@
 An encrypted link opens your file only for people who have the link. put.gd encrypts the file on your computer before it uploads, so your storage and its logs only ever see scrambled data.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 1368w, /_site/shots/encrypted-light@2x.avif 2736w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.avif 1368w, /_site/shots/encrypted-dark@2x.avif 2736w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.webp 1368w, /_site/shots/encrypted-light@2x.webp 2736w">
-  <img src="/_site/shots/encrypted-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.webp 1368w, /_site/shots/encrypted-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with the demo.put.gd destination scrolled to its Encrypted links card: Encrypted links is On, and the card says Test upload and link showed this destination opens encrypted pages.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 928w, /_site/shots/encrypted-light@2x.avif 1856w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.avif 928w, /_site/shots/encrypted-dark@2x.avif 1856w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.webp 928w, /_site/shots/encrypted-light@2x.webp 1856w">
+  <img src="/_site/shots/encrypted-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.webp 928w, /_site/shots/encrypted-dark@2x.webp 1856w" width="928" height="228" loading="lazy" alt="Encrypted links set to On after the destination passed the link test.">
 </picture>
 
 ## Turn it on
@@ -42,8 +42,8 @@ Send the passphrase another way than the link, and use several random words. A n
 
 ## Where it works
 
-- **Yes:** Amazon S3, Cloudflare R2, Backblaze B2, [Google Cloud Storage](destinations-gcs.md) (nightly), WebDAV and SFTP with a **Link address** when the web server opens `.html` files as web pages, and a custom uploader whose test shows the page opening.
-- **No:** [Dropbox](destinations-dropbox.md) (nightly), [Google Drive](destinations-gdrive.md) (nightly), Nextcloud, Proton Drive, SFTP without a **Link address**, [Uguu](destinations-uguu.md), [Catbox and Litterbox](destinations-catbox.md) and [Imgur](destinations-imgur.md) (nightly). Imgur can send encrypted uploads to the destination you chose under [Other uploads](destinations-imgur.md#other-uploads).
+- **Yes:** Amazon S3, Cloudflare R2, Backblaze B2, [Google Cloud Storage](destinations-gcs.md), WebDAV and SFTP with a **Link address** when the web server opens `.html` files as web pages, and a custom uploader whose test shows the page opening.
+- **No:** [Dropbox](destinations-dropbox.md), [Google Drive](destinations-gdrive.md), Nextcloud, Proton Drive, SFTP without a **Link address**, [Uguu](destinations-uguu.md), [Catbox and Litterbox](destinations-catbox.md) and [Imgur](destinations-imgur.md). Imgur can send encrypted uploads to the destination you chose under [Other uploads](destinations-imgur.md#other-uploads).
 
 Where it doesn't work, there is no **Encrypted links** card and no **Encrypt** toggle. Files over 2 GB can't be encrypted.
 
@@ -55,9 +55,6 @@ Where it doesn't work, there is no **Encrypted links** card and no **Encrypt** t
 ## Only over https
 
 An encrypted link must arrive over `https`, or someone on the network could swap the page for one that reads the key. **Test upload and link** refuses a link that isn't `https`, unless the address is on this computer. If a destination still returns a plain `http` link, put.gd doesn't copy it and forgets the key, so the upload can't be opened.
-
-!!! note "In nightly builds for now"
-    Holding back a plain `http` link that a destination returns arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## What it protects, and what it doesn't
 

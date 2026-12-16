@@ -6,7 +6,7 @@ Right-click a file or folder to upload it and get its link on your clipboard.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.avif 954w, /_site/shots/file-manager-light@2x.avif 1908w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.avif 954w, /_site/shots/file-manager-dark@2x.avif 1908w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-light.webp 954w, /_site/shots/file-manager-light@2x.webp 1908w">
-  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="734" loading="lazy" alt="The Files window with a photo selected and its right-click menu open; Upload with put.gd and Upload encrypted with put.gd are near the bottom of the menu.">
+  <img src="/_site/shots/file-manager-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/file-manager-dark.webp 954w, /_site/shots/file-manager-dark@2x.webp 1908w" width="954" height="734" loading="lazy" alt="The Files context menu for a selected photo offers Upload with put.gd and Upload encrypted with put.gd.">
 </picture>
 
 1. Right-click one or more files or folders.
@@ -18,13 +18,10 @@ The upload starts right away, with no confirmation step. It goes to your capture
 
 **Upload files…** does the same without a file manager.
 
-1. Choose **Upload files…** behind the arrow beside **Upload clipboard** on the action bar, or **Files & albums → Upload files…** in the tray.
+1. Choose **Upload files…** from the arrow beside **Upload** in the header, or **Files & albums → Upload files…** in the tray.
 2. Select one file or several, and confirm.
 
 **Upload encrypted files…**, beside it, uploads only as [encrypted links](encrypted-links.md).
-
-!!! note "In nightly builds for now"
-    **Upload files…**, one History row per file and the partial uploads below arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Encrypted uploads
 

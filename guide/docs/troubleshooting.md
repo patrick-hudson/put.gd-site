@@ -8,10 +8,10 @@ Jump to: [Capturing](#capturing) · [Uploads and links](#uploads-and-links) · [
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-light.avif 1368w, /_site/shots/error-log-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-dark.avif 1368w, /_site/shots/error-log-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-light.webp 1368w, /_site/shots/error-log-light@2x.webp 2736w">
-  <img src="/_site/shots/error-log-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-dark.webp 1368w, /_site/shots/error-log-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Error log: two upload errors to demo.put.gd, both Resolved, with the action filter, a search box and Open problems only.">
+  <img src="/_site/shots/error-log-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/error-log-dark.webp 1368w, /_site/shots/error-log-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="An empty Error log with the All actions filter, search box and Open problems only option.">
 </picture>
 
-Missed a notification? Open [**Settings → Error log**](settings.md#error-log). It keeps every error with its full message, and some offer a button for what to do next.
+Missed a notification? Open [**Settings → Error log**](settings.md#error-log). Search for the file or destination, or select **Open problems only**. If an upload never started, check [History](history.md#didnt-start) for the reason.
 
 ## Capturing
 
@@ -79,9 +79,6 @@ put.gd stopped before sending anything. History keeps a **Didn't start** row tha
 
 When only some files are too big for the destination, put.gd leaves those out and uploads the rest. Any other problem stops the whole batch: fix the selection and try again.
 
-!!! note "In nightly builds for now"
-    The **Upload didn't start** notice and **Didn't start** rows arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
-
 ### Upload fails with access denied
 
 - **On Dropbox or Google Drive:** open it in **Destinations** and sign in again.
@@ -128,9 +125,6 @@ Nothing was uploaded. The notice says why.
 See [Share with encrypted links](encrypted-links.md).
 
 ## Destinations
-
-!!! note "In nightly builds for now"
-    Dropbox and Google Drive arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ### Dropbox sign-in, folder or sharing fails
 
@@ -220,7 +214,7 @@ For anything else, make a diagnostics package:
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/advanced-light.avif 1368w, /_site/shots/advanced-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/advanced-dark.avif 1368w, /_site/shots/advanced-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/advanced-light.webp 1368w, /_site/shots/advanced-light@2x.webp 2736w">
-  <img src="/_site/shots/advanced-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/advanced-dark.webp 1368w, /_site/shots/advanced-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Advanced: History, Resource limits, Performance with Unhinged mode, and Diagnostics.">
+  <img src="/_site/shots/advanced-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/advanced-dark.webp 1368w, /_site/shots/advanced-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Advanced settings with a numbered marker preview and a 1,024 MB rolling limit for History previews.">
 </picture>
 
 1. In **Settings → Advanced → Diagnostics**, tick **Keep detailed debug logs for 24 hours**.
@@ -238,22 +232,13 @@ Rare cases. Most people never need these.
 
 ### PaddleOCR problems
 
-!!! note "In nightly builds for now"
-    The optional [PaddleOCR engine](copy-text.md#recognition-engine) is in nightly builds. See [stable or nightly](index.md#stable-or-nightly).
+Check **Settings → Text & redaction → Recognition engine**. **PaddleOCR (default)** switches to Tesseract if PaddleOCR is unavailable. **PaddleOCR only** keeps your selection and shows what needs fixing.
 
-The quickest fix for any of these is to switch **Recognition engine** back to **Tesseract (built-in)** in **Settings → Text & redaction**.
-
-??? note "PaddleOCR needs ONNX Runtime"
-    Install `libonnxruntime1.21` (Debian 13), `libonnxruntime1.23` (Ubuntu 26.04), `onnxruntime` (Fedora 44 and 45) or `onnxruntime-cpu` (Arch). The Ubuntu 24.04 and Linux Mint 22.3 DEB and the AppImage bundle it. Reopen **Settings → Text & redaction** to detect it.
-
-??? note "Model not downloaded, outdated, incomplete or damaged"
-    Open [**Settings → Text & redaction → Text recognition**](copy-text.md#recognition-engine) and click **Download model**. **Update available** means an older pack is installed: **Download model** replaces it. If that is refused, click **Delete model**, then **Download model**. Deleting waits until text recognition, the editor or a sensitive-text check has finished.
-
-??? note "Model folder failed safety checks"
-    put.gd won't download into or delete a model folder that holds symbolic links, files it didn't put there, or unsafe owners or permissions. That protects your own files. Look in `~/.local/share/putgd/models/paddleocr/` (or `$XDG_DATA_HOME/putgd/models/paddleocr/`), move anything of yours somewhere else, and make the folder yours only. Then try again.
+??? note "PaddleOCR cannot start"
+    Check the ONNX Runtime package named in Settings. If the included model is missing or damaged, reinstall put.gd. You can select **Tesseract** while you fix the installation.
 
 ??? note "PaddleOCR doesn't support this language"
-    **PP-OCRv6 Tiny** reads English, Simplified Chinese and most Latin-script languages. For any other script, or for automatic script detection, use **Tesseract (built-in)**.
+    PP-OCRv6 Tiny reads English, Simplified Chinese and most Latin-script languages. For other scripts or automatic script detection, choose **Tesseract**.
 
 ### Your own Dropbox App key or Google OAuth client
 

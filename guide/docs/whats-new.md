@@ -1,15 +1,47 @@
-# What's new in 26.1201
+# What's new in 26.1216
+
+The redesigned window puts your usual capture one click away. Browse photos in a filmstrip, share an album with one link, and read text offline.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.avif 1368w, /_site/shots/history-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.avif 1368w, /_site/shots/history-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.webp 1368w, /_site/shots/history-light@2x.webp 2736w">
+  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History with recent uploads in a list and a preview of the selected capture on the right.">
+</picture>
+
+## Choose your main capture
+
+Open [Settings → Capture](settings.md#capture) and set **Main capture button** to the action you use most. For a different capture, open its arrow. The button still remembers your usual choice.
+
+Use **Edit** for a region, an existing file or the clipboard. To mark up a long page, try [Capture scrolling region & edit](scrolling.md#edit-it-first).
+
+## Find and share files
+
+- In [History](history.md#browse-a-filmstrip), choose **Filmstrip** and move between pictures with the arrow keys. Press ++space++ for a larger preview.
+- Open the arrow beside **Upload** to [choose files](file-manager.md#choose-files-from-putgd). Each file gets its own row in History.
+- Use **Album** to [share several images](albums.md) in the order you choose, with a title and captions.
+- Choose **Link format** under [Save & share](settings.md#save-share) to paste a plain link, Markdown or HTML.
+
+## New destinations
+
+Add [Dropbox](destinations-dropbox.md), [Google Drive](destinations-gdrive.md) or [Google Cloud Storage](destinations-gcs.md). For public links, see [Imgur](destinations-imgur.md), [Catbox and Litterbox](destinations-catbox.md) and [Uguu](destinations-uguu.md).
+
+## Read text offline
+
+[Copy text](copy-text.md#recognition-engine) uses the included PaddleOCR model by default. If it can't run, put.gd uses Tesseract. Your saved engine choice carries over.
+
+## Earlier: 26.1201
 
 This stable release follows 26.1124. It adds encrypted links, splits **Settings → Capture** into clearer pages, lets you report a false alarm from the private-details check, and brings shorter wording and many fixes. To get it, see [Keeping it updated](updating.md).
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 1368w, /_site/shots/encrypted-light@2x.avif 2736w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.avif 1368w, /_site/shots/encrypted-dark@2x.avif 2736w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.webp 1368w, /_site/shots/encrypted-light@2x.webp 2736w">
-  <img src="/_site/shots/encrypted-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.webp 1368w, /_site/shots/encrypted-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with the demo.put.gd destination scrolled to its Encrypted links card: Encrypted links is On, and the card says Test upload and link showed this destination opens encrypted pages.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.avif 928w, /_site/shots/encrypted-light@2x.avif 1856w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.avif 928w, /_site/shots/encrypted-dark@2x.avif 1856w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-light.webp 928w, /_site/shots/encrypted-light@2x.webp 1856w">
+  <img src="/_site/shots/encrypted-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/encrypted-dark.webp 928w, /_site/shots/encrypted-dark@2x.webp 1856w" width="928" height="228" loading="lazy" alt="Encrypted links set to On after the destination passed the link test.">
 </picture>
 
-## Encrypted links
+### Encrypted links
 
 An [encrypted link](encrypted-links.md) opens only for people who have the link. put.gd encrypts the file on your computer and uploads it inside a small page that unlocks itself in the browser, so your bucket, its CDN and their logs see only scrambled data.
 
@@ -20,7 +52,7 @@ An [encrypted link](encrypted-links.md) opens only for people who have the link.
 
 It works on S3, Cloudflare R2, Backblaze B2, WebDAV, SFTP with a link address and custom uploaders. Proton Drive already encrypts end to end, and Nextcloud can't serve the page.
 
-## Settings in clearer pages
+### Settings in clearer pages
 
 **Settings → Capture** is now three pages:
 
@@ -30,11 +62,11 @@ It works on S3, Cloudflare R2, Backblaze B2, WebDAV, SFTP with a link address an
 
 No setting changes. See [Settings](settings.md).
 
-## Report a false alarm
+### Report a false alarm
 
 When the [private-details check](sensitive-text.md#report-a-false-alarm) flags something harmless, select **Not sensitive**. put.gd saves a false-alarm report on your computer for diagnostics. What to upload stays your choice.
 
-## Shorter, plainer words
+### Shorter, plainer words
 
 - Tray, status, notification and error messages say what happened in fewer words.
 - Settings descriptions, titles, tooltips and dialogs are shorter. The recording review reads more plainly.
@@ -43,7 +75,7 @@ When the [private-details check](sensitive-text.md#report-a-false-alarm) flags s
 - The Proton Drive page shows what it is waiting for, such as **Loading your Proton account and folders…**.
 - Rounded outlines are crisp, and the recording bar counts the time smoothly in milliseconds.
 
-## Fixes
+### Fixes
 
 - The tray menu no longer shows up in a capture you start from it.
 - Several files uploaded together copy their links once, as one list.
@@ -55,7 +87,7 @@ When the [private-details check](sensitive-text.md#report-a-false-alarm) flags s
 - The private-details check flags fewer harmless words, numbers and codes.
 - If you used the AppImage before the DEB or RPM, the package moves the AppImage's old right-click entries aside so both entries show.
 
-## Under the hood
+### Under the hood
 
 Qt 6.12.1, FFmpeg 9.1, Tesseract 5.5.5 and a newer AWS SDK.
 

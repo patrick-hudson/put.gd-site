@@ -6,7 +6,7 @@ Upload to a Backblaze B2 bucket and get a link for each file. You will create a 
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/b2-light.avif 1368w, /_site/shots/b2-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/b2-dark.avif 1368w, /_site/shots/b2-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/b2-light.webp 1368w, /_site/shots/b2-light@2x.webp 2736w">
-  <img src="/_site/shots/b2-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/b2-dark.webp 1368w, /_site/shots/b2-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a Backblaze B2 destination: bucket, folder, who can open files, link domain and the application key fields.">
+  <img src="/_site/shots/b2-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/b2-dark.webp 1368w, /_site/shots/b2-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Backblaze B2 destination with fields for the bucket, folder and application key.">
 </picture>
 
 !!! note "Before you start"
@@ -69,7 +69,6 @@ Both kinds support [encrypted links](encrypted-links.md) once **Test upload and 
 
 - **Public bucket refused on a free account.** Backblaze needs payment history first. Keep the bucket **Private** and choose **Private bucket: links that expire**.
 - **Link type doesn't match the bucket.** A **Private** bucket needs **Private bucket: links that expire**, and a **Public** one needs **Public bucket: links that never expire**.
-- **Using the S3 destination on the stable release.** Choose **Backblaze B2**. Only nightly builds can upload through B2's S3 address.
 
 ## Good to know
 
@@ -93,4 +92,4 @@ Both kinds support [encrypted links](encrypted-links.md) once **Test upload and 
     - A **File name prefix** on the key works only if it matches put.gd's **Folder in bucket** exactly.
     - The Master Application Key also works, but it controls every bucket on your account.
     - **Advanced connection settings** holds **Connect timeout** (default 10 seconds) and **Request timeout** (default 600 seconds).
-    - In nightly builds, B2's S3 API also works as an [S3-compatible service](destinations-s3.md#s3-compatible-services), with one small gap that page explains.
+    - B2's S3 API also works as an [S3-compatible service](destinations-s3.md#s3-compatible-services), with one small gap that page explains.
