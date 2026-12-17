@@ -6,10 +6,10 @@ Hide private details, add marks to an image, and upload only the finished result
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.avif 1609w, /_site/shots/edit-light@2x.avif 3218w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.avif 1609w, /_site/shots/edit-dark@2x.avif 3218w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-light.webp 1609w, /_site/shots/edit-light@2x.webp 3218w">
-  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The image editor with the Step number tool chosen: numbered steps, a box, a highlight, an arrow, a text label and a redaction on a photo.">
+  <img src="/_site/shots/edit-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/edit-dark.webp 1609w, /_site/shots/edit-dark@2x.webp 3218w" width="1609" height="1020" loading="lazy" alt="The Step number tool is active in the editor. Two numbered markers, a box, an arrow, a label, a highlight and a redaction mark the Apollo 11 plaque.">
 </picture>
 
-1. Choose **Capture region & edit** at the top of the put.gd window or in the tray menu. It has no key until you set one in [hotkeys](settings.md#hotkeys).
+1. Choose **Edit** in the header, or **Capture region & edit** in the tray. If editing is your default capture action, the main button reads **Capture region & edit**. It has no key until you set one in [hotkeys](settings.md#hotkeys).
 2. Drag across the area you want to edit. To cancel, press ++esc++.
 3. Make your changes in the editor.
 4. Choose **Upload**, or press ++ctrl+enter++.
@@ -17,7 +17,7 @@ Hide private details, add marks to an image, and upload only the finished result
 ## Edit an image you already have
 
 - **From the tray.** Choose **Edit image**, then **Edit clipboard image** or **Edit an image file…**.
-- **From the window.** Open the arrow beside **Capture region & edit**, or drop a PNG or JPEG file on the button.
+- **From the window.** Open the arrow beside **Edit**, or drop a PNG or JPEG file on the button. If editing is your default capture action, open the main button’s arrow and choose **Edit**.
 - **From History.** Select an item and choose **Edit…**. This needs **Keep a local copy** to have been on when you captured it.
 
 ## Tools
@@ -55,9 +55,6 @@ Hold ++shift++ to keep a line level or at 45°, or to draw a square or a circle.
 
 Adjust a suggestion with **Select** (++v++), or undo the whole run with one ++ctrl+z++. Quick redact reads text with the languages and [recognition engine](copy-text.md#recognition-engine) set in [**Settings → Text & redaction**](settings.md#text-redaction).
 
-!!! note "In nightly builds for now"
-    Choosing **PaddleOCR (higher accuracy)** as the [recognition engine](copy-text.md#recognition-engine) for Quick redact and the editor's **Copy text** tool arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
-
 !!! warning "Quick redact only suggests"
     Recognition can miss text. Check the image yourself before you upload.
 
@@ -70,7 +67,7 @@ To have every capture checked before it uploads, see [Check for private details 
 - **Copy image** (++ctrl+shift+c++) puts the edited image on your clipboard. It uploads nothing.
 - **Cancel** closes the editor. After changes it reads **Discard…** and asks first.
 
-If the edited image is too large for the destination (nightly), **Upload** sends nothing and the notice offers a saved destination that takes it. An edit interrupted by quitting put.gd never uploads by itself.
+If the edited image is too large for the destination, **Upload** sends nothing and the notice offers a saved destination that takes it. An edit interrupted by quitting put.gd never uploads by itself.
 
 To edit a page longer than your screen, see [Capture a scrolling page](scrolling.md#edit-it-first).
 

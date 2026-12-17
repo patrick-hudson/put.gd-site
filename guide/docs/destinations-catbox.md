@@ -6,11 +6,8 @@ Get a quick public link from Catbox, which keeps files for a long time, or Litte
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-light.avif 1368w, /_site/shots/catbox-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-dark.avif 1368w, /_site/shots/catbox-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-light.webp 1368w, /_site/shots/catbox-light@2x.webp 2736w">
-  <img src="/_site/shots/catbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-dark.webp 1368w, /_site/shots/catbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Catbox destination: a note on what Catbox does with your files, Uploads set to Anonymous, and Test connection.">
+  <img src="/_site/shots/catbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/catbox-dark.webp 1368w, /_site/shots/catbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Catbox destination set to upload anonymously.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Catbox and Litterbox arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Before you start
 
@@ -43,7 +40,7 @@ Both refuse program files (such as `.exe` and `.jar`) and Word documents.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-light.avif 1368w, /_site/shots/litterbox-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.avif 1368w, /_site/shots/litterbox-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-light.webp 1368w, /_site/shots/litterbox-light@2x.webp 2736w">
-  <img src="/_site/shots/litterbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.webp 1368w, /_site/shots/litterbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Litterbox destination: Expiry with Delete after set to 24 hours, and Test connection.">
+  <img src="/_site/shots/litterbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/litterbox-dark.webp 1368w, /_site/shots/litterbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Litterbox destination with Delete after set to 24 hours.">
 </picture>
 
 History shows when each Litterbox link expires and stops offering it after that.

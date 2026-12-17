@@ -6,10 +6,10 @@ Record an area of your screen, with your voice if you like, tidy up the clip, th
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-light.avif 1278w, /_site/shots/record-bar-light@2x.avif 2556w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-dark.avif 1278w, /_site/shots/record-bar-dark@2x.avif 2556w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-light.webp 1278w, /_site/shots/record-bar-light@2x.webp 2556w">
-  <img src="/_site/shots/record-bar-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-dark.webp 1278w, /_site/shots/record-bar-dark@2x.webp 2556w" width="1278" height="747" loading="lazy" alt="An area of a video outlined and ready to record, with the floating bar below it: Ready to record, System audio, Microphone with its level meter, the format, Start recording and Cancel.">
+  <img src="/_site/shots/record-bar-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-bar-dark.webp 1278w, /_site/shots/record-bar-dark@2x.webp 2556w" width="1278" height="747" loading="lazy" alt="A selection over a video with the recording bar below it. Both audio inputs are off and Start recording is available.">
 </picture>
 
-1. Click **Record screen** at the top of the put.gd window or in the tray menu. It has no key until you set one in [**Settings → Hotkeys**](settings.md#hotkeys).
+1. Click **Record** in the header or **Record screen** in the tray menu. It has no key until you set one in [**Settings → Hotkeys**](settings.md#hotkeys).
 2. Drag the area to record. ++esc++ cancels.
 3. On the floating bar, choose a format, and tick **System audio** or **Microphone** if you want sound.
 4. Click **Start recording**.
@@ -46,7 +46,7 @@ Turn on **Draw a ring at each click** in [**Settings → Capture**](settings.md#
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-light.avif 1488w, /_site/shots/record-light@2x.avif 2976w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.avif 1488w, /_site/shots/record-dark@2x.avif 2976w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-light.webp 1488w, /_site/shots/record-light@2x.webp 2976w">
-  <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="The recording review window with a timeline and trim handles.">
+  <img src="/_site/shots/record-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/record-dark.webp 1488w, /_site/shots/record-dark@2x.webp 2976w" width="1488" height="948" loading="lazy" alt="Review recording with an arrow over the video, trim handles on the timeline and the arrow’s timing controls above the timeline.">
 </picture>
 
 Stopping always opens this private review. A clip that needs no changes can go straight to **Upload**.
@@ -57,9 +57,11 @@ Stopping always opens this private review. A clip that needs no changes can go s
 | Trim the ends | Drag the bracket at either end, or press ++i++ and ++o++ at the playhead |
 | Cut out the middle | Drag across the timeline, then click **Cut** or press ++c++ |
 | Cover part of the picture | Click **Redact** (++x++) or **Blur** (++b++), then drag a box on the picture |
+| Draw on the video | Select a time range, open **Annotate** and drag an arrow or shape on the picture. With no range selected, the mark lasts for the whole recording |
+| Change when a drawing appears | Drag either end of its bar below the filmstrip, or edit **Shows from** and **Until** |
 | Undo | ++ctrl+z++ |
 
-**Edits**, in the side panel, lists every trim, cut and cover. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
+Click **Edits** above the timeline to list each trim, cut, cover and drawing. The preview is silent, but the sound stays in the file. **Format** switches between MP4, WebM, GIF and WebP, and GIF and WebP count only the time you keep.
 
 ??? note "More review keys and controls"
     | To | Do this |
@@ -71,7 +73,7 @@ Stopping always opens this private review. A clip that needs no changes can go s
 
     - Undo goes back up to 200 steps.
     - **Cuts** stay on the timeline, hatched, and playback skips them. Select one and choose **Restore** to put it back, or **Play across** to see the join.
-    - **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. Drag its bar on the timeline, or set **Shows from** and **Until** in the side panel, to change when it shows.
+    - **Covers** last the whole clip, or only the stretch you selected first. Click one to move it or drag its handles. To change when it appears, drag its bar on the timeline or set **Shows from** and **Until** above the timeline.
     - Turning off the sound in **Format** removes it from the file.
 
 !!! warning "Blur can sometimes be undone"

@@ -72,7 +72,7 @@ body { background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", 
 .md-search-result__item { border-top-color: var(--border); }
 .foot { margin-top: 64px; border-top: 1px solid var(--border); padding: 24px 0 32px; font-size: 13px; line-height: 20px; color: var(--text-muted); }
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-.foot nav { display: flex; gap: 24px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot a { color: var(--text-muted); text-decoration: none; }
 .foot a:hover { color: var(--text); }
 .foot .credits { margin-top: 16px; }

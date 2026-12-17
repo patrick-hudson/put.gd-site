@@ -219,8 +219,11 @@ def validate_shots(cfg, media_ids=None):
             errors.append(f'{where}: archiveRoot must be an absolute example folder under /home')
         if kind == 'encrypted-links' and step.get('mode', 'off') not in ENCRYPT_MODES:
             errors.append(f'{where}: mode must be one of {list(ENCRYPT_MODES)}')
-        if kind == 'history' and step.get('view', 'list') not in ('list', 'gallery'):
-            errors.append(f'{where}: view must be list or gallery')
+        if kind == 'history' and step.get('view', 'list') not in ('list', 'gallery', 'filmstrip'):
+            errors.append(f'{where}: view must be list, gallery or filmstrip')
+        if 'captureMenu' in step and (kind != 'history' or step.get('view', 'list') != 'list'
+                                      or not isinstance(step['captureMenu'], bool)):
+            errors.append(f'{where}: captureMenu must be a boolean on a History list step')
         if kind == 'sensitive' and not re.fullmatch(r'[a-z0-9][a-z0-9.-]{0,60}\.png', str(step['filename'])):
             errors.append(f'{where}: filename must be a plain lowercase .png name')
         if kind == 'settings' and not all(isinstance(step.get(k, {}), dict) for k in ('preferences', 'restore')):

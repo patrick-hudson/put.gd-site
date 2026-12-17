@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -17,6 +18,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 import config  # noqa: E402
 import imaging  # noqa: E402
 import manifest  # noqa: E402
+import story  # noqa: E402
 
 SITE = HERE.parent.parent
 
@@ -26,6 +28,36 @@ def screen_with_window(backdrop, window_rect, window_color=(90, 90, 90), size=(4
     x, y, w, h = window_rect
     ImageDraw.Draw(image).rectangle([x, y, x + w - 1, y + h - 1], fill=window_color)
     return image
+
+
+@patch('story.time.sleep')
+class SensitivePrompt(unittest.TestCase):
+    def setUp(self):
+        self.driver = Mock(anchors={}, themes={'dark': {'backdrop': '#111'}, 'light': {'backdrop': '#eee'}})
+        self.driver.locate.return_value = [30, 40, 400, 240]
+        self.driver.cli.side_effect = [{'id': 'capture'}, {'sensitive': {'prompt': 1}}, {}, {'state': 'cancelled'}]
+
+    def capture(self, theme='dark'):
+        story.Story.sensitive_prompt(self.driver, {'id': 'warning'}, 'demo.png', theme)
+
+    def test_capture_failure_still_cancels(self, sleep):
+        self.driver.keep.side_effect = OSError('frame failed')
+        with self.assertRaisesRegex(OSError, 'frame failed'):
+            self.capture()
+        self.driver.cli.assert_any_call('operation.decide', {'id': 'capture', 'choice': 'cancel', 'prompt': 1})
+
+    def test_second_window_must_match_first(self, sleep):
+        first = [31, 40, 400, 240]
+        self.driver.anchors['warning'] = {'window': first}
+        with self.assertRaisesRegex(story.StoryError, 'moved'):
+            self.capture('light')
+        self.assertEqual(self.driver.anchors['warning']['window'], first)
+        self.driver.keep.assert_not_called()
+
+    def test_cancel_timeout_stops_the_story(self, sleep):
+        with patch('story.time.monotonic', side_effect=[0, 1, 2, 63]):
+            with self.assertRaisesRegex(story.StoryError, 'did not close'):
+                self.capture()
 
 
 class Locate(unittest.TestCase):
@@ -111,6 +143,12 @@ class Config(unittest.TestCase):
         cfg = copy.deepcopy(self.shots)
         change(cfg)
         return config.validate_shots(cfg, self.media_ids)
+
+    def test_capture_menu_requires_history_list(self):
+        def menu(c):
+            return next(s for s in c['story'] if s['id'] == 'capture-menu')
+        self.assertTrue(self.errors_after(lambda c: menu(c).update(view='filmstrip')))
+        self.assertTrue(self.errors_after(lambda c: menu(c).update(captureMenu='false')))
 
     def test_settings_pages_scroll_and_encrypted_links(self):
         def step(c, sid):

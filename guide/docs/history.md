@@ -6,11 +6,11 @@ Find anything you captured, copy its link again and recover an upload that faile
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.avif 1368w, /_site/shots/history-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.avif 1368w, /_site/shots/history-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-light.webp 1368w, /_site/shots/history-light@2x.webp 2736w">
-  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The History window: today&#x27;s captures with thumbnails and times, counts beside each list on the left, and the newest capture&#x27;s details and link on the right.">
+  <img src="/_site/shots/history-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/history-dark.webp 1368w, /_site/shots/history-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History with recent uploads in a list and a preview of the selected capture on the right.">
 </picture>
 
 1. Click the tray icon, or choose **Open put.gd** in the tray menu.
-2. Type in **Search history**, or pick a list on the left such as **Images** or **Recordings**.
+2. Type in **Search history**, or open **All items** and pick a category such as **Images** or **Recordings**.
 3. Select an item. Its preview, link and details open on the right.
 4. Click **Copy link**. This never uploads anything again.
 
@@ -20,16 +20,27 @@ Items are grouped by day, with work in progress first. Every uploaded file has i
 
 - **Search** looks through the stored file names.
 - **Filter** narrows the list by date, file type, destination or state.
-- **List** and **Gallery**, the two icons beside **Filter**, switch the view.
+- Choose **List**, **Gallery** or **Filmstrip** at the top. put.gd remembers your choice when you restart.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gallery-light.avif 1368w, /_site/shots/gallery-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gallery-dark.avif 1368w, /_site/shots/gallery-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gallery-light.webp 1368w, /_site/shots/gallery-light@2x.webp 2736w">
-  <img src="/_site/shots/gallery-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gallery-dark.webp 1368w, /_site/shots/gallery-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History in gallery view: a grid of larger thumbnails, each with its name, details and time.">
+  <img src="/_site/shots/gallery-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gallery-dark.webp 1368w, /_site/shots/gallery-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Gallery view in History shows the uploaded images and recording as a grid of thumbnails.">
 </picture>
 
 To act on several items at once, close the details pane with ++esc++ and select them. ++enter++ opens the pane again.
+
+### Browse a filmstrip
+
+Select a thumbnail in **Filmstrip**. Press ++left++ or ++right++ to move between images. Press ++space++ to enlarge the preview and ++esc++ to return. **Stored preview** means you're looking at a saved image. Browsing never downloads the original.
+
+<picture class="shot">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/filmstrip-light.avif 1368w, /_site/shots/filmstrip-light@2x.avif 2736w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/filmstrip-dark.avif 1368w, /_site/shots/filmstrip-dark@2x.avif 2736w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/filmstrip-light.webp 1368w, /_site/shots/filmstrip-light@2x.webp 2736w">
+  <img src="/_site/shots/filmstrip-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/filmstrip-dark.webp 1368w, /_site/shots/filmstrip-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Filmstrip view in History shows a large preview of the selected capture above a row of thumbnails.">
+</picture>
 
 ## Use a result
 
@@ -55,13 +66,13 @@ You get a fresh link to the same file, with nothing uploaded again. If your save
 
 ## When something failed
 
-Open **Failed uploads** on the left.
+Choose **All items → Failed uploads**.
 
 - **Retry upload** sends every file of that upload that hasn't arrived yet.
 - **Retry local save** saves the local copy again without uploading.
 - **Save diagnostics…** saves a report you can [send for help](troubleshooting.md#get-help).
 
-The [Error log](settings.md#error-log) keeps every failure and what to do next. On [Dropbox](destinations-dropbox.md) (nightly), [Google Drive](destinations-gdrive.md) (nightly) or [Nextcloud](destinations-nextcloud.md), an upload can arrive without its share link: **Finish share link** makes it without uploading again.
+The [Error log](settings.md#error-log) keeps every failure and what to do next. On [Dropbox](destinations-dropbox.md), [Google Drive](destinations-gdrive.md) or [Nextcloud](destinations-nextcloud.md), an upload can arrive without its share link: **Finish share link** makes it without uploading again.
 
 An item marked **Capture failed**, **Edit failed** or **Upload failed** with no retry has nothing stored. Start a new capture instead.
 
@@ -71,13 +82,10 @@ An item marked **Capture failed**, **Edit failed** or **Upload failed** with no 
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.avif 1368w, /_site/shots/didnt-start-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.avif 1368w, /_site/shots/didnt-start-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-light.webp 1368w, /_site/shots/didnt-start-light@2x.webp 2736w">
-  <img src="/_site/shots/didnt-start-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.webp 1368w, /_site/shots/didnt-start-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="History in a nightly build: the newest row, Selected file, says Didn&#x27;t start · old-invoice.pdf was moved or deleted, above today&#x27;s captures.">
+  <img src="/_site/shots/didnt-start-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/didnt-start-dark.webp 1368w, /_site/shots/didnt-start-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The newest History entry says the upload didn’t start because old-invoice.pdf was moved or deleted.">
 </picture>
 
 An upload that put.gd refused before sending anything keeps a **Didn't start** row with the reason. It isn't counted as a failure. Select it to see which files were refused, then see [Upload didn't start](troubleshooting.md#upload-didnt-start).
-
-!!! note "In nightly builds for now"
-    One row per uploaded file and **Didn't start** rows arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Delete a file from its destination
 

@@ -6,7 +6,7 @@ By the end of this page, put.gd is installed and running in your tray.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/desktop-light.avif 1920w, /_site/shots/desktop-light@2x.avif 3840w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/desktop-dark.avif 1920w, /_site/shots/desktop-dark@2x.avif 3840w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/desktop-light.webp 1920w, /_site/shots/desktop-light@2x.webp 3840w">
-  <img src="/_site/shots/desktop-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/desktop-dark.webp 1920w, /_site/shots/desktop-dark@2x.webp 3840w" width="1920" height="1080" loading="lazy" alt="put.gd running on Fedora 44 with GNOME: the History window open on the desktop.">
+  <img src="/_site/shots/desktop-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/desktop-dark.webp 1920w, /_site/shots/desktop-dark@2x.webp 3840w" width="1920" height="1080" loading="lazy" alt="History on Fedora 44 GNOME with Images selected and the Earth capture ready to share.">
 </picture>
 
 ## Install with one line
@@ -36,20 +36,7 @@ curl -fsSL https://app.put.gd/install | sh -s -- --appimage
 
 ## Stable or nightly
 
-The installer gives you the stable release, 26.1201 ([what's new](whats-new.md)). A nightly build comes out every day with everything finished since. The pictures show the stable release, so a nightly can look a little different. Pictures in a section about a nightly feature show nightly 26.1209.
-
-Until the next stable release, these need a nightly:
-
-- The [Dropbox](destinations-dropbox.md), [Google Cloud Storage](destinations-gcs.md) and [Google Drive](destinations-gdrive.md) destinations.
-- The [Imgur](destinations-imgur.md), [Catbox and Litterbox](destinations-catbox.md) and [Uguu](destinations-uguu.md) destinations, and [Other uploads](destinations-imgur.md#other-uploads) for an image-only destination.
-- Backblaze B2 through its [S3-compatible API](destinations-s3.md#s3-compatible-services) as an S3 destination.
-- [Albums](albums.md): several files behind one link.
-- [Copy image from region](copy-text.md#copy-an-image-instead), [Upload files…](file-manager.md#choose-files-from-putgd) and [Capture scrolling region & edit](scrolling.md#edit-it-first).
-- [Upload didn't start](troubleshooting.md#upload-didnt-start) notices and History's **Didn't start** rows, one History row per uploaded file, and the "4 of 5 files uploaded" notice.
-- In [Settings → Save & share](settings.md#save-share), **Link format** (plain, Markdown or HTML), and files uploaded together copying each link as it finishes.
-- **Upload to … instead** when an edited image is [too large for the destination](edit.md#finish-your-edit).
-- The optional [PaddleOCR](copy-text.md#recognition-engine) (**PP-OCRv6 Tiny**) text recognition engine.
-- The [anonymous version count](settings.md#updates) in Settings → General → Updates, which you can turn off.
+The installer gives you the [stable release](whats-new.md) shown in this guide. A nightly build includes more recent changes and can look different.
 
 To install the nightly:
 

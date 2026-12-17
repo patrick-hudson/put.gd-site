@@ -6,7 +6,7 @@ A destination is the place put.gd uploads your files to, such as a storage bucke
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.avif 1368w, /_site/shots/storage-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.webp 1368w, /_site/shots/storage-light@2x.webp 2736w">
-  <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with an S3 bucket: S3 service, bucket, region, folder, upload access request, who can open files and link domain.">
+  <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="814" loading="lazy" alt="An S3 destination in put.gd with its bucket, region and link settings.">
 </picture>
 
 ## Pick a service
@@ -18,16 +18,16 @@ put.gd has no hosting service of its own. Your files go to storage you choose: y
 | [**Cloudflare R2**](destinations-r2.md) | Direct links and custom domains at low cost | A bucket and an API token |
 | [**Amazon S3 and compatible**](destinations-s3.md) | AWS accounts and S3-compatible hosts | A bucket and an access key |
 | [**Backblaze B2**](destinations-b2.md) | Low-cost object storage | A bucket and an application key |
-| [**Google Cloud Storage**](destinations-gcs.md) (nightly) | Google Cloud projects | A bucket and a service account key |
-| [**Dropbox**](destinations-dropbox.md) (nightly) | The quickest setup with a Dropbox account | Browser sign-in |
-| [**Google Drive**](destinations-gdrive.md) (nightly) | The quickest setup with a Google account | Browser sign-in |
+| [**Google Cloud Storage**](destinations-gcs.md) | Google Cloud projects | A bucket and a service account key |
+| [**Dropbox**](destinations-dropbox.md) | The quickest setup with a Dropbox account | Browser sign-in |
+| [**Google Drive**](destinations-gdrive.md) | The quickest setup with a Google account | Browser sign-in |
 | [**Nextcloud**](destinations-nextcloud.md) | Your own or a hosted Nextcloud | Browser sign-in |
 | [**Proton Drive**](destinations-proton.md) | An end-to-end encrypted drive | Browser sign-in |
 | [**SFTP**](destinations-sftp.md) | Your own Linux server | SSH access |
 | [**WebDAV**](destinations-nextcloud.md#webdav) | Any WebDAV server | An address, user name and password |
-| [**Uguu**](destinations-uguu.md) (nightly) | An Uguu file host you or someone you trust runs | The server's address |
-| [**Catbox / Litterbox**](destinations-catbox.md) (nightly) | Quick public links on a host you don't control | Nothing |
-| [**Imgur**](destinations-imgur.md) (nightly) | Images on Imgur | Nothing, or an Imgur sign-in |
+| [**Uguu**](destinations-uguu.md) | An Uguu file host you or someone you trust runs | The server's address |
+| [**Catbox / Litterbox**](destinations-catbox.md) | Quick public links on a host you don't control | Nothing |
+| [**Imgur**](destinations-imgur.md) | Images on Imgur | Nothing, or an Imgur sign-in |
 | [**Custom uploader (HTTP)**](destinations-custom.md) | Zipline, Chibisafe, XBackBone or your own API | A ShareX `.sxcu` file, or the server's details |
 
 [Encrypted links](encrypted-links.md) lists which destinations can encrypt your files.

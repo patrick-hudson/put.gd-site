@@ -3,24 +3,21 @@
 Put several pictures, recordings and other files behind one link, in your order, each with an optional caption. It suits a step-by-step guide or a set of screenshots someone should see together.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 761w, /_site/shots/album-light@2x.avif 1522w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 761w, /_site/shots/album-dark@2x.avif 1522w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 761w, /_site/shots/album-light@2x.webp 1522w">
-  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 761w, /_site/shots/album-dark@2x.webp 1522w" width="761" height="556" loading="lazy" alt="The Album window: the title Earth from far away, Unfinished album · not shared yet, three NASA photos with captions, and at the bottom To demo.put.gd, Encrypt, 3 items · 535 KB and Share album.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.avif 808w, /_site/shots/album-light@2x.avif 1616w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.avif 808w, /_site/shots/album-dark@2x.avif 1616w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-light.webp 808w, /_site/shots/album-light@2x.webp 1616w">
+  <img src="/_site/shots/album-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/album-dark.webp 808w, /_site/shots/album-dark@2x.webp 1616w" width="808" height="688" loading="lazy" alt="An unfinished album titled Earth from far away, with three captioned NASA photos and a Share album button.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Albums arrive in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 Whoever opens the link sees one page in their browser: your title, then the items one under another with their captions. A click on a picture zooms in. There is no put.gd server and no account: the album is one file on your own destination.
 
 ## Make one
 
 1. Start the album in one of these ways:
-    - Click **Make an album** on the action bar, or choose **Files & albums → Make an album** in the tray.
-    - Choose **Make an album from images…** from the arrow beside **Make an album** (in the tray, **Files & albums → Album from images…**) and pick images on your computer.
+    - Click **Album** in the header, or choose **Files & albums → Make an album** in the tray.
+    - Choose **Make an album from images…** from the arrow beside **Album** (in the tray, **Files & albums → Album from images…**) and pick images on your computer.
     - In [History](history.md), select items and choose **Make an album**. They go in oldest first.
-2. Add more with **Add images…**, or drop image files on the window or on the **Make an album** button.
+2. Add more with **Add images…**, or drop image files on the window or on the **Album** button.
 3. Type a title at the top, and a caption under any item.
 4. Put the items in order with the arrows, the drag handle, or ++alt+up++ and ++alt+down++. The **×** takes an item out.
 5. Choose the destination in **To**, and turn on **Encrypt** if only people with the full link should open it.
@@ -30,7 +27,7 @@ The link is copied like any upload's, and the album appears in History under **O
 
 ## The unfinished album
 
-An album you haven't shared yet is kept until you share or discard it, even if you close the window or restart put.gd. There is only one. While you have it, the **Make an album** button shows how many items it holds, the tray's menu reads **Continue album**, and History's action reads **Add to unfinished album**.
+An album you haven't shared yet is kept until you share or discard it, even if you close the window or restart put.gd. There is only one. While you have it, the **Album** button shows how many items it holds, the tray's menu reads **Continue album**, and History's action reads **Add to unfinished album**.
 
 **Discard album…** at the bottom of the window throws it away.
 

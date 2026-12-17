@@ -6,13 +6,13 @@ Upload to your own Amazon S3 bucket, or another S3-compatible service, and get a
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.avif 1368w, /_site/shots/storage-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.avif 1368w, /_site/shots/storage-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-light.webp 1368w, /_site/shots/storage-light@2x.webp 2736w">
-  <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with an S3 bucket: S3 service, bucket, region, folder, upload access request, who can open files and link domain.">
+  <img src="/_site/shots/storage-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/storage-dark.webp 1368w, /_site/shots/storage-dark@2x.webp 2736w" width="1368" height="814" loading="lazy" alt="An S3 destination in put.gd with its bucket, region and link settings.">
 </picture>
 
 !!! note "Before you start"
     - You need an [Amazon Web Services (AWS)](https://aws.amazon.com/) account. S3 bills for storage and bandwidth; light screenshot use costs a few cents a month.
     - For a custom domain such as `https://i.example.com`, plan to put **Amazon CloudFront** in front of the bucket. S3 alone doesn't serve HTTPS on your own domain, and put.gd needs `https://`.
-    - On Cloudflare R2, Backblaze B2 or Google Cloud Storage, use their own destinations: [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md) (nightly).
+    - On Cloudflare R2, Backblaze B2 or Google Cloud Storage, use their own destinations: [Cloudflare R2](destinations-r2.md), [Backblaze B2](destinations-b2.md) or [Google Cloud Storage](destinations-gcs.md).
     - On MinIO, Wasabi or another S3-compatible service, skip the AWS steps: follow [S3-compatible services](#s3-compatible-services), then [Step 4: Configure put.gd](#step-4-configure-putgd).
 
 ## Step 1: Create an S3 bucket
@@ -204,12 +204,12 @@ For MinIO, DigitalOcean Spaces, Wasabi, Scaleway, Ceph RGW, Garage or another S3
 | Provider | What to use in put.gd |
 | --- | --- |
 | **Cloudflare R2** | Use the dedicated [Cloudflare R2](destinations-r2.md) destination. Existing S3 profiles pointing at R2 keep working and offer **Move to Cloudflare R2**. |
-| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. In nightly builds B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. See the note below. |
-| **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination (nightly). |
+| **Backblaze B2** | Use the dedicated [Backblaze B2](destinations-b2.md) destination. B2's S3 API works too: choose **Other S3-compatible**, enter the bucket's S3 endpoint (such as `https://s3.us-west-001.backblazeb2.com`) and its region (`us-west-001`), and use an application key, not the master key. See the note below. |
+| **Google Cloud Storage** | Use the dedicated [Google Cloud Storage](destinations-gcs.md) destination. |
 | **Other S3-compatible hosts** | Choose **Other S3-compatible**. The service must support conditional writes (`If-None-Match`), which stop an upload from silently overwriting another file. |
 
-??? note "Backblaze B2 through its S3 API (nightly)"
-    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap. See [stable or nightly](index.md#stable-or-nightly).
+??? note "Backblaze B2 through its S3 API"
+    B2 refuses the conditional-write headers, so put.gd checks each name right before it uploads or deletes. If another app writes the same name in that moment, the file put.gd replaced stays in the bucket as an older version for as long as the bucket's lifecycle rules keep older versions. The [Backblaze B2](destinations-b2.md) destination doesn't have this gap.
 
 ??? note "Garage and Zenko CloudServer"
     Garage and Zenko CloudServer accept conditional-write headers but ignore them. put.gd still checks each name before uploading, but if two apps upload the exact same name at the same moment, one can overwrite the other. If multiple apps upload to the same folder there, choose **Random names** (UUID style) under **Settings → Save & share → File names**. Also avoid `$ & , : = @` in file names or **Folder in bucket** on Garage.

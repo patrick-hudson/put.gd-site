@@ -6,11 +6,8 @@ Upload to your Dropbox and get a share link for each file.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-light.avif 1368w, /_site/shots/dropbox-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-dark.avif 1368w, /_site/shots/dropbox-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-light.webp 1368w, /_site/shots/dropbox-light@2x.webp 2736w">
-  <img src="/_site/shots/dropbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-dark.webp 1368w, /_site/shots/dropbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Dropbox destination, signed out: Sign in with Dropbox and the upload folder.">
+  <img src="/_site/shots/dropbox-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/dropbox-dark.webp 1368w, /_site/shots/dropbox-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Dropbox destination before sign-in, with an option to choose an upload folder.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Dropbox arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Set it up
 

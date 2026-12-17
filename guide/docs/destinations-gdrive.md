@@ -6,11 +6,8 @@ Upload to a folder in your Google Drive and get a share link for each file.
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-light.avif 1368w, /_site/shots/gdrive-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-dark.avif 1368w, /_site/shots/gdrive-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-light.webp 1368w, /_site/shots/gdrive-light@2x.webp 2736w">
-  <img src="/_site/shots/gdrive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-dark.webp 1368w, /_site/shots/gdrive-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Destinations page with a new Google Drive destination, signed out: Sign in with Google and the upload folder.">
+  <img src="/_site/shots/gdrive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/gdrive-dark.webp 1368w, /_site/shots/gdrive-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="A Google Drive destination before sign-in, with an option to choose an upload folder.">
 </picture>
-
-!!! note "In nightly builds for now"
-    Google Drive arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Set it up
 

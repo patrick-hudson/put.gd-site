@@ -68,15 +68,7 @@ extra_css = ["stylesheets/guide.css"]
 [project.extra]
 # Pages for features only in nightly builds. The sidebar marks them "nightly"; a test keeps this list
 # in step with the pages' "In nightly builds for now" notes. Remove a page here when it reaches stable.
-nightly = [
-  "albums.md",
-  "destinations-gcs.md",
-  "destinations-dropbox.md",
-  "destinations-gdrive.md",
-  "destinations-uguu.md",
-  "destinations-catbox.md",
-  "destinations-imgur.md",
-]
+nightly = []
 
 [project.theme]
 custom_dir = "overrides"

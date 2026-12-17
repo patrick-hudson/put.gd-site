@@ -1,13 +1,27 @@
 # Site screenshots
 
-`public/_site/shots/` is produced by one command. It drives put.gd in the real
-GNOME session of a physical lab desktop and reads every frame back from that
-screen over the desktop's loopback VNC, so you can watch the whole run on the
-display wall.
+The current pictures show the Fedora 44 RPM from the v26.1216.8709 draft
+(commit `add9e4bf13bf939bb4ac9e459903829c4d44a755`, SHA-256
+`afad9b0a050935339e86efdbd39c3dbe99a70f1efb68a044368bcaf474ff692c`).
+We ran the story in fresh Fedora 44 QEMU guests on GNOME 50.0 Wayland at
+3840 × 2160 and 200% scale. A lab controller verified the installed build and
+drove each guest through SSH and its live display on the wall. The builder cropped
+and encoded the frames with the same tools used for physical captures.
+
+The recording bar and review show a 33-second source clip starting six seconds
+into the trailer. For History, we used the 20-second excerpt in `shots.json`
+so the recording thumbnail shows a scene. Check the thumbnail in Gallery
+before keeping the History pictures. Playback timing can vary between runs.
+
+## Physical capture
+
+The command below targets a physical lab desktop. Check the installed desktop
+against the app's supported GNOME version before running it. Review package
+transactions and arrange lab access with the coordinator first.
 
 ```sh
 python3 tools/shots/capture.py                      # f44, latest nightly
-python3 tools/shots/capture.py --host f44 --release v26.1201.7501
+python3 tools/shots/capture.py --host f44 --release v26.1216.8709
 ```
 
 Rerun it whenever the app's UI changes, then run `python3 tools/guide_pictures.py`
@@ -62,16 +76,15 @@ its cleanup check passes):
    fresh `putgd-lab-<uuid>` reference. The blank lab keyring is unlocked only if
    that needs no prompt.
 5. Covers the screen with its own backdrop window. The backdrop is magenta while
-   a window is located, then dark `#121212` or light `#EDEDEA`. Your windows stay
+   a window is located, then dark `#101012` or light `#E5E5E8`. Your windows stay
    behind it, untouched.
 6. Runs put.gd with private config, data, cache, state and runtime dirs, plus
-   Loupe and Showtime with private dirs and in-memory settings. Only the session's
-   sound server is shared (`PULSE_SERVER`), for the recording bar's microphone. It turns
+   Loupe and Showtime with private dirs and in-memory settings. The recording uses neither microphone nor system audio. It turns
    notification banners off and switches GNOME's colour scheme for each theme.
 7. Runs the story: region captures of NASA photos, an edit with step numbers and a
    redaction, a region recording of the Sintel trailer (its floating bar first, with
-   the microphone ticked), a clipboard file upload, then History in list and gallery,
-   Destinations, Settings and About.
+   audio off), a clipboard file upload, then History in List, Gallery and Filmstrip,
+   the capture menu, Destinations, Settings and About. The sensitive-text example runs last so its local thumbnail stays out of History pictures.
 8. For `desktop`, moves the History window to the last (empty) workspace with
    Super+Shift+End, sets the stock wallpaper and grabs the whole screen, then
    switches back with Super+Home.
@@ -118,9 +131,9 @@ under a UUID key with `PermissionStore.Set` and write that UUID to the token fil
     highlight, blur, text, step, pen) with positions as fractions of the image, and
     `tool` is the tool left selected.
   - `record`: `"bar": "NAME"` also keeps a frame of the floating bar, ready to record,
-    as a step called NAME (anchors `viewer`, the player window, and `area`);
-    `"microphone": true` ticks Microphone, which needs an input on the host.
-  - `history`: `"view": "gallery"` for the gallery.
+    as a step called NAME (anchors `viewer`, the player window, and `area`). The review shows an arrow drawn in the app.
+  - `history`: `"view": "gallery"` or `"view": "filmstrip"` for those views, or
+    `"captureMenu": true` to open the main capture button’s menu in List.
   - `settings`: `page` picks a Settings page by its key (`General`, `Capture`,
     `Output` for Save & share, `Text` for Text & redaction, `Shortcuts`, `Advanced`,
     `Errors`) through `ui.settingsPage`; `row` instead clicks that rail row. `scroll`

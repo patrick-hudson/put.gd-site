@@ -3,8 +3,8 @@
   "output": "public/_site/shots",
   "pace": {"step": 2.0, "hold": 2.0},
   "themes": {
-    "dark": {"backdrop": "#121212", "desktopScheme": "prefer-dark"},
-    "light": {"backdrop": "#EDEDEA", "desktopScheme": "default"}
+    "dark": {"backdrop": "#101012", "desktopScheme": "prefer-dark"},
+    "light": {"backdrop": "#E5E5E8", "desktopScheme": "default"}
   },
   "encode": {
     "scales": {"2x": 1.0, "1x": 0.5},
@@ -28,18 +28,19 @@
        {"kind": "step", "at": [0.33, 0.447], "number": 2, "size": 110, "color": "#FF5A36"}
      ]},
     {"id": "record", "kind": "record", "media": "sintel", "clip": {"start": 20, "seconds": 20},
-     "area": [0.12, 0.14, 0.76, 0.72], "seconds": 6, "trim": [0.8, 5.2], "playheads": [1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], "bar": "record-bar", "microphone": true},
+     "area": [0.12, 0.14, 0.76, 0.72], "seconds": 6, "trim": [0.8, 5.2], "playheads": [1.2, 1.8, 2.4, 3.0, 3.6, 4.2, 4.8], "bar": "record-bar"},
     {"id": "upload", "kind": "file-upload", "media": "blue-marble", "filename": "blue-marble.jpg"},
     {"id": "album", "kind": "album", "images": ["blue-marble", "earthrise", "saturn"], "title": "Earth from far away",
      "captions": ["Apollo 17, on the way to the Moon.", "Apollo 8, from lunar orbit.", "Cassini, from behind Saturn: Earth is the dot below the rings."]},
-    {"id": "sensitive", "kind": "sensitive", "filename": "staging-env.png"},
-    {"id": "capture", "kind": "region-capture", "media": "earthrise", "selection": [0.381, 0.37, 0.378, 0.231], "hold": true},
+    {"id": "capture", "kind": "region-capture", "media": "earthrise", "selection": [0.37, 0.425, 0.378, 0.231], "hold": true},
     {"id": "history", "kind": "history", "window": [1320, 880]},
     {"id": "gallery", "kind": "history", "window": [1320, 880], "view": "gallery"},
+    {"id": "filmstrip", "kind": "history", "window": [1320, 880], "view": "filmstrip"},
+    {"id": "capture-menu", "kind": "history", "window": [1320, 880], "captureMenu": true},
     {"id": "refused", "kind": "refusal", "filename": "old-invoice.pdf"},
     {"id": "didnt-start", "kind": "history", "window": [1320, 880]},
-    {"id": "storage", "kind": "destinations"},
-    {"id": "settings", "kind": "settings", "page": "Shortcuts"},
+    {"id": "storage", "kind": "destinations", "window": [1320, 766]},
+    {"id": "settings", "kind": "settings", "window": [1320, 880], "page": "Shortcuts"},
     {"id": "general", "kind": "settings", "page": "General"},
     {"id": "capture-settings", "kind": "settings", "page": "Capture"},
     {"id": "save-share", "kind": "settings", "page": "Output", "archiveRoot": "/home/alice/Documents/put.gd"},
@@ -59,14 +60,15 @@
     {"id": "gcs", "kind": "destination", "provider": "gcs"},
     {"id": "gdrive", "kind": "destination", "provider": "google-drive"},
     {"id": "dropbox", "kind": "destination", "provider": "dropbox"},
-    {"id": "sftp", "kind": "destination", "provider": "sftp", "keyFile": true},
+    {"id": "sftp", "kind": "destination", "provider": "sftp"},
     {"id": "error-log", "kind": "settings", "page": "Errors"},
     {"id": "encrypted", "kind": "encrypted-links", "mode": "on"},
     {"id": "style", "kind": "settings", "page": "Capture", "scroll": "end", "window": [1320, 880], "preferences": {"captureStyle": {"enabled": true, "backdrop": {"kind": "gradient", "color": "#f2c98a", "colorEnd": "#c9733a"}}}, "restore": {"captureStyle": {"enabled": false}}},
     {"id": "desktop", "kind": "desktop", "window": [1320, 880]},
     {"id": "tray", "kind": "tray"},
     {"id": "file-manager", "kind": "file-manager"},
-    {"id": "about", "kind": "about"}
+    {"id": "about", "kind": "about"},
+    {"id": "sensitive", "kind": "sensitive", "filename": "staging-env.png"}
   ],
   "shots": [
     {"name": "history", "step": "history", "themes": ["dark", "light"],
@@ -104,7 +106,7 @@
     {"name": "save-share", "step": "save-share", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}},
     {"name": "encrypted", "step": "encrypted", "themes": ["dark", "light"],
-     "desktop": {"anchor": "window", "pad": 48}},
+     "desktop": {"anchor": "window", "rect": [448, 1304, 1856, 456]}},
     {"name": "text-settings", "step": "text-settings", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}},
     {"name": "custom", "step": "custom", "themes": ["dark", "light"],
@@ -145,9 +147,9 @@
      "desktop": {"anchor": "window", "pad": 48}},
     {"name": "dropbox", "step": "dropbox", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}},
-    {"name": "hotkeys-nightly", "step": "settings", "themes": ["dark", "light"],
+    {"name": "filmstrip", "step": "filmstrip", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}},
-    {"name": "save-share-nightly", "step": "save-share", "themes": ["dark", "light"],
+    {"name": "capture-menu", "step": "capture-menu", "themes": ["dark", "light"],
      "desktop": {"anchor": "window", "pad": 48}}
   ]
 }

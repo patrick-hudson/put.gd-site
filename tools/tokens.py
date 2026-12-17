@@ -18,7 +18,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_REPO = os.environ.get("PUTGD_REPO", "/home/patrick/work/put.gd")
-COLOR = re.compile(r'QColor\(\s*(?:"(#[0-9A-Fa-f]{6})"|(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+))\s*\)')
+COLOR = re.compile(r'QColor\(\s*(?:"(#[0-9A-Fa-f]{6})"|0x([0-9A-Fa-f]{6})|(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+))\s*\)')
 
 
 def fields(header: str) -> list[str]:
@@ -38,7 +38,9 @@ def palette(source: str, name: str) -> list[tuple[int, int, int, int]]:
     if not block:
         raise ValueError(f"palette {name} not found")
     out = []
-    for hexa, r, g, b, a in COLOR.findall(block.group(1)):
+    for hexa, rgb, r, g, b, a in COLOR.findall(block.group(1)):
+        if rgb:
+            hexa = "#" + rgb
         if hexa:
             out.append((int(hexa[1:3], 16), int(hexa[3:5], 16), int(hexa[5:7], 16), 255))
         else:

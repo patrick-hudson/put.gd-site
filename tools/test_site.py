@@ -189,6 +189,10 @@ const Palette light{
 
 
 class Tokens(unittest.TestCase):
+    def test_rgb_literals_match_quoted_colours(self):
+        rgb = SOURCE.replace('QColor("#191919")', "QColor(0x191919)").replace('QColor("#EDEDEA")', "QColor(0xEDEDEA)")
+        self.assertEqual(tokens.tokens(HEADER, rgb), tokens.tokens(HEADER, SOURCE))
+
     def test_fields_in_order_without_comments(self):
         self.assertEqual(tokens.fields(HEADER), ["well", "bg", "border", "text"])
 

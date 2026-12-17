@@ -3,10 +3,10 @@
 Have put.gd read each capture before it uploads, and warn you or cover it when it shows a card number, a key, your name or other private text.
 
 <picture class="shot">
-  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.avif 672w, /_site/shots/sensitive-light@2x.avif 1344w">
-  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.avif 672w, /_site/shots/sensitive-dark@2x.avif 1344w">
-  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-light.webp 672w, /_site/shots/sensitive-light@2x.webp 1344w">
-  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 672px" srcset="/_site/shots/sensitive-dark.webp 672w, /_site/shots/sensitive-dark@2x.webp 1344w" width="672" height="390" loading="lazy" alt="The Sensitive text found panel: the capture shows a card number and 2 keys or tokens, with a preview that covers them, and the buttons Cancel, Open in editor, Upload anyway and Redact and upload.">
+  <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 696px" srcset="/_site/shots/sensitive-light.avif 696w, /_site/shots/sensitive-light@2x.avif 1392w">
+  <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 696px" srcset="/_site/shots/sensitive-dark.avif 696w, /_site/shots/sensitive-dark@2x.avif 1392w">
+  <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 696px" srcset="/_site/shots/sensitive-light.webp 696w, /_site/shots/sensitive-light@2x.webp 1392w">
+  <img src="/_site/shots/sensitive-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 696px" srcset="/_site/shots/sensitive-dark.webp 696w, /_site/shots/sensitive-dark@2x.webp 1392w" width="696" height="390" loading="lazy" alt="A warning before upload reports a possible card number and two keys.">
 </picture>
 
 1. Open **Settings → Text & redaction**.
@@ -34,9 +34,6 @@ The panel has no title bar: drag it by its body. If another window hides it, cli
 After an upload it covered, the notification says what, such as "Covered 1 card number." With **Keep a local copy** on, both the covered image and the original, with `-original` in its name, stay on this computer.
 
 If put.gd couldn't finish checking, for example because recognition timed out or a language's data is missing, it asks you anyway with **Couldn't finish checking this capture** and the reason. It never uploads a capture it couldn't check without asking.
-
-!!! note "In nightly builds for now"
-    Choosing **PaddleOCR (higher accuracy)** as the [recognition engine](copy-text.md#recognition-engine) for the pre-upload check arrives in the next stable release (Stable 26.1201 uses Tesseract). See [stable or nightly](index.md#stable-or-nightly).
 
 ## Report a false alarm
 
@@ -69,7 +66,7 @@ The check uses the languages and [recognition engine](copy-text.md#recognition-e
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.avif 1368w, /_site/shots/text-settings-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.avif 1368w, /_site/shots/text-settings-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-light.webp 1368w, /_site/shots/text-settings-light@2x.webp 2736w">
-  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → Text &amp; redaction: Text recognition with its three languages, then My redaction list with Words and phrases and Regular expressions. The Sensitive text check is below these.">
+  <img src="/_site/shots/text-settings-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/text-settings-dark.webp 1368w, /_site/shots/text-settings-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Text &amp; redaction settings with PaddleOCR selected, the included model, language choices and My redaction list.">
 </picture>
 
 **My redaction list** covers words you choose, such as a host name, a client or a project name. Add them in **Settings → Text & redaction → My redaction list**:

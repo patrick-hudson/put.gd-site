@@ -6,10 +6,10 @@ Get one tall image of something longer than your screen, such as a web page, a d
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-light.avif 975w, /_site/shots/capture-light@2x.avif 1950w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.avif 975w, /_site/shots/capture-dark@2x.avif 1950w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-light.webp 975w, /_site/shots/capture-light@2x.webp 1950w">
-  <img src="/_site/shots/capture-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.webp 975w, /_site/shots/capture-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="A region being selected with put.gd. A scrolling capture starts the same way: drag over the content you want.">
+  <img src="/_site/shots/capture-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/capture-dark.webp 975w, /_site/shots/capture-dark@2x.webp 1950w" width="975" height="1021" loading="lazy" alt="A rectangular selection around Earth above the Moon, with the size beside the selection.">
 </picture>
 
-1. Click **Scrolling region** at the top of the put.gd window, or choose **Other captures → Capture scrolling region** in the tray menu. It has no key until you set one in [hotkeys](settings.md#hotkeys).
+1. Open the main capture button’s arrow and choose **Capture scrolling region**, or choose **Other captures → Capture scrolling region** in the tray menu. It has no key until you set one in [hotkeys](settings.md#hotkeys).
 2. Drag a rectangle over the content that scrolls, and include its scrollbar. The capture starts as soon as you let go.
 3. Scroll down with the mouse wheel, the touchpad, the keys or the scrollbar. The image grows as the page moves.
 4. Click **Done** at the end, or press your scrolling capture key again.
@@ -18,12 +18,9 @@ The result is one PNG. It goes to your default output, unless you give **Capture
 
 ## Edit it first
 
-To mark up the long image before it goes anywhere, choose **Capture scrolling region & edit**. It's the first entry behind the arrow beside **Capture region & edit** on the action bar, and **Edit image → Scroll capture & edit** in the tray. It has no key until you set one. The capture works the same way, then opens in the [editor](edit.md) and uses **Capture region & edit**'s output.
+To mark up the long image before it goes anywhere, choose **Capture scrolling region & edit**. Open the **Edit** menu in the header or choose **Edit image → Scroll capture & edit** in the tray. It has no key until you set one. The capture works the same way, then opens in the [editor](edit.md) and uses **Capture region & edit**'s output.
 
 An image over 24 megapixels is too large for the editor. A **Too large to edit** panel offers **Upload without editing**, **Save a copy…** or **Discard**, and ++enter++ alone picks none of them. An image sent without editing isn't checked for [private details](sensitive-text.md).
-
-!!! note "In nightly builds for now"
-    **Capture scrolling region & edit** arrives in the next stable release. See [stable or nightly](index.md#stable-or-nightly).
 
 ## Let put.gd scroll for you
 

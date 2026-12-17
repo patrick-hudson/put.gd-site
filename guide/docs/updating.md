@@ -6,12 +6,12 @@ put.gd checks once a day and tells you when a new version is out. Nothing instal
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-light.avif 1368w, /_site/shots/updates-light@2x.avif 2736w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-dark.avif 1368w, /_site/shots/updates-dark@2x.avif 2736w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-light.webp 1368w, /_site/shots/updates-light@2x.webp 2736w">
-  <img src="/_site/shots/updates-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-dark.webp 1368w, /_site/shots/updates-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="Settings → General scrolled to Updates: Check for updates once a day, Channel, Status with Check now, and Other channel.">
+  <img src="/_site/shots/updates-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 720px" srcset="/_site/shots/updates-dark.webp 1368w, /_site/shots/updates-dark@2x.webp 2736w" width="1368" height="928" loading="lazy" alt="The Updates section in General shows the Stable channel, version count option and Check now button.">
 </picture>
 
 ## What the Updates section shows
 
-Open **Settings → General** and scroll to **Updates**. The picture shows a nightly Fedora package with the daily check off.
+Open **Settings → General** and scroll to **Updates**. The picture shows a stable Fedora package with the daily check off.
 
 - **Check for updates once a day** is on by default. **Check now** works either way.
 - **Channel** is *Stable* or *Nightly*. On an AppImage you choose it here. On a package, the line below names the repository file that sets it.
@@ -22,18 +22,18 @@ The request carries nothing that identifies you, and your computer does the comp
 
 ## Which version you have
 
-The version is at the bottom right of the main window. For more, open the menu (☰) and choose **About put.gd**: **Build details** has what to quote in a bug report.
+Open the application menu to see the version. For a bug report, choose **About put.gd** and look under **Build details**.
 
 <picture class="shot">
   <source media="(prefers-color-scheme: light)" type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.avif 528w, /_site/shots/about-light@2x.avif 1056w">
   <source type="image/avif" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.avif 528w, /_site/shots/about-dark@2x.avif 1056w">
   <source media="(prefers-color-scheme: light)" type="image/webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-light.webp 528w, /_site/shots/about-light@2x.webp 1056w">
-  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="The About put.gd window: the app icon, its version, Build details and a link to the put.gd website.">
+  <img src="/_site/shots/about-dark.webp" sizes="(max-width: 760px) calc(100vw - 32px), 528px" srcset="/_site/shots/about-dark.webp 528w, /_site/shots/about-dark@2x.webp 1056w" width="528" height="361" loading="lazy" alt="About put.gd shows version 26.1216.8709, a collapsed Build details section and the website link.">
 </picture>
 
 ## Who is told
 
-**Update available** appears beside the version at the bottom right of the main window. Click it to open **Updates**. Some installs also show it in the tray menu.
+In the application menu, **Check for updates** changes to **Update available**. Choose it to open **Updates** and check again. Some installs also show it in the tray menu.
 
 | Your install | Notification | Tray menu |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ The old version stays beside the AppImage as a hidden file until the new one has
 
 ## Switch between nightly and stable
 
-Nightly builds carry [what's new since the last stable release](index.md#stable-or-nightly), so a stable release is usually older than the nightly you have.
+Switching [from nightly to stable](index.md#stable-or-nightly) usually installs an older version.
 
 === "AppImage"
 
