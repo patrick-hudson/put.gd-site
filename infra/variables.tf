@@ -29,17 +29,16 @@ variable "github_repository_name" {
 }
 
 # The repository uses GitHub's immutable OIDC subject, so the token's "sub" carries the owner and
-# repository ids: repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:NAME. The repository moves from
-# patrick-hudson to the putgd organization (put.gd-desktop #2554). A transfer keeps the repository
-# id but changes the owner part, so the deploy role trusts both owners until the first deploy from
-# putgd; then remove patrick-hudson. Ids: `gh api users/patrick-hudson -q .id`,
-# `gh api orgs/putgd -q .id`, `gh api repos/putgd/put.gd-site -q .id`.
+# repository ids: repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:NAME. The repository moved from
+# patrick-hudson to the putgd organization (put.gd-desktop #2554); a transfer keeps the repository
+# id but changes the owner part. Add an owner here before a future transfer and remove the old one
+# after the first deploy from the new owner. Ids: `gh api orgs/putgd -q .id`,
+# `gh api repos/putgd/put.gd-site -q .id`.
 variable "github_owner_ids" {
   description = "Numeric GitHub id of each account allowed to own the repository in its OIDC subject."
   type        = map(number)
   default = {
-    "patrick-hudson" = 5728403
-    "putgd"          = 368084315
+    "putgd" = 368084315
   }
 }
 
@@ -103,21 +102,19 @@ variable "desktop_repository_name" {
   default     = "put.gd-desktop"
 }
 
-# The desktop repository moves from patrick-hudson to the putgd organization
+# The desktop repository moved from patrick-hudson to the putgd organization
 # (put.gd-desktop #2554). A transfer keeps the repository id but changes the owner part of its
-# immutable OIDC subject, so the map role trusts both owners until the first nightly from putgd
-# publishes the map; then remove patrick-hudson. Ids: `gh api users/patrick-hudson -q .id`,
-# `gh api orgs/putgd -q .id`.
+# immutable OIDC subject: add an owner here before a future transfer and remove the old one after
+# the first nightly from the new owner publishes the map. Id: `gh api orgs/putgd -q .id`.
 variable "desktop_owner_ids" {
   description = "Numeric GitHub id of each account allowed to own the desktop repository in its OIDC subject."
   type        = map(number)
   default = {
-    "patrick-hudson" = 5728403
-    "putgd"          = 368084315
+    "putgd" = 368084315
   }
 }
 
-# `gh api repos/patrick-hudson/put.gd-desktop -q .id`; unchanged by the transfer.
+# `gh api repos/putgd/put.gd-desktop -q .id`; unchanged by the transfer.
 variable "desktop_repository_id" {
   description = "Numeric id of the desktop repository, for its immutable OIDC subject."
   type        = number
