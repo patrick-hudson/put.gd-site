@@ -226,29 +226,40 @@ def behaviour(browser, base, results, out=None):
         expect(results, "hidden: animation resumes", page.evaluate(STATE)["running"] > 0)
         context.close()
 
-    # Sample each animated pose: the bowl remains fixed and the tree gap stays open.
+    # Sample each animated pose: the Folded P stays fixed behind the decorations.
     for season in ("november", "december"):
         context = browser.new_context(viewport={"width": 1280, "height": 900})
         page = context.new_page()
         page.goto(f"{base}/?season={season}", wait_until="networkidle")
         page.wait_for_selector(".season-art-inline svg")
-        poses = page.evaluate("""() => {
+        fixed = page.evaluate("""() => {
           const svg = document.querySelector('.season-art svg');
-          const bowl = svg.querySelector('.bowl');
+          const mark = svg.querySelector('.folded-p');
           const box = el => { const r = el.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]; };
-          const initial = box(bowl);
-          let fixed = true, gap = true;
+          const initial = box(mark);
+          let fixed = true;
           for (let t = 0; t <= 12000; t += 100) {
             document.getAnimations().forEach(a => { a.pause(); a.currentTime = t; });
-            fixed &&= JSON.stringify(box(bowl)) === JSON.stringify(initial);
-            if (document.documentElement.dataset.season === 'december') {
-              gap &&= svg.querySelector('g').getBoundingClientRect().bottom < bowl.getBoundingClientRect().top;
-            }
+            fixed &&= JSON.stringify(box(mark)) === JSON.stringify(initial);
           }
-          return {fixed, gap};
+          return fixed;
         }""")
-        expect(results, f"{season}: bowl fixed throughout cycle", poses["fixed"])
-        expect(results, f"{season}: tree gap stays open", poses["gap"])
+        expect(results, f"{season}: Folded P fixed throughout cycle", fixed)
+        if season == "december":
+            aligned = page.evaluate("""() => {
+              const bulbs = document.querySelectorAll('.season-art svg circle');
+              const lights = document.querySelectorAll('.season-light');
+              const center = el => {
+                const r = el.getBoundingClientRect();
+                return [r.x + r.width / 2, r.y + r.height / 2];
+              };
+              return bulbs.length > 0 && bulbs.length === lights.length && [...bulbs].every((bulb, i) => {
+                const [x, y] = center(bulb);
+                const [lx, ly] = center(lights[i]);
+                return Math.hypot(x - lx, y - ly) < 1;
+              });
+            }""")
+            expect(results, "december: lights line up with the tree ornaments", aligned)
         context.close()
 
     # Suspended tab: the clock jumps past a boundary with no timer firing, then focus or pageshow catches it.

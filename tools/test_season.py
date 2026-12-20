@@ -9,7 +9,6 @@ import xml.etree.ElementTree as ET
 
 HERE = pathlib.Path(__file__).resolve().parent
 PUBLIC = HERE.parent / "public"
-BOWL = "M2 13H6V18Q6 19 7 19H17Q18 19 18 18V13H22V18Q22 23 17 23H7Q2 23 2 18Z"
 ZONES = ["UTC", "America/New_York", "America/Los_Angeles", "America/Havana", "Asia/Kolkata",
          "Pacific/Apia", "Pacific/Kiritimati"]
 ARTWORK = ["logo-november", "logo-december", "favicon-november", "favicon-december", "art-november", "art-december"]
@@ -47,15 +46,24 @@ class Season(unittest.TestCase):
         self.assertIn('url("/_site/logo-november.svg?v=abc")', render.stamp(css, "abc"))
         self.assertEqual(render.missing(), [])
 
-    def test_artwork_keeps_the_exact_bowl_and_parses(self):
+    def test_artwork_keeps_the_folded_p_and_parses(self):
+        logo = ET.parse(PUBLIC / "_site/logo.svg")
+        mark = [(el.get("d"), el.get("fill")) for el in logo.findall(".//{*}path") if el.get("class") != "tiny"]
+        self.assertEqual(len(mark), 3)
+        tiny = logo.find(".//{*}path[@class='tiny']")
+        self.assertIsNotNone(tiny)
+        self.assertNotIn(tiny.get("d"), [d for d, _ in mark])
         for name in ARTWORK:
             with self.subTest(artwork=name):
                 text = (PUBLIC / f"_site/{name}.svg").read_text()
                 root = ET.fromstring(text)
-                bowls = [el for el in (root if name.startswith("art-") else root.iter()) if el.get("d") == BOWL]
-                self.assertEqual(len(bowls), 1, "bowl stays outside all animated groups")
-                self.assertIsNone(bowls[0].get("transform"))
-                self.assertIn(BOWL, text)
+                group = root.find("./{*}g[@class='folded-p']") if name.startswith("art-") else root
+                self.assertIsNotNone(group, "the mark stays outside the animated groups")
+                paths = [(el.get("d"), el.get("fill")) for el in group.findall(".//{*}path")]
+                for path in mark:
+                    self.assertEqual(paths.count(path), 1)
+                if name.startswith("favicon-"):
+                    self.assertIn((tiny.get("d"), tiny.get("fill")), paths)
                 self.assertNotRegex(text, r'(?:href|src)="|url\("?http')
 
     def test_no_hard_coded_year_or_outbound_request(self):

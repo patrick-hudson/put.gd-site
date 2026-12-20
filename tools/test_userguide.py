@@ -205,6 +205,13 @@ class Build(unittest.TestCase):
         self.assertIn('"search":"/userguide/assets/javascripts/workers/search.', html)
         self.assertTrue((self.out / "search.json").is_file())
 
+    def test_only_the_site_favicon_is_declared(self):
+        for path in self.pages:
+            with self.subTest(page=path.name):
+                icons = re.findall(r'<link\b[^>]*\brel="icon"[^>]*>', path.read_text())
+                self.assertEqual(len(icons), 1)
+                self.assertIn('href="/_site/logo.svg"', icons[0])
+
     def test_lightbox_and_site_assets_exist_and_stamp_cleanly(self):
         settings = (self.out / "settings.html").read_text()
         refs = render.references(settings, css=False)
