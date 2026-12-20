@@ -104,8 +104,10 @@ rule in `cloudfront/download-redirect.js` is applied with `terraform -chdir=infr
 Every push to `main` deploys. The workflow also runs when put.gd-desktop publishes a release
 (`repository_dispatch` with type `release-published`), every six hours as a backstop, and by hand
 from the Actions tab. It assumes an AWS role through GitHub OIDC; no long-lived keys are stored. The repository uses
-GitHub's immutable OIDC subject, so the role trusts `repo:patrick-hudson@5728403/put.gd-site@1426482917:environment:production`
-(see `infra/iam.tf`).
+GitHub's immutable OIDC subject, so the role trusts `repo:putgd@368084315/put.gd-site@1426482917:environment:production`
+and the same repository's `ref:refs/heads/main` (see `infra/iam.tf`). It also trusts the subjects from before the
+repository moved from patrick-hudson@5728403 to putgd; `github_owner_ids` in `infra/variables.tf` lists both owners
+until a later change drops patrick-hudson.
 
 The AWS side is described in `infra/` (Terraform, state in the `putgd-site-terraform-state` bucket):
 `terraform -chdir=infra plan` should be clean; `apply` after changing anything there.
