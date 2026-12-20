@@ -59,6 +59,12 @@ If the shortener refuses the link or times out, the upload still succeeds. Histo
 
 **Delete from destination** deletes the original file. The short link still points to the old address.
 
+## Shortened clipboard links
+
+In nightly builds, [shorten a clipboard link](settings.md#shorten-a-clipboard-link) and find it under **History → Shortened links**. Search for either address or the shortener’s name. **Copy link** copies the short address.
+
+**Remove from History only** leaves the short link working. When available, **Delete from the shortener** removes it at the service. TinyURL requires a paid plan and a token with the **Delete TinyURL** permission. If put.gd can’t confirm deletion, check the link at the service.
+
 ## Show a link as a QR code
 
 Select an uploaded item and click **QR code**. A phone can scan the code to open the link. **Copy image** and **Save…** share the code itself.
