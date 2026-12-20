@@ -44,6 +44,10 @@ Fields save by themselves once they are valid. Keys and secrets are the exceptio
 
 The list shows each destination's state: **Ready to test**, **Connected** once a test passes, **Test failed**, or **Needs testing** after an upload was refused for its sign-in, permissions or a missing bucket. Proton Drive shows **Account and folder checked** or **Needs checking** instead. **Connected** stays across restarts until you change where or how the destination connects.
 
+## Shorten public links
+
+In nightly builds, [set up a shortener](settings.md#shorteners) once. Open a destination and choose it under **Public links → Shorten links**. Leave **None** selected to keep the original address.
+
 ## Choose the default destination
 
 1. Open **Settings → Save & share**.

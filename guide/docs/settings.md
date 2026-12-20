@@ -11,11 +11,11 @@ Change how put.gd behaves, from where captures go to which keys start them.
 
 1. From the tray menu, choose **Settings**.
 2. Pick **General**, **Capture**, **Save & share**, **Text & redaction**, **Hotkeys**, **Advanced** or **Error log**.
-3. Make your change. It saves by itself.
+3. Make your change. In nightly builds, you can also [set up a shortener](#shorteners).
 
 ## How settings save
 
-Each finished change saves automatically. If a field is invalid, it says why while your other settings stay active.
+Changes save automatically except when you add or edit a shortener. There, choose **Save**. If a field is invalid, it says why while your other settings stay active.
 
 If saving fails, your changes stay in the window and **Retry saving** appears.
 
@@ -92,6 +92,34 @@ Where captures go, whether they get a link, and what the files are called.
 - **Random name** is a long UUID unless you choose **Random characters**. Then set the **Length**, from 4 to 64 (12 by default), and whether to **Include capital letters** and **Include numbers**. Shorter names repeat sooner; put.gd picks a new one if a name is taken.
 - **Custom file-name pattern** holds templates for screen captures, clipboard images, clipboard text and copied files. They can use `{name}`, `{ext}`, `{yyyy}`, `{MM}`, `{dd}`, `{HH}`, `{mm}`, `{ss}` and `{uuid}`. The row is hidden while **Random names** is chosen, and your templates are kept.
 - **When a name exists** decides what an upload does when its name is taken, such as **Add a unique suffix** (the default) or **Skip duplicate names**. Local copies always get a suffix.
+
+## Shorteners
+
+!!! note "In nightly builds for now"
+    You can shorten public links for one destination and keep the full address for another.
+
+1. Open **Settings → Shorteners**.
+2. Choose **Add shortener**.
+3. Select a service and give it a name.
+4. Fill in the details for your service.
+5. Choose **Test connection**. This checks the service without saving changes or creating a link.
+6. Choose **Save**.
+7. Open your destination in **Destinations**.
+8. Under **Public links → Shorten links**, choose the name you saved.
+
+| Service | What you need |
+| --- | --- |
+| is.gd or v.gd | No account. The test checks whether the site responds. v.gd shows visitors a preview. |
+| Bitly or TinyURL | A token. You can also enter a domain. Bitly accepts a group GUID. |
+| Short.io | Your API key and short domain. |
+| Shlink or YOURLS | Your server address and a Shlink API key or YOURLS signature. |
+| Kutt | An API key for kutt.to or your own server. |
+
+Keys stay in your system keychain. To load a saved key, select the shortener and choose **Load key from keychain**. If you change the server address, enter a key for the new server.
+
+A shortener sees the original public address and can count visits. Private, encrypted, signed and diagnostics links skip shortening. Proton Drive links also stay unchanged.
+
+You can choose the same shortener for several destinations. Select **None** to stop shortening links for one destination. Removing the shortener turns it off everywhere you used it. Existing short links stay with the service.
 
 ## Text & redaction
 
