@@ -117,9 +117,22 @@ Where captures go, whether they get a link, and what the files are called.
 
 Keys stay in your system keychain. To load a saved key, select the shortener and choose **Load key from keychain**. If you change the server address, enter a key for the new server.
 
-A shortener sees the original public address and can count visits. Private, encrypted, signed and diagnostics links skip shortening. Proton Drive links also stay unchanged.
+For uploads, the shortener sees the original public address and can count visits. Private, encrypted, signed and diagnostics links skip automatic shortening. Proton Drive links also stay unchanged.
 
 You can choose the same shortener for several destinations. Select **None** to stop shortening links for one destination. Removing the shortener turns it off everywhere you used it. Existing short links stay with the service.
+
+### Shorten a clipboard link
+
+In nightly builds, choose a saved service under **Settings → Shorteners → Clipboard links**. This starts at **None** and works independently of your upload destinations.
+
+1. In **Settings → Hotkeys → Copy to clipboard**, assign a shortcut to **Shorten clipboard link**.
+2. Copy one HTTP or HTTPS address.
+3. Press your shortcut or choose **Files & albums → Shorten clipboard link** in the tray.
+4. Paste the short link.
+
+The service receives the whole address, including any signature or access code. Only shorten addresses you want to share with that service.
+
+If you copy something else while you wait, put.gd keeps the newer text. [Find the short link in History](history.md#shortened-clipboard-links). If the service refuses the link or times out, the clipboard stays unchanged.
 
 ## Text & redaction
 
