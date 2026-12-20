@@ -113,7 +113,7 @@ Where captures go, whether they get a link, and what the files are called.
 | Bitly or TinyURL | A token. You can also enter a domain. Bitly accepts a group GUID. |
 | Short.io | Your API key and short domain. |
 | Shlink or YOURLS | Your server address and a Shlink API key or YOURLS signature. |
-| Kutt | An API key for kutt.it or your own server. |
+| Kutt | An API key for kutt.to or your own server. |
 
 Keys stay in your system keychain. To load a saved key, select the shortener and choose **Load key from keychain**. If you change the server address, enter a key for the new server.
 
