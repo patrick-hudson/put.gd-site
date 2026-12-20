@@ -91,13 +91,27 @@ variable "map_bucket_name" {
   default     = "putgd-map"
 }
 
-variable "desktop_repository" {
-  description = "GitHub repository whose nightly workflow publishes the surface map."
+variable "desktop_repository_name" {
+  description = "Name of the GitHub repository whose nightly workflow publishes the surface map."
   type        = string
-  default     = "patrick-hudson/put.gd-desktop"
+  default     = "put.gd-desktop"
 }
 
-# `gh api repos/patrick-hudson/put.gd-desktop -q .id`
+# The desktop repository moves from patrick-hudson to the putgd organization
+# (put.gd-desktop #2554). A transfer keeps the repository id but changes the owner part of its
+# immutable OIDC subject, so the map role trusts both owners until the first nightly from putgd
+# publishes the map; then remove patrick-hudson. Ids: `gh api users/patrick-hudson -q .id`,
+# `gh api orgs/putgd -q .id`.
+variable "desktop_owner_ids" {
+  description = "Numeric GitHub id of each account allowed to own the desktop repository in its OIDC subject."
+  type        = map(number)
+  default = {
+    "patrick-hudson" = 5728403
+    "putgd"          = 368084315
+  }
+}
+
+# `gh api repos/patrick-hudson/put.gd-desktop -q .id`; unchanged by the transfer.
 variable "desktop_repository_id" {
   description = "Numeric id of the desktop repository, for its immutable OIDC subject."
   type        = number
