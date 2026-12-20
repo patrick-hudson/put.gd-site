@@ -6,10 +6,10 @@ data "aws_iam_openid_connect_provider" "github" {
 data "aws_caller_identity" "current" {}
 
 locals {
-  # owner@OWNER_ID/repo@REPO_ID, the immutable form GitHub puts in the OIDC subject for this repository.
-  github_subject_repo = format("%s@%d/%s@%d",
-    split("/", var.github_repository)[0], var.github_owner_id,
-  split("/", var.github_repository)[1], var.github_repository_id)
+  # owner@OWNER_ID/repo@REPO_ID, the immutable form GitHub puts in the OIDC subject for this
+  # repository: one per owner in var.github_owner_ids.
+  github_subject_repos = [for owner, id in var.github_owner_ids :
+  format("%s@%d/%s@%d", owner, id, var.github_repository_name, var.github_repository_id)]
 }
 
 data "aws_iam_policy_document" "deploy_trust" {
@@ -30,10 +30,10 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values = [
-        "repo:${local.github_subject_repo}:environment:${var.github_environment}",
-        "repo:${local.github_subject_repo}:ref:refs/heads/main",
-      ]
+      values = flatten([for repo in local.github_subject_repos : [
+        "repo:${repo}:environment:${var.github_environment}",
+        "repo:${repo}:ref:refs/heads/main",
+      ]])
     }
   }
 }

@@ -22,23 +22,29 @@ variable "bucket_name" {
   default     = "putgd-site"
 }
 
-variable "github_repository" {
-  description = "GitHub repository allowed to assume the deploy role through OIDC."
+variable "github_repository_name" {
+  description = "Name of the GitHub repository allowed to assume the deploy role through OIDC."
   type        = string
-  default     = "patrick-hudson/put.gd-site"
+  default     = "put.gd-site"
 }
 
 # The repository uses GitHub's immutable OIDC subject, so the token's "sub" carries the owner and
-# repository ids: repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:NAME. Read them with
-# `gh api users/patrick-hudson -q .id` and `gh api repos/patrick-hudson/put.gd-site -q .id`.
-variable "github_owner_id" {
-  description = "Numeric id of the GitHub account that owns the repository."
-  type        = number
-  default     = 5728403
+# repository ids: repo:OWNER@OWNER_ID/REPO@REPO_ID:environment:NAME. The repository moves from
+# patrick-hudson to the putgd organization (put.gd-desktop #2554). A transfer keeps the repository
+# id but changes the owner part, so the deploy role trusts both owners until the first deploy from
+# putgd; then remove patrick-hudson. Ids: `gh api users/patrick-hudson -q .id`,
+# `gh api orgs/putgd -q .id`, `gh api repos/putgd/put.gd-site -q .id`.
+variable "github_owner_ids" {
+  description = "Numeric GitHub id of each account allowed to own the repository in its OIDC subject."
+  type        = map(number)
+  default = {
+    "patrick-hudson" = 5728403
+    "putgd"          = 368084315
+  }
 }
 
 variable "github_repository_id" {
-  description = "Numeric id of the GitHub repository."
+  description = "Numeric id of the GitHub repository; unchanged by the transfer."
   type        = number
   default     = 1426482917
 }
