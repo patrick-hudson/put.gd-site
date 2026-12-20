@@ -57,6 +57,8 @@ In nightly builds, if you [shorten public links](settings.md#shorteners), **Copy
 
 If the shortener refuses the link or times out, the upload still succeeds. History explains what happened and **Copy link** copies the original address. A timed-out request may have created a link, so put.gd won’t try it again.
 
+**Delete from destination** deletes the original file. The short link still points to the old address.
+
 ## Show a link as a QR code
 
 Select an uploaded item and click **QR code**. A phone can scan the code to open the link. **Copy image** and **Save…** share the code itself.

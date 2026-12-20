@@ -115,7 +115,7 @@ Where captures go, whether they get a link, and what the files are called.
 | Shlink or YOURLS | Your server address and a Shlink API key or YOURLS signature. |
 | Kutt | An API key for kutt.it or your own server. |
 
-Keys stay in your system keychain. To load a saved key, select the shortener and choose **Load key from keychain**.
+Keys stay in your system keychain. To load a saved key, select the shortener and choose **Load key from keychain**. If you change the server address, enter a key for the new server.
 
 A shortener sees the original public address and can count visits. Private, encrypted, signed and diagnostics links skip shortening. Proton Drive links also stay unchanged.
 
