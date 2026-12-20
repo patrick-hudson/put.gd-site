@@ -145,7 +145,7 @@ putgd-cli diagnostics.bundle --since 7d
 
 `history.copyLink` renews an [expired link](history.md#when-a-link-expires) before copying it. `recording.prepare` records the microphone when you pass `"audio":{"microphone":true}`.
 
-The [full method list](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
+The [full method list](https://github.com/putgd/put.gd-desktop/blob/nightly/docs/automation/cli.md) gives every parameter.
 
 ## Read the reply
 
@@ -156,7 +156,7 @@ Each command prints one JSON object. Check `ok`. When it is `false`, `error.code
 
 ## MCP for agents
 
-An optional MCP server gives agents the same actions as typed tools, including `upload_files`. It comes from a checkout of the [desktop repository](https://github.com/patrick-hudson/put.gd-desktop), needs Python 3.12 or newer and `uv`, and never starts put.gd for you. From the top of that checkout:
+An optional MCP server gives agents the same actions as typed tools, including `upload_files`. It comes from a checkout of the [desktop repository](https://github.com/putgd/put.gd-desktop), needs Python 3.12 or newer and `uv`, and never starts put.gd for you. From the top of that checkout:
 
 ```bash
 uv sync --project tools/mcp --locked

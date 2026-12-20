@@ -37,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          repository: patrick-hudson/put.gd-desktop
+          repository: putgd/put.gd-desktop
           ref: nightly
           path: .installer-source
           sparse-checkout: packaging/install.sh

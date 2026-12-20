@@ -49,7 +49,7 @@ async function handler(event) {
         statusCode: 404,
         statusDescription: 'Not Found',
         headers: { 'content-type': { value: 'text/plain; charset=utf-8' } },
-        body: 'No download is published under ' + uri + '. See https://github.com/patrick-hudson/put.gd-desktop/releases\n'
+        body: 'No download is published under ' + uri + '. See https://github.com/putgd/put.gd-desktop/releases\n'
       };
     }
   }

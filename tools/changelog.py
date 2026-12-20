@@ -23,7 +23,7 @@ from urllib.parse import urljoin
 from markdown_it import MarkdownIt
 import nh3
 
-from releases import REPO, channel, fetch_releases
+from releases import LEGACY_REPO, REPO, channel, fetch_releases
 import render
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -207,7 +207,12 @@ def sanitize_tokens(tokens, *, min_heading: int = 5, base_heading: int | None = 
     for token in tokens:
         for child in token.children or []:
             if child.type == "link_open":
-                child.attrSet("href", urljoin(f"https://github.com/{REPO}/", child.attrGet("href") or ""))
+                href = urljoin(f"https://github.com/{REPO}/", child.attrGet("href") or "")
+                # Older notes link the repository under its old owner; show the current path.
+                legacy = f"https://github.com/{LEGACY_REPO}"
+                if href == legacy or href.startswith(legacy + "/"):
+                    href = f"https://github.com/{REPO}" + href[len(legacy):]
+                child.attrSet("href", href)
             if child.type == "image":
                 child.type = "text"
                 child.content = child.content or "Image"
@@ -539,7 +544,7 @@ def compare_base(release: dict, fallback_tag: str | None = None) -> str | None:
     tag = release["tag_name"]
     body = release.get("body") or ""
     compare_re = re.compile(
-        rf"^Full comparison:\s*https://github\.com/{re.escape(REPO)}/compare/({TAG_RE})\.\.\.{re.escape(tag)}(?:\s|$)"
+        rf"^Full comparison:\s*https://github\.com/(?:{re.escape(REPO)}|{re.escape(LEGACY_REPO)})/compare/({TAG_RE})\.\.\.{re.escape(tag)}(?:\s|$)"
     )
     candidate = None
     if body.strip():
