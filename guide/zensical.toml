@@ -71,6 +71,7 @@ extra_css = ["stylesheets/guide.css"]
 nightly = []
 
 [project.theme]
+favicon = "/_site/logo.svg"
 custom_dir = "overrides"
 font = false
 language = "en"
