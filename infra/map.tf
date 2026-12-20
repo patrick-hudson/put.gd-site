@@ -190,11 +190,10 @@ resource "aws_route53_record" "map" {
 
 # put.gd-desktop's nightly workflow (scheduled on its default branch, nightly) assumes this
 # role through the shared GitHub OIDC provider. The subject uses GitHub's immutable form, as
-# the site's own deploy role does.
+# the site's own deploy role does: one subject per owner in var.desktop_owner_ids.
 locals {
-  desktop_subject_repo = format("%s@%d/%s@%d",
-    split("/", var.desktop_repository)[0], var.github_owner_id,
-  split("/", var.desktop_repository)[1], var.desktop_repository_id)
+  desktop_subject_repos = [for owner, id in var.desktop_owner_ids :
+  format("%s@%d/%s@%d", owner, id, var.desktop_repository_name, var.desktop_repository_id)]
 }
 
 data "aws_iam_policy_document" "map_publish_trust" {
@@ -215,7 +214,7 @@ data "aws_iam_policy_document" "map_publish_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.desktop_subject_repo}:ref:refs/heads/nightly"]
+      values   = [for repo in local.desktop_subject_repos : "repo:${repo}:ref:refs/heads/nightly"]
     }
   }
 }
