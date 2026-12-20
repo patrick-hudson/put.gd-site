@@ -301,14 +301,14 @@ code { font: 400 0.88em/1 var(--mono); }
 .changelog-notes a { color: var(--link); }
 .changelog-notes li > a[href*="/pull/"]:last-child,
 .changelog-notes li > a[href*="/issues/"]:last-child,
-.changelog-notes li > a[href^="https://github.com/patrick-hudson/put.gd-desktop/pull/"],
-.changelog-notes li > a[href^="https://github.com/patrick-hudson/put.gd-desktop/issues/"] {
+.changelog-notes li > a[href^="https://github.com/putgd/put.gd-desktop/pull/"],
+.changelog-notes li > a[href^="https://github.com/putgd/put.gd-desktop/issues/"] {
   color: var(--text-muted); font-family: var(--mono); font-size: 0.85em; text-decoration-color: var(--border);
 }
 .changelog-notes li > a[href*="/pull/"]:last-child:hover,
 .changelog-notes li > a[href*="/issues/"]:last-child:hover,
-.changelog-notes li > a[href^="https://github.com/patrick-hudson/put.gd-desktop/pull/"]:hover,
-.changelog-notes li > a[href^="https://github.com/patrick-hudson/put.gd-desktop/issues/"]:hover {
+.changelog-notes li > a[href^="https://github.com/putgd/put.gd-desktop/pull/"]:hover,
+.changelog-notes li > a[href^="https://github.com/putgd/put.gd-desktop/issues/"]:hover {
   color: var(--text); text-decoration-color: currentColor;
 }
 

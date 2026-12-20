@@ -26,7 +26,10 @@ import re
 import sys
 import urllib.request
 
-REPO = "patrick-hudson/put.gd-desktop"
+REPO = "putgd/put.gd-desktop"
+# The repository before it moved to the putgd organization (put.gd-desktop #2554). Older
+# release notes still name it; GitHub redirects every path under it to REPO.
+LEGACY_REPO = "patrick-hudson/put.gd-desktop"
 # v1 clients compare this path literally before following GitHub redirects.
 V1_DOWNLOADS = "https://github.com/patrick-hudson/put.gd-desktop/releases/download"
 ORG_DOWNLOADS = "https://github.com/putgd/put.gd-desktop/releases/download"

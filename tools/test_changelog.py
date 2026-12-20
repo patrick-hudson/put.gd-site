@@ -494,7 +494,24 @@ class Changelog(unittest.TestCase):
         self.assertIn("&lt;script&gt;", rendered)
         self.assertIn("secret", rendered)
         self.assertNotIn("tracker.png", rendered)
-        self.assertIn('href="https://github.com/patrick-hudson/put.gd-desktop/issues/1"', rendered)
+        self.assertIn('href="https://github.com/putgd/put.gd-desktop/issues/1"', rendered)
+
+    def test_notes_from_before_the_move_link_the_current_repository(self):
+        rendered = changelog.notes(
+            "## Fixed\n\n- See [#12](https://github.com/patrick-hudson/put.gd-desktop/pull/12), "
+            "[the repo](https://github.com/patrick-hudson/put.gd-desktop) and "
+            "[another](https://github.com/patrick-hudson/put.gd-desktop-other/pull/1).\n"
+        )
+        self.assertIn('href="https://github.com/putgd/put.gd-desktop/pull/12"', rendered)
+        self.assertIn('href="https://github.com/putgd/put.gd-desktop"', rendered)
+        self.assertIn('href="https://github.com/patrick-hudson/put.gd-desktop-other/pull/1"', rendered)
+        old = stable(
+            "v26.1201.7501",
+            "2026-12-01T06:23:01Z",
+            body="## Downloads and sources\n\nFull comparison: "
+                 f"https://github.com/{changelog.LEGACY_REPO}/compare/v26.1124.6926...v26.1201.7501\n",
+        )
+        self.assertEqual(changelog.compare_base(old), "v26.1124.6926")
 
     def test_untrusted_and_fenced_compare_urls_are_ignored(self):
         evil = stable(

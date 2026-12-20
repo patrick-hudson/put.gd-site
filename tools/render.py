@@ -66,7 +66,7 @@ def values(releases: dict, shots: dict | None) -> tuple[str | None, dict[str, st
         if name == "stable":
             out["status"] = f"Stable {ver} · Updated {day(rel['published_at'])}"
             out["channel"] = (f'Stable <a href="{url}">{ver}</a>. Nightlies are on the '
-                              '<a href="https://github.com/patrick-hudson/put.gd-desktop/releases">releases page</a>.')
+                              '<a href="https://github.com/putgd/put.gd-desktop/releases">releases page</a>.')
             out["version"] = f"put.gd {ver}"
         else:
             out["status"] = f"Nightly {ver} · Updated {day(rel['published_at'])}"

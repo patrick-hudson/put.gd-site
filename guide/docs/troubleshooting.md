@@ -206,7 +206,7 @@ put.gd's message names what is missing: an [encoder](record.md#if-recording-will
 
 ## Get help
 
-For one failed upload, click **Save diagnostics…** on its History item and attach the file to [a new issue](https://github.com/patrick-hudson/put.gd-desktop/issues).
+For one failed upload, click **Save diagnostics…** on its History item and attach the file to [a new issue](https://github.com/putgd/put.gd-desktop/issues).
 
 For anything else, make a diagnostics package:
 
@@ -222,7 +222,7 @@ For anything else, make a diagnostics package:
 3. Beside **Diagnostics package**, click **Create…**.
 4. Leave **Include file names** off.
 5. To keep the package on this computer, untick **Also upload to … and copy a link** if it appears, then click **Save package**.
-6. Attach the file to [a new issue](https://github.com/patrick-hudson/put.gd-desktop/issues).
+6. Attach the file to [a new issue](https://github.com/putgd/put.gd-desktop/issues).
 
 The package never holds credentials, tokens, signed links, file contents, screenshots or clipboard text. The one exception is a [false-alarm report](sensitive-text.md#report-a-false-alarm) you saved: it holds a picture of your screen and the text read from it, unredacted. Look through the preview before you attach the package to a public issue.
 
@@ -249,4 +249,4 @@ Only for source builds, or if you chose to use your own app. Official packages d
 
 ### Full error reference
 
-Every error code and its recovery is in the [desktop app's error reference](https://github.com/patrick-hudson/put.gd-desktop/blob/nightly/docs/user/errors.md).
+Every error code and its recovery is in the [desktop app's error reference](https://github.com/putgd/put.gd-desktop/blob/nightly/docs/user/errors.md).

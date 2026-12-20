@@ -34,7 +34,7 @@ import wall  # noqa: E402
 from host import Host, HostError  # noqa: E402
 from story import Story, StoryError, new_reference  # noqa: E402
 
-GITHUB_REPO = 'patrick-hudson/put.gd-desktop'
+GITHUB_REPO = 'putgd/put.gd-desktop'
 CREDENTIALS = Path('~/.config/putgd-site/demo-uploader.json').expanduser()
 DEMO = {'id': 'demo', 'label': 'demo.put.gd', 'bucket': 'putgd-demo', 'region': 'us-east-2',
         'publicUrlBase': 'https://demo.put.gd', 'aclMode': 'omit'}
